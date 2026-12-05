@@ -7,6 +7,10 @@
         "en": "Example Office, Montréal",
         "fr": "Bureau Exemple, Montréal"
       },
+      "publicName": {
+        "en": "Example Office, Montréal",
+        "fr": "Bureau Exemple, Montréal"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
       "timeZone": "America/Toronto",
@@ -210,6 +214,95 @@
       "manageDomains": [
         "rendezvous.example.org"
       ],
+      "managePageUri": "https://rendezvous.example.org/manage",
+      "waitingRoom": false
+    },
+    {
+      "code": "seance-information-exemple",
+      "version": "1.0.0",
+      "title": {
+        "en": "Example information session",
+        "fr": "Séance d’information exemple"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
+      "profiles": [
+        "core",
+        "ca-qc"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-000000000003"
+      ],
+      "duration": "PT60M",
+      "minimumNotice": "PT2H",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 3,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        },
+        {
+          "kind": "room",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT2H",
+      "selfChangeCutoff": "P1D",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "serve-if-capacity",
+      "outcomeWindow": "P1D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "person",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": false,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "booking-short",
+      "sensitive": true,
+      "checkInCode": false,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your current permit and an identity document with a photo.",
+        "fr": "Votre permis actuel et une pièce d’identité avec photo."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P20D",
+        "walkInWaitTarget": "PT30M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/declaration-de-services"
+      },
+      "manageDomains": [
+        "rendezvous.example.org"
+      ],
+      "managePageUri": "https://rendezvous.example.org/manage",
       "waitingRoom": false
     }
   ],
@@ -255,7 +348,8 @@
       "servicePointId": "019c7a00-0100-7000-8000-000000000003",
       "timeZone": "America/Toronto",
       "serviceTypes": [
-        "entrevue-exemple"
+        "entrevue-exemple",
+        "seance-information-exemple"
       ],
       "validity": {
         "start": "2026-11-01",
@@ -325,7 +419,8 @@
       "servicePointId": "019c7a00-0100-7000-8000-000000000003",
       "timeZone": "America/Toronto",
       "serviceTypes": [
-        "entrevue-exemple"
+        "entrevue-exemple",
+        "seance-information-exemple"
       ],
       "validity": {
         "start": "2026-11-01",
@@ -437,6 +532,29 @@
       "tzdbRelease": "2026f",
       "capacity": 1,
       "state": "busy"
+    },
+    {
+      "id": "019c7a00-0400-7000-8000-00000000000c",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000000b",
+      "serviceType": "seance-information-exemple",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000003",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000004",
+        "019c7a00-0200-7000-8000-000000000006"
+      ],
+      "start": {
+        "localDateTime": "2026-11-20T13:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-20T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-20T18:00:00Z",
+      "endAt": "2026-11-20T19:00:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 3,
+      "state": "busy"
     }
   ],
   "bookings": [
@@ -495,7 +613,8 @@
       "checkInCode": "2604",
       "manageLink": {
         "uri": "https://rendezvous.example.org/manage/28e61af5f60d749c4b2614e7cb",
-        "expiresAt": "2026-11-20T15:45:00Z"
+        "expiresAt": "2026-11-20T15:45:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,
@@ -553,13 +672,130 @@
       "checkInCode": "9157",
       "manageLink": {
         "uri": "https://rendezvous.example.org/manage/72589993036e4453309a6668eb",
-        "expiresAt": "2026-11-20T15:45:00Z"
+        "expiresAt": "2026-11-20T15:45:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,
       "retentionClass": "booking-short",
       "createdAt": "2026-11-10T13:05:00Z",
       "updatedAt": "2026-11-10T13:05:00Z"
+    },
+    {
+      "id": "019c7a00-0500-7000-8000-000000000030",
+      "reference": "G5TC-2M8Q-W",
+      "serviceType": "seance-information-exemple",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000003",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-00000000000c"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000004",
+        "019c7a00-0200-7000-8000-000000000006"
+      ],
+      "start": {
+        "localDateTime": "2026-11-20T13:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-20T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-20T18:00:00Z",
+      "endAt": "2026-11-20T19:00:00Z",
+      "tzdbRelease": "2026f",
+      "state": "booked",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-12T14:00:00Z",
+          "actor": {
+            "actorId": "staff-phone-07",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000303",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "reason": "booked-by-phone",
+          "channel": "telephone"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000303",
+      "channel": "telephone",
+      "language": "fr",
+      "languageBasis": "french-default",
+      "calendarUid": "8e1b3c5d-7f9a-4b2c-9d4e-6f8a0b1c2d3e",
+      "calendarSequence": 0,
+      "manageLink": {
+        "uri": "https://rendezvous.example.org/manage/3f9e1c7a5b2d4e6f8a0c1b3d5e",
+        "expiresAt": "2026-11-21T19:00:00Z",
+        "secondFactor": true
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-11-12T14:00:00Z",
+      "updatedAt": "2026-11-12T14:00:00Z"
+    },
+    {
+      "id": "019c7a00-0500-7000-8000-000000000031",
+      "reference": "G5TC-2M9R-R",
+      "serviceType": "seance-information-exemple",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000003",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-00000000000c"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000004",
+        "019c7a00-0200-7000-8000-000000000006"
+      ],
+      "start": {
+        "localDateTime": "2026-11-20T13:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-20T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-20T18:00:00Z",
+      "endAt": "2026-11-20T19:00:00Z",
+      "tzdbRelease": "2026f",
+      "state": "booked",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-12T14:01:00Z",
+          "actor": {
+            "actorId": "staff-phone-07",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000304",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-12T14:01:00Z"
+          },
+          "reason": "booked-by-phone",
+          "channel": "telephone"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000304",
+      "channel": "telephone",
+      "language": "en",
+      "languageBasis": "english-instruction-eligible",
+      "calendarUid": "9f2c4d6e-8a0b-4c3d-8e5f-7a9b1c2d3e4f",
+      "calendarSequence": 0,
+      "manageLink": {
+        "uri": "https://rendezvous.example.org/manage/4a0f2d8b6c3e5f7a9b1d2c4e6f",
+        "expiresAt": "2026-11-21T19:00:00Z",
+        "secondFactor": true
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-11-12T14:01:00Z",
+      "updatedAt": "2026-11-12T14:01:00Z"
     }
   ],
   "notifications": [
@@ -598,6 +834,40 @@
       "namesProgram": false,
       "asksForPaymentOrData": false,
       "sentAt": "2026-11-10T13:05:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000032",
+      "bookingId": "019c7a00-0500-7000-8000-000000000030",
+      "kind": "confirmation",
+      "channel": "post",
+      "language": "fr",
+      "template": "confirmation-rendez-vous",
+      "statesTime": {
+        "localDateTime": "2026-11-20T13:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "sentAt": "2026-11-12T14:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000033",
+      "bookingId": "019c7a00-0500-7000-8000-000000000031",
+      "kind": "confirmation",
+      "channel": "post",
+      "language": "en",
+      "template": "booking-confirmation",
+      "statesTime": {
+        "localDateTime": "2026-11-20T13:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "sentAt": "2026-11-12T14:01:10Z",
       "deliveryStatus": "delivered"
     }
   ]

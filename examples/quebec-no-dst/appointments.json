@@ -7,6 +7,10 @@
         "en": "Example Service Point, Lower North Shore",
         "fr": "Point de service Exemple, Basse-Côte-Nord"
       },
+      "publicName": {
+        "en": "Example Service Point",
+        "fr": "Point de service Exemple"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
       "timeZone": "America/Blanc-Sablon",
@@ -141,6 +145,7 @@
       "manageDomains": [
         "rendezvous.example.org"
       ],
+      "managePageUri": "https://rendezvous.example.org/manage",
       "waitingRoom": false
     }
   ],
@@ -297,7 +302,8 @@
       },
       "manageLink": {
         "uri": "https://rendezvous.example.org/manage/a1118deb455fc6615710b15322",
-        "expiresAt": "2026-11-04T14:20:00Z"
+        "expiresAt": "2026-11-04T14:20:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,
@@ -355,6 +361,7 @@
       "channel": "sms",
       "language": "fr",
       "template": "rappel-lieu-et-heure",
+      "text": "Rappel : vous avez un rendez-vous au Point de service Exemple le mardi 3 novembre 2026 à 10 h, heure de l’Atlantique. Si vous n’en avez plus besoin, annulez-le pour qu’une autre personne puisse le prendre.",
       "statesTime": {
         "localDateTime": "2026-11-03T10:00:00",
         "timeZone": "America/Blanc-Sablon"
@@ -376,12 +383,13 @@
       "file": "calendar/booking-h2v9-0.ics",
       "digest": {
         "algorithm": "sha-256",
-        "value": "aef15a7278e46ea54c434a2f93d881f829163d3e14c700d48728bb3ad3aae74a"
+        "value": "52b0faba619f0fa788c1d864682cbb3bf0816c689454477c7fb723ee0d249b40"
       },
       "uid": "a3d9f1c4-6e2b-4f7a-8c5d-1b0e9f2a6c37",
       "sequence": 0,
       "method": "publish",
       "status": "confirmed",
+      "tzdbRelease": "2026f",
       "createdAt": "2026-10-20T13:00:10Z"
     }
   ]

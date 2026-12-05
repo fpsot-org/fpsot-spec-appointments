@@ -53,7 +53,7 @@ def sign(claims):
 def claims(t): return json.loads(base64.urlsafe_b64decode(t.split('.')[1] + '=='))
 PB, QN, MR = 'examples/passport-booking/appointments.json', 'examples/quebec-no-dst/appointments.json', 'examples/multi-resource/appointments.json'
 WT, WR, BC = 'examples/walk-in-tickets/appointments.json', 'examples/waiting-room/appointments.json', 'examples/body-cancellation/appointments.json'
-NS = 'examples/no-show/appointments.json'
+NS, ZR = 'examples/no-show/appointments.json', 'examples/zone-rule-change/appointments.json'
 QC, CF, CORE = 'profiles/ca-qc.yaml', 'profiles/ca-federal.yaml', 'profiles/core.yaml'
 $script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return 1; }
 }
@@ -93,8 +93,8 @@ case_fails slot-in-a-gap 'gap or an overlap of daylight time \(APT-026\)' \
   'd = rj(PB); s = d["slots"][1]; s["start"]["localDateTime"] = "2026-03-08T02:30:00"; s["end"]["localDateTime"] = "2026-03-08T02:50:00"; s["startAt"] = "2026-03-08T07:30:00Z"; s["endAt"] = "2026-03-08T07:50:00Z"; wj(PB, d)'
 case_fails zone-not-legal 'none of the legal time zones of its profiles \(APT-012, APT-020\)' \
   'd = rj(QN); d["servicePoints"][0]["timeZone"] = "America/Vancouver"; wj(QN, d)'
-case_fails open-on-a-holiday 'opens on the holiday 2026-11-11 of its calendar \(APT-025\)' \
-  'd = rj(PB); a = d["availabilities"][0]; a["exceptions"] = [e for e in a["exceptions"] if e["date"] != "2026-11-11"]; wj(PB, d)'
+case_fails open-on-a-holiday 'opens on the holiday 2026-12-25 of its calendar \(APT-025\)' \
+  'd = rj(MR); a = d["availabilities"][0]; a["exceptions"] = [e for e in a["exceptions"] if e["date"] != "2026-12-25"]; wj(MR, d)'
 case_fails slot-on-a-closure 'outside the opening hours of its availability, or on an exception \(APT-025\)' \
   'd = rj(PB); d["availabilities"][0]["exceptions"].append({"date": "2026-11-26", "kind": "closure", "reason": "flood"}); wj(PB, d)'
 case_fails revalidation-skips-a-booking 'leaves the future booking .* unchecked \(APT-028\)' \
@@ -198,11 +198,11 @@ case_fails consequence-without-notice 'applies its consequence without a notice 
   'd = rj(NS); d["bookings"][0]["consequences"][0]["noticeId"] = d["notifications"][1]["id"]; wj(NS, d)'
 case_fails consequence-kept-after-reversal 'keeps its consequence after the no-show was reversed \(APT-042, APT-044\)' \
   'd = rj(NS); k = d["bookings"][0]["consequences"][0]; del k["withdrawnAt"]; del k["withdrawnReason"]; wj(NS, d)'
-case_fails excuse-deadline-shortened 'its excuse deadline 2026-12-01 is not the decision date plus the excuse period' \
+case_fails excuse-deadline-shortened 'its excuse deadline 2026-12-01 is not the date of the no-show plus the excuse period' \
   'd = rj(NS); d["bookings"][0]["consequences"][0]["excuseDeadline"] = "2026-12-01"; wj(NS, d)'
 case_fails fee-without-fee-order 'charges a fee without a fee order \(APT-101\)' \
   'd = rj(NS); del d["bookings"][0]["consequences"][0]["feeOrderId"]; wj(NS, d)'
-case_fails consequence-by-the-machine 'without a person or a decision record \(APT-044\)' \
+case_fails consequence-by-the-machine 'without a person who decides it \(APT-044\)' \
   'd = rj(NS); k = d["bookings"][0]["consequences"][0]; k["actor"] = {"actorId": "svc-booking", "role": "service", "subjectPartyId": k["actor"]["subjectPartyId"], "assurance": "verified"}; wj(NS, d)'
 case_fails core-default-penalty 'the default no-show consequence is none \(APT-014, APT-043\)' \
   'p = ry(CORE); p["defaults"]["noShowConsequence"] = "fee"; wy(CORE, p)'
@@ -292,7 +292,7 @@ case_fails ics-wrong-vtimezone 'its VTIMEZONE America/Blanc-Sablon gives another
 case_fails ics-cancel-still-confirmed 'was cancelled without an export with STATUS:CANCELLED \(APT-075\)' \
   'd = ics(BC, 3, lambda b: b.replace(b"STATUS:CANCELLED", b"STATUS:CONFIRMED")); d["calendarExports"][3]["status"] = "confirmed"; wj(BC, d)'
 case_fails ics-cancel-without-organizer 'cancels without STATUS:CANCELLED and an ORGANIZER \(APT-075\)' \
-  'ics(BC, 2, lambda b: b.replace(b"ORGANIZER:mailto:no-reply@booking.example.org\r\n", b""))'
+  'ics(BC, 2, lambda b: b.replace(b"ORGANIZER;CN=Example Federal Body:mailto:no-reply@booking.example.org\r\n", b""))'
 case_fails ics-names-the-program 'names the program of a sensitive service in its SUMMARY' \
   'ics(PB, 1, lambda b: b.replace(b"SUMMARY:Appointment at Example Service Centre", b"SUMMARY:Passport application in person"))'
 case_fails ics-without-reference 'does not give the reference in its DESCRIPTION \(APT-074\)' \
@@ -342,7 +342,110 @@ case_fails event-with-extra-data 'is not allowed by the schema' \
 case_fails features-differ 'its quoted values differ from the English feature \(APT-102\)' \
   'p = "examples/features/fr/appointments.feature"; t = open(p, encoding="utf-8").read().replace("\"B041\"", "\"B044\"", 1); open(p, "w", encoding="utf-8").write(t)'
 
+# Fix pass of the review: a penalty with no person (C1), a transfer through a reschedule (C2),
+# many entries per key (I9).
+case_fails no-show-by-an-undeclared-rule 'which is not a check-in rule that its service type declares \(APT-041, APT-042\)' \
+  'd = rj(NS); b = d["bookings"][0]; a = {"actorId": "svc-booking", "role": "service", "subjectPartyId": b["subjectPartyId"], "assurance": "verified"}
+b["noShow"]["actor"] = a; b["stateHistory"][1]["actor"] = a; b["stateHistory"][1]["ruleApplied"] = "whatever-the-job-says"; wj(NS, d)'
+case_fails consequence-by-a-decision-record-alone 'applies its consequence without a person who decides it \(APT-044\)' \
+  'd = rj(NS); k = d["bookings"][0]["consequences"][0]; k["actor"] = {"actorId": "svc-rules", "role": "service", "subjectPartyId": k["actor"]["subjectPartyId"], "assurance": "verified"}; k["decisionRecordId"] = "019c7a00-0e00-7000-8000-0000000000ee"; wj(NS, d)'
+case_fails penalty-with-no-person 'applies its consequence without a person who decides it \(APT-044\)' \
+  'd = rj(NS); b = d["bookings"][0]; a = {"actorId": "svc-booking", "role": "service", "subjectPartyId": b["subjectPartyId"], "assurance": "verified"}
+b["noShow"]["actor"] = a; b["stateHistory"][1]["actor"] = a; b["stateHistory"][1]["ruleApplied"] = "whatever-the-job-says"
+del b["noShow"]["reversal"]; b["stateHistory"] = b["stateHistory"][:2]; b["state"] = "no-show"
+k = b["consequences"][0]; k["actor"] = dict(a, actorId="svc-rules"); k["decisionRecordId"] = "019c7a00-0e00-7000-8000-0000000000ee"; del k["withdrawnAt"]; del k["withdrawnReason"]; wj(NS, d)'
+case_fails reschedule-to-another-subject 'does not keep the subject of the booking it replaces \(APT-037, APT-096\)' \
+  'd = rj(PB); b = d["bookings"][1]; other = "019c7a00-0003-7000-8000-0000000009ff"; b["subjectPartyId"] = other
+for h in b["stateHistory"]: h["actor"]["subjectPartyId"] = other
+for h in b["stateHistory"]:
+  if h["actor"]["role"] == "applicant": h["actor"]["actingPartyId"] = other
+if b.get("checkIn"): b["checkIn"]["actor"]["subjectPartyId"] = other
+wj(PB, d)'
+case_fails two-entries-one-pseudonym 'holds more than one entry for one pseudonym \(APT-061\)' \
+  'd = rj(WR); e = {x["position"]: x for x in d["queueEntries"]}; e[4]["bindingPseudonym"] = e[3]["bindingPseudonym"]; wj(WR, d)'
+
+# Leaks through names (I1) and the calendar file (I2, I4).
+case_fails public-name-names-the-program 'its public name names the program .* of a sensitive service \(APT-020\)' \
+  'd = rj(PB); d["servicePoints"][0]["publicName"]["en"] = "Passport application in person, Maple Street"; wj(PB, d)'
+case_fails reminder-text-names-the-program 'is a reminder that names the program of a sensitive service \(APT-071\)' \
+  'd = rj(PB); d["notifications"][2]["text"] += " Passport application in person."; wj(PB, d)'
+case_fails reminder-uses-the-own-name 'names the service point by its name, not by its public name \(APT-071\)' \
+  'd = rj(PB); d["servicePoints"][0]["name"]["en"] = "Example Addiction Services, Maple Street"; d["notifications"][2]["text"] += " Example Addiction Services, Maple Street."; wj(PB, d)'
+case_fails sensitive-queue-says-its-name 'serves a sensitive service, yet its calls say the name of the queue \(APT-052\)' \
+  'd = rj(WT); d["queues"][1]["announcesQueueName"] = True; wj(WT, d)'
+case_fails ics-summary-not-the-public-name 'its SUMMARY does not name the service point by its public name \(APT-074\)' \
+  'd = rj(QN); d["servicePoints"][0]["publicName"]["fr"] = "Bureau neutre"; wj(QN, d)'
+case_fails ics-holds-the-secret-link 'holds the secret manage link of its booking \(APT-073, APT-074\)' \
+  'd = rj(PB); u = d["bookings"][1]["manageLink"]["uri"].encode(); ics(PB, 1, lambda b: b.replace(b"URL:https://booking.example.org/manage\r\n", b"URL:" + u + b"\r\n"))'
+case_fails link-without-second-factor 'its manage link changes or cancels it without a second factor \(APT-073, APT-096\)' \
+  'd = rj(PB); d["bookings"][1]["manageLink"]["secondFactor"] = False; wj(PB, d)'
+case_fails ics-publish-without-organizer 'has no ORGANIZER with a mailto: address and the name of the body \(APT-074\)' \
+  'ics(PB, 1, lambda b: b.replace(b"ORGANIZER;CN=Example Federal Body:mailto:no-reply@booking.example.org\r\n", b""))'
+case_fails ics-vtimezone-form-not-read 'its VTIMEZONE America/Toronto gives another offset than -0500' \
+  'ics(PB, 1, lambda b: b.replace(b"BYMONTH=11;BYDAY=1SU", b"BYMONTH=11;BYDAY=1SU;UNTIL=20061029T060000Z"))'
+
+# The person is heard before a consequence (I3), and the program terms stay out of the profile (I7).
+case_fails rebooking-block-before-the-excuse-period 'applies a rebooking-block before the excuse period ends \(APT-045\)' \
+  'p = ry(QC); pol = p["noShowPolicies"][0]; pol["consequence"] = "rebooking-block"; del pol["feeItem"]; wy(QC, p)
+d = rj(NS); d["bookings"][0]["consequences"][0]["kind"] = "rebooking-block"; wj(NS, d)'
+case_fails consequence-before-the-excuse-deadline 'applies its consequence before its excuse deadline has passed \(APT-045\)' \
+  'd = rj(NS); d["serviceTypes"][0]["noShowTerms"]["timing"] = "after-excuse-period"; wj(NS, d)'
+case_fails consequence-after-a-failed-move 'after a move by the body whose notice did not reach the person \(APT-045\)' \
+  'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="failed", failedAt="2026-11-10T14:00:20Z"); d["notifications"].append(n); wj(NS, d)'
+case_fails consequence-before-enough-misses 'fewer than the 2 of its policy \(APT-043, APT-045\)' \
+  'p = ry(QC); pol = p["noShowPolicies"][0]; pol["missesBeforeConsequence"] = 2; pol["countingPeriod"] = "P12M"; wy(QC, p)'
+case_fails misses-without-counting-period 'counts several misses without a counting period \(APT-043\)' \
+  'p = ry(QC); p["noShowPolicies"][0]["missesBeforeConsequence"] = 2; wy(QC, p)'
+case_fails policy-without-program-terms 'names a no-show policy without the terms of its program \(APT-043\)' \
+  'd = rj(NS); del d["serviceTypes"][0]["noShowTerms"]; wj(NS, d)'
+case_fails program-terms-relax-the-law 'its excusePeriod differs from the excusePeriod that its policy takes from the law \(APT-043\)' \
+  'p = ry(QC); p["noShowPolicies"][0]["excusePeriod"] = "P60D"; wy(QC, p)'
+
+# Calendars of deadlines are not closure calendars (I5), retention by its trigger (I6), time zone data (I8).
+case_fails closes-on-an-incomplete-calendar 'which its profile marks incomplete \(APT-013, APT-025\)' \
+  'd = rj(PB); d["availabilities"][0]["calendar"] = "ca-federal-national"; wj(PB, d)'
+case_fails linked-booking-kept-short 'serves an application, yet its service type keeps it in booking-short' \
+  'd = rj(PB); d["serviceTypes"][0]["retentionClass"] = "booking-short"
+for b in d["bookings"]: b["retentionClass"] = "booking-short"
+wj(PB, d)'
+case_fails slot-under-another-release 'so its instants cannot be checked \(APT-027, DAT-033\)' \
+  'd = rj(PB); d["slots"][0]["tzdbRelease"] = "2026e"; wj(PB, d)'
+case_fails kept-time-in-a-gap-not-referred 'picked an instant instead of referring the booking to a person \(APT-028\)' \
+  'd = rj(QN); d["tzRevalidations"][0]["results"][0]["start"] = {"localDateTime": "2026-11-01T01:30:00", "timeZone": "America/Toronto"}; wj(QN, d)'
+
+# A zone rule that moves a booking (I8): the resources are checked again and the booking records the new instant.
+case_fails time-change-without-resource-check 'without checking its resources again \(APT-028\)' \
+  'd = rj(ZR); del d["tzRevalidations"][0]["results"][0]["resourcesRecheckedAt"]; wj(ZR, d)'
+case_fails time-change-keeps-the-old-instant 'changed the instant of a booking that still records the old one \(APT-028\)' \
+  'd = rj(ZR); b = d["bookings"][0]; b["startAt"] = "2026-11-20T16:00:00Z"; b["endAt"] = "2026-11-20T16:20:00Z"; wj(ZR, d)'
+case_fails time-change-without-new-export 'its latest calendar export was not made under the release that the booking records \(APT-028, APT-074\)' \
+  'd = rj(ZR); d["calendarExports"] = d["calendarExports"][:1]; d["bookings"][0]["calendarSequence"] = 0; wj(ZR, d)'
+
+# Group sessions (I11): a resource counts slots, a slot counts bookings.
+case_fails two-sessions-on-one-agent '2 slots overlap with that of booking .*, more than its capacity 1 \(APT-032\)' \
+  'd = rj(MR); s = copy.deepcopy(d["slots"][2]); s["id"] = "019c7a00-0400-7000-8000-00000000000d"; d["slots"].append(s); d["bookings"][3]["slotIds"] = [s["id"]]; wj(MR, d)'
+case_fails group-slot-over-capacity '2 bookings take it, more than its capacity 1 \(APT-022, APT-032\)' \
+  'd = rj(MR); d["serviceTypes"][1]["capacityPerSlot"] = 1; d["slots"][2]["capacity"] = 1; wj(MR, d)'
+
+# Reason codes that keep statistics of cancellations by persons fair (APT-036).
+case_fails no-show-reversal-without-reason-code 'without the reason excused-after-no-show \(APT-036\)' \
+  'd = rj(NS); d["bookings"][0]["stateHistory"][2]["reason"] = "reasonable-excuse"; wj(NS, d)'
+case_fails hold-end-without-reason-code 'without the reason hold-expired or person-left \(APT-036\)' \
+  'd = rj(PB); b = d["bookings"][0]; h = b["stateHistory"]; b["stateHistory"] = [dict(h[0], state="held"), dict(h[1], state="cancelled-by-person", reason="changed-mind")]; b["state"] = "cancelled-by-person"; wj(PB, d)'
+
 # Accepted changes: the check does not refuse what the rules allow.
+case_passes no-show-by-a-declared-rule \
+  'd = rj(NS); b = d["bookings"][0]; a = {"actorId": "svc-booking", "role": "service", "subjectPartyId": b["subjectPartyId"], "assurance": "verified"}
+b["noShow"]["actor"] = a; b["stateHistory"][1]["actor"] = a; b["stateHistory"][1]["ruleApplied"] = "no-check-in-by-grace-end"; wj(NS, d)'
+case_passes rebooking-block-after-the-excuse-period \
+  'p = ry(QC); pol = p["noShowPolicies"][0]; pol["consequence"] = "rebooking-block"; del pol["feeItem"]; wy(QC, p)
+w = rj(WR); w["serviceTypes"][0]["noShowTerms"]["timing"] = "after-excuse-period"; wj(WR, w)
+d = rj(NS); st = d["serviceTypes"][0]; st["noShowTerms"]["timing"] = "after-excuse-period"; b = d["bookings"][0]
+b["stateHistory"] = b["stateHistory"][:2]; b["state"] = "no-show"; del b["noShow"]["reversal"]
+k = b["consequences"][0]; k.update(kind="rebooking-block", decidedAt="2026-12-18T15:00:00Z", noticeId="019c7a00-0d00-7000-8000-0000000000ac"); k["actor"]["authorityCheckedAt"] = "2026-12-18T15:00:00Z"
+for x in ("feeOrderId", "withdrawnAt", "withdrawnReason"): del k[x]
+d["notifications"].append(dict(d["notifications"][2], id="019c7a00-0d00-7000-8000-0000000000ac", template="avis-blocage", sentAt="2026-12-18T15:00:00Z")); wj(NS, d)'
+
 case_passes second-reminder-on-the-day \
   'd = rj(PB); n = dict(d["notifications"][2], id="019c7a00-0d00-7000-8000-0000000000aa", sentAt="2026-11-26T12:00:00Z"); d["notifications"].append(n); wj(PB, d)'
 case_passes non-sensitive-service-names-its-program \

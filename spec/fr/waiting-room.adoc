@@ -28,10 +28,19 @@ Personne ne peut prétendre ensuite que la règle a changé pour elle.
 *APT-061.* Pour une ouverture planifiée, la salle d’attente DOIT ouvrir une préfile avant l’ouverture.
 À l’ouverture, elle DOIT donner une position aléatoire à chaque personne de la préfile.
 Les personnes qui arrivent après l’ouverture DOIVENT suivre, dans l’ordre d’arrivée.
-Le premier arrivé, premier servi PEUT s’appliquer seulement à un trafic régulier, hors d’une ouverture planifiée.
+
+La salle d’attente DOIT lier chaque entrée à un pseudonyme à clé quand l’entrée arrive.
+Elle DOIT tirer le pseudonyme du compte ou de la clé selon APT-038 de la session de réservation.
+Le tirage DOIT contenir au plus une entrée par pseudonyme.
+Avant le tirage, la salle d’attente DOIT refuser une entrée ultérieure avec le même pseudonyme, ou la fusionner.
+
+La salle d’attente NE DOIT PAS admettre une ouverture planifiée selon le premier arrivé, premier servi.
+Elle PEUT admettre selon le premier arrivé, premier servi un trafic régulier hors d’une ouverture planifiée.
 
 Un ordre aléatoire à l’ouverture retire l’avantage de vitesse des robots et des connexions rapides.
-Il ne retire pas l’avantage des sessions multiples, que traite APT-063.
+Une seule entrée par pseudonyme retire l’avantage des entrées multiples.
+Un robot qui en ouvre mille n’obtient qu’un tirage.
+APT-063 limite ensuite les sessions.
 
 [[APT-062]]
 *APT-062.* La salle d’attente DOIT admettre les personnes à un rythme déclaré par minute, dans l’ordre de leurs positions.
@@ -70,9 +79,12 @@ Les personnes qui n’obtenaient pas de rendez-vous n’avaient alors rien à mo
 == Contrôles contre les robots
 
 [[APT-065]]
-*APT-065.* Une salle d’attente NE DOIT PAS compter sur une énigme seule pour écarter les robots, selon ACC-024.
+*APT-065.* Une salle d’attente NE DOIT PAS compter sur une énigme seule pour écarter les robots.
 Un défi qu’une personne doit résoudre DOIT offrir une solution de rechange sans énigme.
 L’exploitant DOIT surveiller combien de personnes réelles ses contrôles contre les robots bloquent.
+
+Un contrôle contre les robots avant la réservation n’est pas une étape de connexion.
+Il suit pourtant la même idée qu’ACC-024 : une personne n’a jamais à résoudre une énigme pour passer.
 
 Les mesures contre les robots du service des examens de conduite du Royaume-Uni ont parfois bloqué des personnes réelles.
 Son bureau national de vérification a constaté que le logiciel contre les robots fonctionnait d’abord, puis perdait du terrain.

@@ -21,9 +21,15 @@ Chaque point de service DOIT avoir un fuseau horaire de la base de données des 
 Il DOIT prendre le fuseau de son propre lieu, jamais un seul fuseau pour toute une administration.
 Quand un profil du point de service énumère ses fuseaux horaires légaux, le fuseau DOIT être l’un d’eux.
 
+Chaque point de service DOIT avoir un nom public dans chaque langue, comme « Centre de services, 100, rue Maple ».
+Quand il offre un type de service sensible selon APT-023, ce nom NE DOIT PAS nommer de programme.
+Les rappels, les exportations de calendrier et les affichages publics emploient ce nom, selon APT-052, APT-071 et APT-074.
+
 Le Québec a trois régimes d’heure légale.
 Un point de service de Blanc-Sablon garde l’heure normale de l’Atlantique toute l’année.
 Un point de service de Montréal change d’heure deux fois par année.
+
+Un lieu nommé d’après son programme, comme un service en dépendances, révèle ce programme dans chaque rappel.
 
 [[APT-021]]
 *APT-021.* Chaque acteur que prend un rendez-vous DOIT être une `Resource`, avec un horaire et une capacité.
@@ -81,13 +87,19 @@ Le fuseau DOIT être celui de son point de service.
 Chaque disponibilité DOIT énumérer ses exceptions datées : fermetures, jours fériés et absences.
 Une exception DOIT l’emporter sur les règles.
 Une disponibilité PEUT nommer un calendrier d’un profil.
-Elle DOIT alors fermer chaque jour férié de ce calendrier qui tombe un de ses jours d’ouverture.
+Elle DOIT alors fermer chaque jour férié de ce calendrier qui tombe l’un de ses jours d’ouverture.
+
+Une disponibilité NE DOIT PAS nommer un calendrier que son profil marque comme incomplet, selon APT-013.
+L’organisme énumère alors chacun de ses jours de fermeture comme une exception datée.
 
 Une règle dit « mardi de 9 h à 15 h » dans l’heure du lieu.
 Un calendrier des fermetures fait partie de l’exactitude des plages horaires, et non du confort.
+Un calendrier d’un profil énumère les jours fériés qui reportent une échéance.
+Un bureau peut aussi fermer d’autres jours, comme ceux que fixe une convention collective.
+Ces jours relèvent de l’organisme, comme exceptions de sa disponibilité.
 
 [[APT-026]]
-*APT-026.* Un service NE DOIT PAS créer de plage horaire dont le début ou la fin manque dans son fuseau.
+*APT-026.* Un service NE DOIT PAS créer de plage dont le début ou la fin n’existe pas dans son fuseau.
 Il NE DOIT PAS en créer une dont le début ou la fin survient deux fois dans son fuseau.
 De telles heures tombent dans le saut ou le chevauchement d’un passage à l’heure avancée ou à l’heure normale.
 
@@ -114,11 +126,18 @@ La version dit quelles règles ont transformé l’un en l’autre.
 Il DOIT garder l’heure locale et calculer de nouveau l’instant.
 Il DOIT consigner chaque vérification, et la nouvelle version sur chaque rendez-vous.
 Quand un instant change, il DOIT en informer la personne et vérifier de nouveau les ressources.
+Il DOIT alors exporter de nouveau le rendez-vous selon APT-075, avec un `VTIMEZONE` de la nouvelle version.
+
+L’heure locale gardée peut ne plus exister, ou survenir deux fois.
+Le service DOIT alors confier le rendez-vous à une personne, avec le résultat `referred`.
+Il NE DOIT PAS choisir un instant.
 Une heure de rendez-vous NE DOIT PAS être reportée au jour ouvrable suivant.
-Seule une échéance qui découle d’un rendez-vous PEUT être reportée, selon le calendrier du profil, selon APP-012 et APP-055.
+Une échéance qui découle d’un rendez-vous PEUT être reportée, selon le calendrier du profil, selon APP-012 et APP-055.
 
 Le rendez-vous de 10 h reste à 10 h quand un gouvernement change l’heure.
 Chaque serveur doit alors s’entendre sur l’instant de ce 10 h.
+En 2026, le Manitoba a cessé de changer l’heure.
+Un rendez-vous de 10 h à Winnipeg le 20 novembre 2026 a alors pris un instant une heure plus tôt.
 
 == Plages horaires
 

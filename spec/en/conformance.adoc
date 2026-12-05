@@ -10,7 +10,7 @@ It also sets the fixtures that prove both.
 [[APT-100]]
 *APT-100.* An interface MUST create each hold, booking, reschedule, cancellation, check-in and outcome with `POST`.
 It MUST accept an `Idempotency-Key` on each, under API-060.
-A change to a booking MUST carry `If-Match`, under API-009.
+A change to a booking MUST carry `If-Match`, under API-009 as APT-033 extends it to these `POST` operations.
 A cancellation MUST be a new state of the booking, never a `DELETE`.
 The interface MUST ask the authorization engine on every request, under IAM-050.
 

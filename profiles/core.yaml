@@ -23,4 +23,5 @@ defaults:
 retentionClasses:
   - code: booking-short
     period: P3M
-    appliesWhen: {en: "A booking record that serves no administrative purpose and no file with its own schedule.", fr: "Un dossier de rendez-vous qui ne sert à aucune fin administrative ni à aucun dossier qui a son propre calendrier."}
+    appliesTo: default
+    appliesWhen: {en: "A booking record for which no profile gives a longer class.", fr: "Un dossier de rendez-vous auquel aucun profil ne donne une catégorie plus longue."}

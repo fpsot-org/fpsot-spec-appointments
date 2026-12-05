@@ -31,7 +31,7 @@ Each requirement has an ID from `APT-001` to `APT-105`.
 == Adopt this spec
 
 Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
-It takes one service through every step, with seven synthetic cases as examples.
+It takes one service through every step, with eight synthetic cases as examples.
 A request for proposals can require a service, a front end, a waiting room, a profile or an operator to meet the conformance classes of APT-002.
 The comparison data in `jurisdictions/` shows how Canada, Québec and France handle the same topics.
 The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.

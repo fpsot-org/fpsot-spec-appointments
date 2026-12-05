@@ -1,0 +1,18 @@
+{
+  "specversion": "1.0",
+  "id": "019c7a00-00e0-7000-8000-000000000005",
+  "source": "/v1/appointments",
+  "type": "org.fpsot.appointments.time-zone.revalidated",
+  "time": "2026-10-28T14:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019c7a00-0f00-7000-8000-000000000002",
+  "dataschema": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.time-zone.revalidated.schema.json",
+  "data": {
+    "revalidationId": "019c7a00-0f00-7000-8000-000000000002",
+    "fromRelease": "2026d",
+    "toRelease": "2026f",
+    "checked": 1,
+    "changed": 1,
+    "revalidatedAt": "2026-10-28T14:00:00Z"
+  }
+}

@@ -5,7 +5,7 @@ include::_fpsot-terms.adoc[]
 This guide takes a public body from one service to conforming appointments.
 Each step cites the rule that it meets.
 It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
-The files in `examples/` follow seven synthetic cases through every step.
+The files in `examples/` follow eight synthetic cases through every step.
 
 == Name the law
 
@@ -17,6 +17,8 @@ Keep every calendar, language rule and no-show policy in the profile, never in c
 == Describe the places and the services
 
 Give each service point the time zone of its own place, under APT-020.
+Give it a public name that names no program.
+
 Name each resource by its role, never by a staff member, under APT-021.
 Write each service type as data, under APT-022 and APT-023.
 State its duration, its cut-offs, its grace period and the data that it collects.
@@ -26,6 +28,7 @@ The file `examples/quebec-no-dst/appointments.json` shows a service point that n
 == Open the slots
 
 Write the opening hours in local time, and close on every holiday of the calendar, under APT-025.
+List the closure days of the body as exceptions when its profile marks the calendar incomplete.
 Create no slot in a gap or an overlap of daylight time, under APT-026.
 Store each slot with its local time, its zone and its instant, under APT-027.
 Record the release of the time zone database too.
@@ -44,7 +47,10 @@ Link the application that a booking serves, and count open bookings by its refer
 Record each check-in, under APT-040.
 Let a person record a no-show only after the end and the grace period, under APT-041 and APT-042.
 Apply a consequence only under a policy of the profile, under APT-043.
-Send a notice with a path to give a reason, under APT-044.
+Write the excuse terms of the program in the service type.
+
+Let a person decide each consequence, and send a notice with a path to give a reason, under APT-044.
+Wait for the excuse deadline before a block or an abandonment, under APT-045.
 The file `examples/no-show/appointments.json` shows a fee and its reversal.
 
 == Serve walk-ins
@@ -62,8 +68,10 @@ Sign each admission token, bind it to one session per person, and keep personal 
 == Tell people
 
 Confirm each booking and each change, under APT-070.
-Remind about 48 hours before, with the place and the time but never a sensitive program, under APT-071.
+Remind about 48 hours before, with the public name of the place and the time, under APT-071.
+Never name a sensitive program.
 Offer an iCalendar file with a stable UID and a growing sequence, under APT-074 and APT-075.
+Link it to the manage page, never to the secret manage link, under APT-073.
 
 == Keep other routes open
 

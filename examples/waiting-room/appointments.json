@@ -7,6 +7,10 @@
         "en": "Example Testing Centre",
         "fr": "Centre d’examens Exemple"
       },
+      "publicName": {
+        "en": "Example Centre, 250 rue Exemple",
+        "fr": "Centre Exemple, 250 rue Exemple"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
       "timeZone": "America/Toronto",
@@ -141,8 +145,18 @@
       "manageDomains": [
         "rendezvous.example.org"
       ],
+      "managePageUri": "https://rendezvous.example.org/manage",
       "waitingRoom": true,
-      "noShowPolicy": "road-test-no-show-fee"
+      "noShowPolicy": "road-test-no-show-fee",
+      "noShowTerms": {
+        "excusePeriod": "P30D",
+        "excusePath": {
+          "en": "Write to the service centre or call it within 30 days, with the reason you could not come.",
+          "fr": "Écrivez au centre de services ou appelez-le dans les 30 jours, avec la raison pour laquelle vous n’avez pas pu venir."
+        },
+        "noticeTemplate": "no-show-fee-notice",
+        "timing": "immediate-with-reversal"
+      }
     }
   ],
   "availabilities": [
@@ -278,7 +292,8 @@
       "checkInCode": "5582",
       "manageLink": {
         "uri": "https://rendezvous.example.org/manage/a6f01b7ede3b11f213c3e01f59",
-        "expiresAt": "2026-12-10T14:45:00Z"
+        "expiresAt": "2026-12-10T14:45:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,

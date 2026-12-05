@@ -8,7 +8,7 @@ After a few priority calls in a row, it calls the longest wait next, so that nob
 Service BC can call people by name on its display boards, which trades privacy for recognition.
 This page sets the walk-in ticket, the queue, the call and the published wait.
 
-image::../../diagrams/ticket-lifecycle-en.svg["State diagram of a ticket: it is issued and waits; it is called, and can be called again; it is served at a counter, put on hold, or transferred to another queue; it ends served, cancelled, expired or as a no-show after its last call."]
+image::../../diagrams/ticket-lifecycle-en.svg["State diagram of a ticket: it is issued and waits; it is called, and can be called again; it is served at a counter, put on hold, or transferred to another queue; it ends served, canceled, expired or as a no-show after its last call. The diagram is simplified, and the table of APT-050 lists every move."]
 
 == Tickets
 
@@ -38,7 +38,7 @@ Its number MUST be unique within one service point, one queue and one local day.
 The count MUST start again at local midnight in the zone of the service point.
 A ticket MUST NOT hold personal data, and MUST NOT open the booking or anything else online.
 The ticket MUST NOT be the reference of a booking, under APT-039.
-Its code is a display code, not an identifier, under DAT-061 and DAT-062.
+Its code is a display code, not an identifier, and its `id` stays an identifier under DAT-061 to DAT-063.
 
 A number on a slip replaces the name of a person in a public room.
 Its scope is one room for one day, so it needs no check character.
@@ -50,8 +50,13 @@ A queue code MUST be one or two capital letters, without I and O.
 A profile MAY restrict the codes that announcements say aloud.
 A call MUST say the name of the queue and the number by default, such as "Passports, 41".
 
+Each queue MUST declare whether it serves a sensitive service type under APT-023.
+A call of such a queue MUST NOT say the name of the queue.
+It says the counter and the number only, such as "Counter 3, number 41".
+
 B, D, E, G, P, T and V sound alike in English, and some letters sound alike in French too.
 A name and a number heard together are harder to mistake.
+Yet "Addiction services, 41" said aloud in a shared waiting room tells everyone why the person came.
 
 == Calls
 

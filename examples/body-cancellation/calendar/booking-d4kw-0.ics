@@ -30,11 +30,13 @@ SUMMARY:Appointment at Example Service Centre
 LOCATION:Example Service Centre\, Maple Street\, 100 Maple Example Street\,
   Toronto ON X0X 0X0
 GEO:43.6532;-79.3832
-DESCRIPTION:Booking reference: D4KW-8N2Q-Q. To change or cancel: https://bo
- oking.example.org/manage/7c097dfddc05d35bd0e8972aa6
-URL:https://booking.example.org/manage/7c097dfddc05d35bd0e8972aa6
+DESCRIPTION:Booking reference: D4KW-8N2Q-Q. To change or cancel\, sign in o
+ r enter the reference with a code that we send you: https://booking.exampl
+ e.org/manage
+URL:https://booking.example.org/manage
 STATUS:CONFIRMED
 CLASS:PRIVATE
+ORGANIZER;CN=Example Federal Body:mailto:no-reply@booking.example.org
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY

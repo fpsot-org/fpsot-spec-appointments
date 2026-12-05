@@ -21,6 +21,16 @@ The term base already holds *reference number*, *service standard*, *retention c
 11. **adjustment → « accommodement »**, after *accommodement raisonnable* of the Québec disability policy. The English pages say "adjustment" for a coded need, such as an interpreter, after the cross-government appointment pattern of the United Kingdom.
 12. **Spelling of our codes.** English prose is US spelling ("canceled"), but the state codes keep `cancelled-by-person` and `cancelled-by-body`, after the plan and the `cancelled` value of the applications model, and iCalendar writes `CANCELLED`. The lead may prefer `canceled-*` codes before the first release; changing them later would be a breaking change.
 13. **Notification class.** The model names its class `AppointmentNotification`, since the imported applications model already holds a class named `Notification`.
+14. **non-transferable → « incessible »** (a booking that only its subject may use). It is the legal adjective for a right that cannot be assigned; *non transférable* is the plainer candidate. To confirm.
+15. **hoarding → « accaparement »** (booking slots to hold or resell them). To confirm.
+16. **buffer → « marge »** (busy time of the resources before or after a slot). *Temps tampon* is another candidate. To confirm.
+17. **minimum notice → « préavis minimal »** (how long before the start a booking must be made). To confirm.
+18. **anti-starvation rule → « règle contre l'attente indéfinie »**. A descriptive phrase; *règle anti-famine* copies the computing term and reads oddly in French. To confirm.
+19. **keyed pseudonym → « pseudonyme à clé »**, after the observability specification (OBS-093). To confirm against its French text.
+20. **pre-application → « prédemande »**, the form of the French passport service (*pré-demande* on ANTS pages). The pages write it without a hyphen, after the rectified spelling.
+21. **reversal of a no-show → « levée de la non-présentation »**, verb « lever la non-présentation ». The draft said « annuler / annulation », which collides with « annulation » for a cancellation. *Révocation* is the other candidate.
+22. **public name → « nom public »** of a service point, the neutral name that reminders, calendar files and displays use. To confirm.
+23. **business event → « événement d'affaires »** and **process mining → « exploration de processus »**, aligned with the French text of the observability specification.
 
 ```yaml
   - id: appointment
@@ -65,8 +75,8 @@ The term base already holds *reference number*, *service standard*, *retention c
     source: {name: "Grand dictionnaire terminologique, fiche 8417745 (défaillance preferred; non-présentation accepted); see decision 3", url: "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8417745", checked: "2026-11-28"}
   - id: no-show-policy
     kind: term
-    en: {full: "no-show policy", definition: "The data that a consequence of a no-show needs: its legal basis, its cancellation window, its excuse path and its notice."}
-    fr: {full: "politique de non-présentation", definition: "Données dont a besoin une conséquence d’une non-présentation : son fondement juridique, son délai d’annulation, sa voie d’excuse et son avis."}
+    en: {full: "no-show policy", definition: "The data of a profile that a consequence of a no-show needs from the law: its consequence, its legal basis, its cancellation window and the misses that it counts."}
+    fr: {full: "politique de non-présentation", definition: "Données d’un profil dont a besoin une conséquence d’une non-présentation selon la loi : sa conséquence, son fondement juridique, son délai d’annulation et les absences qu’elle compte."}
     source: {name: "FPSOT appointments specification, APT-043; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
   - id: walk-in
     kind: term
@@ -128,4 +138,69 @@ The term base already holds *reference number*, *service standard*, *retention c
     en: {full: "adjustment", definition: "A coded need of a person for an appointment, such as an interpreter or a step-free room, that the booking takes as a resource."}
     fr: {full: "accommodement", definition: "Besoin codé d’une personne pour un rendez-vous, comme un interprète ou une salle sans marche, que le rendez-vous prend comme ressource."}
     source: {name: "Politique L'accès aux documents et aux services offerts au public pour les personnes handicapées (accommodement raisonnable); French form to confirm, see decision 11", url: "https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services", checked: "2026-11-28"}
+  - id: public-name
+    kind: term
+    en: {full: "public name", definition: "The neutral name of a service point, which names no program, and which reminders, calendar exports and public displays use."}
+    fr: {full: "nom public", definition: "Nom neutre d’un point de service, qui ne nomme aucun programme, et qu’emploient les rappels, les exportations de calendrier et les affichages publics."}
+    source: {name: "FPSOT appointments specification, APT-020; French form to confirm, see decision 22", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: check-in-rule
+    kind: term
+    en: {full: "check-in rule", definition: "A rule that a service type declares, with a code, a version and a condition in plain language, which may record an outcome without staff."}
+    fr: {full: "règle d’enregistrement", definition: "Règle que déclare un type de service, avec un code, une version et une condition en langage clair, qui peut consigner un résultat sans le personnel."}
+    source: {name: "FPSOT appointments specification, APT-041; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: excuse-deadline
+    kind: term
+    en: {full: "excuse deadline", definition: "The local date of a no-show plus the excuse period of the service type, until which the person may give a reason."}
+    fr: {full: "échéance d’excuse", definition: "Date locale d’une non-présentation plus le délai d’excuse du type de service, jusqu’à laquelle la personne peut donner une raison."}
+    source: {name: "FPSOT appointments specification, APT-045; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: no-show-reversal
+    kind: term
+    en: {full: "reversal of a no-show", definition: "The act by which staff replace a recorded no-show with another outcome, with a reason, which withdraws each consequence."}
+    fr: {full: "levée de la non-présentation", definition: "Acte par lequel le personnel remplace une non-présentation consignée par un autre résultat, avec un motif, ce qui retire chaque conséquence."}
+    source: {name: "FPSOT appointments specification, APT-042; French form proposed, see decision 21", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: manage-page
+    kind: term
+    en: {full: "manage page", definition: "A page on a domain of the body, with no secret in its address, that asks for the reference with a second factor, or a sign-in, before it opens a booking."}
+    fr: {full: "page de gestion", definition: "Page sur un domaine de l’organisme, sans secret dans son adresse, qui demande le numéro avec un second facteur, ou une connexion, avant d’ouvrir un rendez-vous."}
+    source: {name: "FPSOT appointments specification, APT-073 and APT-074; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: group-slot
+    kind: term
+    en: {full: "group slot", definition: "A time slot whose capacity holds several bookings, and which counts once against each of its resources."}
+    fr: {full: "plage horaire de groupe", definition: "Plage horaire dont la capacité contient plusieurs rendez-vous, et qui compte une seule fois pour chacune de ses ressources."}
+    source: {name: "FPSOT appointments specification, APT-032; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: non-transferable
+    kind: term
+    en: {full: "non-transferable", definition: "Said of a booking that keeps its subject across its replacements, and that only its subject, a representative on record or staff may book, change or cancel."}
+    fr: {full: "incessible", definition: "Se dit d’un rendez-vous qui garde sa personne visée dans ses remplacements, et que seuls sa personne visée, un représentant au dossier ou le personnel peuvent réserver, modifier ou annuler."}
+    source: {name: "FPSOT appointments specification, APT-096; French form to confirm, see decision 14", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: hoarding
+    kind: term
+    en: {full: "hoarding", definition: "Booking more slots than one needs, to hold them or to resell them."}
+    fr: {full: "accaparement", definition: "Fait de réserver plus de plages horaires qu’il n’en faut, pour les garder ou les revendre."}
+    source: {name: "FPSOT appointments specification, APT-096 and APT-097; French form to confirm, see decision 15", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: buffer
+    kind: term
+    en: {full: "buffer", definition: "Busy time of the resources before or after a slot, which no booking takes."}
+    fr: {full: "marge", definition: "Temps occupé des ressources avant ou après une plage horaire, qu’aucun rendez-vous ne prend."}
+    source: {name: "FPSOT appointments specification, APT-022; French form to confirm, see decision 16", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: minimum-notice
+    kind: term
+    en: {full: "minimum notice", definition: "How long before the start of a slot a person must book it."}
+    fr: {full: "préavis minimal", definition: "Temps avant le début d’une plage horaire où une personne doit au plus tard la réserver."}
+    source: {name: "FPSOT appointments specification, APT-022; French form to confirm, see decision 17", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: anti-starvation-rule
+    kind: term
+    en: {full: "anti-starvation rule", definition: "The rule of a queue by which, after a stated count of calls out of arrival order, the next call takes the longest wait."}
+    fr: {full: "règle contre l’attente indéfinie", definition: "Règle d’une file d’attente selon laquelle, après un nombre déclaré d’appels hors de l’ordre d’arrivée, l’appel suivant prend l’attente la plus longue."}
+    source: {name: "FPSOT appointments specification, APT-054; French form to confirm, see decision 18", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: keyed-pseudonym
+    kind: term
+    en: {full: "keyed pseudonym", definition: "A value that a keyed hash derives from an account or a key, which lets a service count without knowing who the person is."}
+    fr: {full: "pseudonyme à clé", definition: "Valeur qu’un hachage à clé tire d’un compte ou d’une clé, et qui permet à un service de compter sans savoir qui est la personne."}
+    source: {name: "FPSOT observability specification, OBS-093; FPSOT appointments specification, APT-061 and APT-063; see decision 19", url: "https://github.com/fpsot-org/fpsot-spec-appointments", checked: "2026-12-05"}
+  - id: pre-application
+    kind: term
+    en: {full: "pre-application", definition: "An application that a person starts online before an appointment, whose number keys that appointment."}
+    fr: {full: "prédemande", definition: "Demande qu’une personne commence en ligne avant un rendez-vous, et dont le numéro sert de clé à ce rendez-vous."}
+    source: {name: "Agence nationale des titres sécurisés, coordination interface; see decision 20", url: "https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs", checked: "2026-11-28"}
 ```

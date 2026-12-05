@@ -94,7 +94,7 @@ Aucune norme ouverte et aucun modèle commun n’existe pour les billets sans re
 
 Le billet d’APT-051 suit la forme courante de link:https://raw.githubusercontent.com/novosga/novosga/ac8c911cb696f8285ee65558be02e2faf0ce3fce/src/Entity/Senha.php[NovoSGA] : un code de file et trois chiffres.
 link:https://raw.githubusercontent.com/bcgov/queue-management/ce51cc6606124e4ec6d040adfc97c3a9031170b0/api/app/models/theq/citizen.py[The Q] de Service BC garde une période pour chaque état.
-Ces périodes donnent les temps d’attente, comme le font les événements métier d’APT-056.
+Ces périodes donnent les temps d’attente, comme le font les événements d’affaires d’APT-056.
 La salle d’attente d’APT-060 à APT-066 s’inspire de la link:https://developers.cloudflare.com/waiting-room/about/[Cloudflare Waiting Room] et de Queue-it.
 Elle s’inspire aussi de la link:https://raw.githubusercontent.com/aws-solutions/virtual-waiting-room-on-aws/e43fb92d5d7d58248161c5c69ea7381e5bb3c727/docs/software-architecture.md[Virtual Waiting Room on AWS], aujourd’hui archivée.
 Aucune n’est une norme, et aucune n’est exigée.

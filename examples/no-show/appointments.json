@@ -7,6 +7,10 @@
         "en": "Example Testing Centre",
         "fr": "Centre d’examens Exemple"
       },
+      "publicName": {
+        "en": "Example Centre, 250 rue Exemple",
+        "fr": "Centre Exemple, 250 rue Exemple"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
       "timeZone": "America/Toronto",
@@ -141,8 +145,28 @@
       "manageDomains": [
         "rendezvous.example.org"
       ],
+      "managePageUri": "https://rendezvous.example.org/manage",
       "waitingRoom": false,
-      "noShowPolicy": "road-test-no-show-fee"
+      "noShowPolicy": "road-test-no-show-fee",
+      "noShowTerms": {
+        "excusePeriod": "P30D",
+        "excusePath": {
+          "en": "Write to the service centre or call it within 30 days, with the reason you could not come.",
+          "fr": "Écrivez au centre de services ou appelez-le dans les 30 jours, avec la raison pour laquelle vous n’avez pas pu venir."
+        },
+        "noticeTemplate": "no-show-fee-notice",
+        "timing": "immediate-with-reversal"
+      },
+      "checkInRules": [
+        {
+          "code": "no-check-in-by-grace-end",
+          "version": "1.0.0",
+          "condition": {
+            "en": "No kiosk or staff check-in came by the end of the booking and its grace period.",
+            "fr": "Aucun enregistrement à la borne ou par le personnel n’a eu lieu avant la fin du rendez-vous et de son délai de grâce."
+          }
+        }
+      ]
     }
   ],
   "availabilities": [
@@ -270,7 +294,7 @@
             "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
             "authorityCheckedAt": "2026-11-21T15:00:00Z"
           },
-          "reason": "reasonable-excuse"
+          "reason": "excused-after-no-show"
         }
       ],
       "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
@@ -329,7 +353,8 @@
       ],
       "manageLink": {
         "uri": "https://rendezvous.example.org/manage/73ed49d6076ecc99c1c23742b7",
-        "expiresAt": "2026-11-19T14:45:00Z"
+        "expiresAt": "2026-11-19T14:45:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,
@@ -366,6 +391,7 @@
       "channel": "sms",
       "language": "fr",
       "template": "rappel-lieu-et-heure",
+      "text": "Rappel : vous avez un rendez-vous au Centre Exemple, 250 rue Exemple, le mardi 17 novembre 2026 à 9 h, heure de l’Est. Si vous n’en avez plus besoin, annulez-le pour qu’une autre personne puisse le prendre.",
       "statesTime": {
         "localDateTime": "2026-11-17T09:00:00",
         "timeZone": "America/Toronto"

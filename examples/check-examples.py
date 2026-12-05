@@ -5,8 +5,9 @@ Usage: python3 -I examples/check-examples.py [ROOT]
 
 ROOT is the repository root, by default the parent of this folder. The check reads
 model/appointments.yaml with its imports, profiles/, registry/events/ and examples/. It needs the
-Python standard library and PyYAML only (examples/requirements.txt), and the time zone database of
-the system for zoneinfo.
+Python standard library, PyYAML and tzdata (examples/requirements.txt). It reads the zones from the
+tzdata package when it is installed, and otherwise from the time zone database of the system, and
+fails when a slot or a booking records another release than the one that it loaded (DAT-033).
 
 It runs three kinds of checks, and reports every failure with the rule it breaks.
 
@@ -26,21 +27,28 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   or an overlap of daylight time, inside the opening hours and outside the exceptions; bookings
   move only along the table of APT-036, take every resource they need in one booking without
   passing any capacity, keep one open booking per key, link the application they serve, keep their
-  reference and calendar UID across a replacement, count only the changes of the person, and give
-  a manage link that opens one booking and expires in time; no-shows are recorded by a person or a
-  declared rule after the end and the grace period, and reversed with a reason; consequences follow
-  a policy of the profile, with a notice and an excuse deadline, and are withdrawn on a reversal;
-  notifications and reminders name a place and a time, never the program of a sensitive service,
-  never ask for payment or data, and link only to the domains of the body; each calendar export
-  has a stable random UID, a SEQUENCE that grows by one, TZID times with a matching VTIMEZONE,
-  STATUS:CANCELLED on a cancellation, no RRULE in the event and the reference in its description;
-  body cancellations are notified and offered rebooking on slots that nobody else took in time;
-  tickets carry a queue code and a daily number unique per place, queue and day, no personal data,
-  a counter on each call, a rule for each call out of arrival order, and a history that moves only
-  along the table of APT-050; waiting-room releases publish their fairness rule before the
-  pre-queue, draw a random order at the opening and record its digest, admit by position, and sign
-  tokens that bind one entry, hold no personal data and expire as declared; re-validations cover
-  every future booking; events hold no personal value; the English and French features match.
+  reference, calendar UID and subject across a replacement, count only the changes of the person,
+  and give a manage link that opens one booking, expires in time and asks for a second factor when
+  the booking is non-transferable; group slots count once against each resource; no-shows are
+  recorded by a person or a rule that the service type declares, after the end and the grace
+  period, and reversed with a reason code; consequences follow a policy of the profile and the
+  terms of the service type, are decided by a person, wait for the excuse deadline when they must,
+  count the misses and never follow a move by the body that did not reach the person; retention
+  classes follow the condition of their profile; notifications and reminders name a place by its
+  public name and a time, never the program of a sensitive service, never ask for payment or data,
+  and link only to the domains of the body; each calendar export has a stable random UID, a
+  SEQUENCE that grows by one, TZID times with a matching VTIMEZONE that the check can read, an
+  ORGANIZER of the body, STATUS:CANCELLED on a cancellation, no RRULE in the event, the reference
+  and the manage page in its description and never the secret manage link; body cancellations are
+  notified and offered rebooking on slots that nobody else took in time; tickets carry a queue
+  code and a daily number unique per place, queue and day, no personal data, a counter on each
+  call, a rule for each call out of arrival order, and a history that moves only along the table
+  of APT-050, and sensitive queues are called without their name; waiting-room releases publish
+  their fairness rule before the pre-queue, hold one entry per pseudonym, draw a random order at
+  the opening and record its digest, admit by position, and sign tokens that bind one entry, hold
+  no personal data and expire as declared; re-validations cover every future booking, refer a kept
+  time that no longer exists, check the resources again and export the booking again; events hold
+  no personal value; the English and French features match.
 """
 import base64
 import glob
@@ -51,6 +59,7 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
+import zoneinfo
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -85,10 +94,35 @@ TICKET_MOVES = {None: {"issued"}, "issued": {"waiting", "cancelled"},
                 "on-hold": {"called", "waiting", "serving", "cancelled", "expired"},
                 "no-show": {"waiting"},
                 "served": set(), "cancelled": set(), "transferred": set(), "expired": set()}
+AFTER_EXCUSE = {"rebooking-block", "lower-priority", "application-abandonment"}
+# Reasons that statistics of cancellations by persons leave out (APT-036).
+HELD_ENDS = {"hold-expired", "person-left"}
 TOKEN_CLAIMS = {"aud", "sub", "jti", "iat", "nbf", "exp", "pos"}
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 failures = []
+
+
+def loaded_release():
+    """The release of the time zone database that zoneinfo reads: the pinned tzdata package when it
+    is installed, otherwise the version line of tzdata.zi in the system folder of zones."""
+    try:
+        import tzdata
+        zoneinfo.reset_tzpath(to=[])
+        return tzdata.IANA_VERSION
+    except ImportError:
+        pass
+    for folder in zoneinfo.TZPATH:
+        path = os.path.join(folder, "tzdata.zi")
+        if os.path.isfile(path):
+            first = open(path, encoding="utf-8").readline()
+            m = re.match(r"#\s*version\s+(\S+)", first)
+            if m:
+                return m.group(1)
+    return None
+
+
+TZDB = loaded_release()
 
 
 def fail(where, message, rule):
@@ -341,6 +375,8 @@ def check_profiles(model, root):
                 fail(where, f"no-show policy {pol.get('code')} names no legal basis among the sources of the profile", "APT-043")
             if pol.get("consequence") == "fee" and not pol.get("feeItem"):
                 fail(where, f"no-show policy {pol.get('code')} charges a fee without a fee item of the fees specification", "APT-043, APT-101")
+            if pol.get("missesBeforeConsequence", 1) > 1 and not pol.get("countingPeriod"):
+                fail(where, f"no-show policy {pol.get('code')} counts several misses without a counting period", "APT-043")
         for r in p.get("rules") or []:
             for sid in r.get("sourceIds") or []:
                 cites(sid, f"rule {r.get('code')}")
@@ -405,6 +441,12 @@ def check_service_points(c):
             fail(w, "is virtual, so it gives where the person joins", "APT-020")
         if zone(sp.get("timeZone", "")) is None:
             fail(w, f"{sp.get('timeZone')} is not a zone of the time zone database", "APT-020, DAT-030")
+        sensitive = [st for st in c.st.values() if sp["id"] in (st.get("servicePoints") or []) and st.get("sensitive", True)]
+        for lang, pub in (sp.get("publicName") or {}).items():
+            for st in sensitive:
+                for title in (st.get("title") or {}).values():
+                    if title.lower() in pub.lower():
+                        fail(w, f"its public name names the program {title!r} of a sensitive service", "APT-020")
         legal = c.profile_items(sp.get("profiles"), "legalTimeZones")
         if legal and sp.get("timeZone") not in {z["timeZone"] for _, z in legal}:
             fail(w, f"its zone {sp.get('timeZone')} is none of the legal time zones of its profiles", "APT-012, APT-020")
@@ -441,9 +483,25 @@ def check_service_types(c):
             if f.get("category") == "program-need" and f.get("mandatory") is None:
                 fail(w, f"field {f.get('field')} states whether it is mandatory", "APT-080")
         if st.get("noShowPolicy"):
-            pols = {p["code"] for _, p in c.profile_items(st.get("profiles"), "noShowPolicies")}
-            if st["noShowPolicy"] not in pols:
+            pols = {p["code"]: p for _, p in c.profile_items(st.get("profiles"), "noShowPolicies")}
+            pol = pols.get(st["noShowPolicy"])
+            terms = st.get("noShowTerms")
+            if pol is None:
                 fail(w, f"its no-show policy {st['noShowPolicy']} is not a policy of its profiles", "APT-043")
+            elif not terms:
+                fail(w, "names a no-show policy without the terms of its program", "APT-043")
+            else:
+                for k in ("excusePeriod", "excusePath", "noticeTemplate"):
+                    if pol.get(k) is not None and terms.get(k) != pol[k]:
+                        fail(w, f"its {k} differs from the {k} that its policy takes from the law", "APT-043")
+                if pol.get("consequence") in AFTER_EXCUSE and terms.get("timing") != "after-excuse-period":
+                    fail(w, f"applies a {pol.get('consequence')} before the excuse period ends", "APT-045")
+        codes = [r.get("code") for r in st.get("checkInRules") or []]
+        if len(codes) != len(set(codes)):
+            fail(w, "declares two check-in rules with one code", "APT-041")
+        page = re.sub(r"^https://([^/]+)/.*$", r"\1", st.get("managePageUri", ""))
+        if page not in (st.get("manageDomains") or []):
+            fail(w, "its manage page is not on a domain of the body", "APT-073")
         for d in st.get("manageDomains") or []:
             if not SYNTHETIC_HOST.search(d):
                 fail(w, f"the domain {d} is not reserved for documentation", "APT-103")
@@ -470,6 +528,8 @@ def check_availability(c):
                     cal = cr
             if cal is None:
                 fail(w, f"names the calendar {av['calendar']}, which no profile of its service point holds", "APT-025, APP-055")
+            elif cal.get("complete") is False:
+                fail(w, f"closes on the calendar {av['calendar']}, which its profile marks incomplete", "APT-013, APT-025")
         if cal:
             days = {wd for rule in av.get("rules") or [] for wd in rule.get("weekdays") or []}
             closed = {e["date"] for e in av.get("exceptions") or [] if "start" not in e}
@@ -514,6 +574,8 @@ def within_hours(c, s):
 
 
 def check_times(c, w, x, sp, rule):
+    if x.get("tzdbRelease") != TZDB:
+        fail(w, f"records the release {x.get('tzdbRelease')}, but the check loaded {TZDB}, so its instants cannot be checked", "APT-027, DAT-033")
     for key, inst in (("start", "startAt"), ("end", "endAt")):
         zl = x.get(key) or {}
         if sp and zl.get("timeZone") != sp.get("timeZone"):
@@ -542,6 +604,8 @@ def check_slots(c):
                 fail(w, f"takes the resource {rid}, which is not a resource of its service point", "APT-032")
         if s.get("state") not in ("removed", "blocked") and not within_hours(c, s):
             fail(w, "lies outside the opening hours of its availability, or on an exception", "APT-025")
+        if st and s.get("capacity") != st.get("capacityPerSlot"):
+            fail(w, f"has the capacity {s.get('capacity')}, not the capacity per slot of its service type", "APT-022, APT-032")
         if s.get("state") == "held" and not s.get("holdExpiresAt"):
             fail(w, "is held without an expiry", "APT-031")
         if s.get("state") in ("removed", "blocked") and not s.get("removedReason"):
@@ -591,13 +655,25 @@ def check_bookings(c):
             if i and h.get("at", "") < hist[i - 1].get("at", ""):
                 fail(w, "its history is not in order", "APT-036")
             actor_ok(c, w, h.get("actor") or {}, b.get("subjectPartyId"), "APT-036")
+            if prev == "held" and h.get("state") == "cancelled-by-person" and h.get("reason") not in HELD_ENDS:
+                fail(w, "ends its hold as a cancellation by the person without the reason hold-expired or person-left", "APT-036")
+            if prev == "no-show" and h.get("state") == "cancelled-by-person" and h.get("reason") != "excused-after-no-show":
+                fail(w, "reverses its no-show to a cancellation by the person without the reason excused-after-no-show", "APT-036")
             prev = h.get("state")
         if hist and b.get("state") != hist[-1].get("state"):
             fail(w, f"its state {b.get('state')} is not the last state of its history", "APT-036")
         if b.get("channel") not in (st.get("channels") or []):
             fail(w, f"was made through {b.get('channel')}, which its service type does not offer", "APT-023")
-        if b.get("retentionClass") != st.get("retentionClass"):
-            fail(w, "keeps another retention class than its service type", "APT-082")
+        classes = {r.get("appliesTo"): r["code"] for _, r in c.profile_items(st.get("profiles"), "retentionClasses")}
+        want = st.get("retentionClass")
+        if st.get("linkedToApplication") and "linked-application" in classes:
+            want = classes["linked-application"]
+            if st.get("retentionClass") != want:
+                fail(w, f"serves an application, yet its service type keeps it in {st.get('retentionClass')}, not in {want}", "APT-082")
+        if b.get("consequences") and "consequence-applied" in classes:
+            want = classes["consequence-applied"]
+        if b.get("retentionClass") != want:
+            fail(w, f"keeps the retention class {b.get('retentionClass')}, not the class {want} that its profiles give it", "APT-082")
         if b.get("nonTransferable") != st.get("nonTransferable"):
             fail(w, "does not copy the non-transferable flag of its service type", "APT-096")
         if st.get("checkInCode") and not b.get("checkInCode"):
@@ -661,6 +737,8 @@ def check_bookings(c):
                     fail(w, f"replaces a booking in the state {old.get('state')}", "APT-037")
                 if old.get("reference") != b.get("reference"):
                     fail(w, "does not keep the reference of the booking it replaces", "APT-037")
+                if old.get("subjectPartyId") != b.get("subjectPartyId"):
+                    fail(w, "does not keep the subject of the booking it replaces", "APT-037, APT-096")
                 if old.get("calendarUid") != b.get("calendarUid"):
                     fail(w, "does not keep the calendar UID of the booking it replaces", "APT-037, APT-075")
                 end_old = (old.get("stateHistory") or [{}])[-1].get("at", "")
@@ -678,6 +756,8 @@ def check_bookings(c):
         limit = instant(b["endAt"]) + (duration(st.get("outcomeWindow")) or timedelta())
         if ml.get("expiresAt") and instant(ml["expiresAt"]) > limit:
             fail(w, "its manage link outlives the outcome window", "APT-073")
+        if b.get("nonTransferable") and ml.get("secondFactor") is not True:
+            fail(w, "is non-transferable, yet its manage link changes or cancels it without a second factor", "APT-073, APT-096")
         others = [o for o in c.bookings.values() if o is not b and o.get("manageLink", {}).get("uri") == ml.get("uri")]
         if others:
             fail(w, "shares its manage link with another booking", "APT-073")
@@ -695,8 +775,11 @@ def check_bookings(c):
             else:
                 h = hist[states.index("no-show")]
                 a = ns.get("actor") or {}
+                declared = {r.get("code") for r in st.get("checkInRules") or []}
                 if a.get("role") == "service" and not h.get("ruleApplied"):
                     fail(w, "was recorded as a no-show by the service without a declared check-in rule", "APT-041, APT-042")
+                elif a.get("role") == "service" and h.get("ruleApplied") not in declared:
+                    fail(w, f"was recorded as a no-show under {h.get('ruleApplied')}, which is not a check-in rule that its service type declares", "APT-041, APT-042")
                 if a.get("role") not in ("staff", "service"):
                     fail(w, "was recorded as a no-show by someone other than staff or the service", "APT-042")
                 grace = instant(b["startAt"]) + (duration(st.get("gracePeriod")) or timedelta())
@@ -716,23 +799,31 @@ def check_bookings(c):
         elif ns:
             fail(w, "has a no-show record without the no-show state", "APT-042")
         check_consequences(c, w, b, st)
-    # Capacity of every resource (APT-032).
-    spans = {}
+    # Capacity (APT-032): the bookings of one slot within its capacity, and the slots that overlap on
+    # a resource, buffers included, within the capacity of the resource; a group slot counts once.
+    per_slot, spans = {}, {}
     for b in c.bookings.values():
         if b.get("state") not in OCCUPYING:
             continue
         st = st_by.get(b.get("serviceType")) or {}
         s = instant(b["startAt"]) - (duration(st.get("bufferBefore")) or timedelta())
         e = instant(b["endAt"]) + (duration(st.get("bufferAfter")) or timedelta())
+        key = tuple(sorted(b.get("slotIds") or [b["id"]]))
+        per_slot.setdefault(key, []).append(b)
         for rid in b.get("resourceIds") or []:
-            spans.setdefault(rid, []).append((s, e, b))
-    for rid, items in spans.items():
+            spans.setdefault(rid, {})[key] = (s, e, b)
+    for key, bs in per_slot.items():
+        cap = min((c.slots.get(sid) or {}).get("capacity", 1) for sid in key) if all(sid in c.slots for sid in key) else 1
+        if len(bs) > cap:
+            fail(f"{c.where}: slot {key[0]}", f"{len(bs)} bookings take it, more than its capacity {cap}", "APT-022, APT-032")
+    for rid, by_slot in spans.items():
         cap = (c.res.get(rid) or {}).get("capacity", 1)
+        items = list(by_slot.values())
         for s, e, b in items:
             overlap = [x for x in items if x[0] < e and s < x[1]]
             if len(overlap) > cap:
                 fail(f"{c.where}: resource {(c.res.get(rid) or {}).get('code')}",
-                     f"{len(overlap)} bookings overlap with booking {b.get('reference')}, more than its capacity {cap}", "APT-032")
+                     f"{len(overlap)} slots overlap with that of booking {b.get('reference')}, more than its capacity {cap}", "APT-032")
                 break
     # Open bookings per key (APT-038).
     for st in st_by.values():
@@ -777,15 +868,47 @@ def check_consequences(c, w, b, st):
         if k.get("decidedAt", "") < ns.get("recordedAt", ""):
             fail(w, "applies its consequence before the no-show was recorded", "APT-044")
         a = k.get("actor") or {}
-        if a.get("role") not in ("staff",) and not k.get("decisionRecordId"):
-            fail(w, "applies its consequence without a person or a decision record", "APT-044")
+        if a.get("role") != "staff" or not a.get("actingPartyId"):
+            # A decision record alone is not a person: its degree of automation can be fully-automated (DEC-060).
+            fail(w, "applies its consequence without a person who decides it", "APT-044")
         note = next((n for n in c.notes if n["id"] == k.get("noticeId")), None)
         if note is None or note.get("kind") != "no-show-notice" or note.get("bookingId") != b["id"]:
             fail(w, "applies its consequence without a notice to the person", "APT-044")
-        local = instant(k["decidedAt"]).astimezone(zone(b["start"]["timeZone"])).date()
-        want = (local + (duration(pol.get("excusePeriod")) or timedelta())).isoformat()
+        terms = st.get("noShowTerms") or {}
+        tz = zone(b["start"]["timeZone"])
+        local = instant(ns["recordedAt"]).astimezone(tz).date()
+        want = (local + (duration(terms.get("excusePeriod")) or timedelta())).isoformat()
         if k.get("excuseDeadline") != want:
-            fail(w, f"its excuse deadline {k.get('excuseDeadline')} is not the decision date plus the excuse period ({want})", "APT-043, APT-044")
+            fail(w, f"its excuse deadline {k.get('excuseDeadline')} is not the date of the no-show plus the excuse period ({want})", "APT-043, APT-045")
+        decided = instant(k["decidedAt"]).astimezone(tz).date().isoformat()
+        if (k.get("kind") in AFTER_EXCUSE or terms.get("timing") == "after-excuse-period") and decided <= k.get("excuseDeadline", ""):
+            fail(w, "applies its consequence before its excuse deadline has passed", "APT-045")
+        if terms.get("timing") == "after-excuse-period":
+            told = [n for n in c.notes if n.get("bookingId") == b["id"] and n.get("kind") == "no-show-notice"
+                    and n.get("sentAt", "") >= ns.get("recordedAt", "") and n.get("sentAt", "")[:10] <= k.get("excuseDeadline", "")]
+            if not told:
+                fail(w, "did not tell the person of the no-show and the excuse path before the excuse deadline", "APT-045")
+        # A move by the body that did not reach the person (APT-045).
+        moves = [n for n in c.notes if n.get("bookingId") == b["id"] and n.get("kind") == "time-change"]
+        old = c.bookings.get(b.get("replaces")) or {}
+        if old.get("state") == "cancelled-by-body":
+            moves += [n for n in c.notes if n.get("bookingId") == b["id"] and n.get("kind") in ("confirmation", "change")]
+        moves = [n for n in moves if n.get("sentAt", "") <= b.get("startAt", "")]
+        if moves and max(moves, key=lambda n: n.get("sentAt", "")).get("deliveryStatus") != "delivered":
+            fail(w, "has a consequence after a move by the body whose notice did not reach the person", "APT-045")
+        # Misses within the counting period (APT-043, APT-045).
+        need = pol.get("missesBeforeConsequence", 1)
+        since = instant(ns["recordedAt"]) - (duration(pol.get("countingPeriod")) or timedelta())
+        misses = 0
+        for x in c.bookings.values():
+            xn = x.get("noShow") or {}
+            if x.get("subjectPartyId") != b.get("subjectPartyId") or x.get("serviceType") != b.get("serviceType") or not xn:
+                continue
+            rev = xn.get("reversal")
+            if since <= instant(xn["recordedAt"]) <= instant(ns["recordedAt"]) and not (rev and rev.get("at", "") <= k.get("decidedAt", "")):
+                misses += 1
+        if misses < need:
+            fail(w, f"applies its consequence after {misses} miss(es), fewer than the {need} of its policy", "APT-043, APT-045")
         if k.get("kind") == "fee" and not k.get("feeOrderId"):
             fail(w, "charges a fee without a fee order", "APT-101")
         rev = ns.get("reversal")
@@ -810,6 +933,19 @@ def check_notifications(c):
         if n.get("kind") == "reminder":
             if n.get("namesProgram") and st.get("sensitive", True):
                 fail(w, "is a reminder that names the program of a sensitive service", "APT-071")
+            text = (n.get("text") or "").lower()
+            sp = c.sp.get(b.get("servicePointId")) or {}
+            pub = (sp.get("publicName") or {}).get(n.get("language"), "")
+            if not text:
+                fail(w, "is a reminder without the text that it sent", "APT-071")
+            elif st.get("sensitive", True):
+                if any(t.lower() in text for t in (st.get("title") or {}).values()):
+                    fail(w, "is a reminder that names the program of a sensitive service", "APT-071")
+                own = (sp.get("name") or {}).get(n.get("language"), "")
+                if own and own != pub and own.lower() in text:
+                    fail(w, "is a reminder that names the service point by its name, not by its public name", "APT-071")
+            if text and pub.lower() not in text:
+                fail(w, "is a reminder that does not name the service point by its public name", "APT-071")
             if not n.get("namesServicePoint") or n.get("statesTime") != b.get("start"):
                 fail(w, "is a reminder that does not name the service point and the time with its zone", "APT-071")
         if n.get("asksForPaymentOrData"):
@@ -847,10 +983,17 @@ def vtimezone_offset(comps, local):
     yearly rules of the form BYMONTH=m;BYDAY=nSU that the examples use."""
     best = None
     for comp in comps:
+        # The check reads DTSTART, TZOFFSETTO and a yearly RRULE of the form FREQ=YEARLY;BYMONTH=m;BYDAY=nSU
+        # only. It reads any other form as no answer, so the file fails rather than passes by chance.
+        if set(comp) - {"DTSTART", "TZOFFSETFROM", "TZOFFSETTO", "TZNAME", "RRULE"}:
+            return None
         start = datetime.strptime(comp["DTSTART"], "%Y%m%dT%H%M%S")
         times = []
         if "RRULE" in comp:
             r = dict(p.split("=") for p in comp["RRULE"].split(";"))
+            if set(r) != {"FREQ", "BYMONTH", "BYDAY"} or r["FREQ"] != "YEARLY" \
+                    or not re.fullmatch(r"-?[1-5]SU", r["BYDAY"]):
+                return None
             month, by = int(r["BYMONTH"]), r["BYDAY"]
             n = int(by[:-2])
             for year in (local.year - 1, local.year):
@@ -956,6 +1099,10 @@ def check_exports(c, root):
                 fail(w, f"has no VTIMEZONE for the TZID {m.group(2)}", "APT-074")
                 continue
             tz = zone(m.group(2))
+            if e.get("tzdbRelease") != TZDB:
+                # Made under another release, which the check does not hold: a later export of the
+                # same UID carries the rules of the loaded release (APT-028).
+                continue
             if tz and value:
                 lt = datetime.strptime(value, "%Y%m%dT%H%M%S")
                 off = lt.replace(tzinfo=tz).utcoffset()
@@ -969,6 +1116,16 @@ def check_exports(c, root):
             fail(w, f"its STATUS is not {e.get('status')}", "APT-074, APT-075")
         if e.get("method") == "cancel" and (status != "cancelled" or "ORGANIZER" not in ev):
             fail(w, "cancels without STATUS:CANCELLED and an ORGANIZER", "APT-075")
+        org_name, org = (ev.get("ORGANIZER") or [(None, None)])[0]
+        if not org or not org.lower().startswith("mailto:") or ";CN=" not in (org_name or ""):
+            fail(w, "has no ORGANIZER with a mailto: address and the name of the body", "APT-074")
+        secret = (b.get("manageLink") or {}).get("uri")
+        flat = "\n".join(f"{n}:{v}" for k in ev for n, v in ev[k]).replace("\\", "")
+        if secret and secret in flat:
+            fail(w, "holds the secret manage link of its booking", "APT-073, APT-074")
+        st0 = c.st.get(b.get("serviceType")) or {}
+        if get("URL") != st0.get("managePageUri"):
+            fail(w, "its URL is not the manage page of its service type", "APT-074")
         if get("CLASS") != "PRIVATE":
             fail(w, "is not CLASS:PRIVATE", "APT-074")
         if not ((get("LOCATION") and get("GEO")) or get("CONFERENCE")):
@@ -979,6 +1136,10 @@ def check_exports(c, root):
         summary = (get("SUMMARY") or "").lower()
         if st.get("sensitive", True) and any(t.lower() in summary for t in (st.get("title") or {}).values()):
             fail(w, "names the program of a sensitive service in its SUMMARY", "APT-071, APT-074")
+        sp = c.sp.get(b.get("servicePointId")) or {}
+        pub = (sp.get("publicName") or {}).get(b.get("language"), "")
+        if pub.lower() not in summary.replace("\\", ""):
+            fail(w, "its SUMMARY does not name the service point by its public name", "APT-074")
         if "ATTENDEE" in ev:
             fail(w, "names an attendee", "APT-074")
     for uid, items in by_uid.items():
@@ -991,6 +1152,8 @@ def check_exports(c, root):
         bk = c.bookings.get(last.get("bookingId")) or {}
         if bk.get("calendarSequence") != last.get("sequence"):
             fail(f"{c.where}: booking {bk.get('reference')}", "its calendar sequence is not that of its latest export", "APT-075")
+        if last.get("tzdbRelease") != bk.get("tzdbRelease"):
+            fail(f"{c.where}: booking {bk.get('reference')}", "its latest calendar export was not made under the release that the booking records", "APT-028, APT-074")
         for e in items:
             bb = c.bookings.get(e.get("bookingId")) or {}
             if e.get("status") == "cancelled" and bb.get("state") not in CANCELLED:
@@ -1035,6 +1198,9 @@ def check_offers(c):
 
 
 def check_tickets(c):
+    for (spid, qc), q in c.queues.items():
+        if q.get("sensitive") and q.get("announcesQueueName"):
+            fail(f"{c.where}: queue {qc}", "serves a sensitive service, yet its calls say the name of the queue", "APT-052")
     tickets = {t["id"]: t for t in c.doc.get("tickets") or []}
     seen = {}
     for t in tickets.values():
@@ -1143,6 +1309,9 @@ def check_waiting_rooms(c):
         if [e.get("position") for e in mine] != list(range(1, len(mine) + 1)):
             fail(w, "its positions are not 1 to n", "APT-061")
         pre = [e for e in mine if e.get("prequeue")]
+        seen_ps = [e.get("bindingPseudonym") for e in mine]
+        if len(seen_ps) != len(set(seen_ps)):
+            fail(w, "holds more than one entry for one pseudonym", "APT-061")
         for e in mine:
             if e.get("prequeue") != (e.get("arrivedAt", "") < r.get("releaseAt", "")):
                 fail(w, f"entry {e.get('position')} is marked in the pre-queue against its arrival", "APT-061")
@@ -1218,7 +1387,13 @@ def check_revalidations(c):
             b = c.bookings.get(x.get("bookingId")) or {}
             if x.get("start") != b.get("start"):
                 fail(w, "does not keep the local start of the booking", "APT-028")
-            got, _ = to_instant(x.get("start") or {})
+            got, ok = to_instant(x.get("start") or {})
+            if not ok:
+                if x.get("outcome") != "referred":
+                    fail(w, "kept a local time that no longer exists or occurs twice, and picked an instant instead of referring the booking to a person", "APT-028")
+                continue
+            if x.get("outcome") == "referred":
+                continue
             if x.get("instantAfter") != got:
                 fail(w, "its instant after the re-validation is not the instant of the local start", "APT-028")
             changed = x.get("instantAfter") != x.get("instantBefore")
@@ -1228,6 +1403,10 @@ def check_revalidations(c):
                 n = next((n for n in c.notes if n["id"] == x.get("notificationId")), None)
                 if n is None or n.get("kind") != "time-change":
                     fail(w, "changed the instant of a booking without telling the person", "APT-028")
+                if not x.get("resourcesRecheckedAt") or x["resourcesRecheckedAt"] < r.get("at", ""):
+                    fail(w, "changed the instant of a booking without checking its resources again", "APT-028")
+                if b.get("startAt") != got:
+                    fail(w, "changed the instant of a booking that still records the old one", "APT-028")
         for b in c.bookings.values():
             if b["id"] in done and b.get("tzdbRelease") != r.get("toRelease"):
                 fail(w, f"booking {b.get('reference')} does not record the release that checked it", "APT-027, APT-028")
@@ -1297,8 +1476,10 @@ def main():
     model = Model(os.path.join(root, "model", "appointments.yaml"))
     profiles = check_profiles(model, root)
     folders = sorted(glob.glob(os.path.join(root, "examples", "*", "appointments.json")))
-    if len(folders) < 7:
-        fail("examples", f"holds {len(folders)} examples, fewer than the seven of the conformance suite", "APT-102")
+    if len(folders) < 8:
+        fail("examples", f"holds {len(folders)} examples, fewer than the eight of the conformance suite", "APT-102")
+    if TZDB is None:
+        fail("examples", "no release of the time zone database could be loaded", "DAT-033")
     for path in folders:
         where = os.path.relpath(path, root)
         doc = load(path)

@@ -118,6 +118,7 @@ classes:
       id: {identifier: true, range: Uuid, description: "DMO-021."}
       code: {range: CodeValue, required: true, description: "The code of the service point. APT-020."}
       name: {range: MultilingualText, inlined: true, required: true, description: "The name, in English and French. DAT-005."}
+      publicName: {range: MultilingualText, inlined: true, required: true, description: "A neutral name that names no program, such as a street address, which reminders, calendar exports and public displays use. APT-020, APT-071, APT-074."}
       kind: {range: ServicePointKind, required: true, description: "place or virtual. APT-020."}
       deployingBodyPartyId: {range: Organization, required: true, description: "The body that runs the service point. DMO-040."}
       timeZone: {range: TimeZoneName, required: true, description: "The IANA time zone of the place, never of the jurisdiction as a whole. APT-020, DAT-030."}
@@ -139,7 +140,7 @@ classes:
       servicePointId: {range: ServicePoint, required: true, description: "APT-021."}
       kind: {range: ResourceKind, required: true, description: "APT-021."}
       label: {range: MultilingualText, inlined: true, required: true, description: "A label that names a role, a room or a device, never a staff member. APT-021."}
-      capacity: {range: integer, minimum_value: 1, required: true, description: "How many bookings it can serve at once. APT-021, APT-032."}
+      capacity: {range: integer, minimum_value: 1, required: true, description: "How many slots it can serve at once; a group slot counts once. APT-021, APT-032."}
       provides: {range: CodeValue, multivalued: true, description: "The codes of the adjustments that it provides, such as an interpreter of a sign language or a step-free room. APT-021, APT-081."}
 
   ServiceType:
@@ -168,6 +169,8 @@ classes:
       lateArrivalRule: {range: LateArrivalRule, required: true, description: "APT-041."}
       outcomeWindow: {range: Duration, required: true, description: "How long after the end staff record the outcome; the manage link expires with it. APT-041, APT-073."}
       noShowPolicy: {range: CodeValue, description: "The code of a no-show policy of a profile. Absent: no consequence. APT-043."}
+      noShowTerms: {range: NoShowTerms, inlined: true, description: "The terms of the program for its no-show policy: the excuse period and path, the notice and the timing. Required with noShowPolicy. APT-043, APT-045."}
+      checkInRules: {range: CheckInRule, multivalued: true, inlined_as_list: true, description: "The declared rules that may record an outcome without staff. Absent: only staff record outcomes. APT-041."}
       bookableBy: {range: BookableBy, required: true, description: "APT-023."}
       channels: {range: Channel, multivalued: true, required: true, description: "APT-023, APT-090."}
       duplicateRule: {range: DuplicateRule, inlined: true, required: true, description: "APT-038."}
@@ -182,7 +185,23 @@ classes:
       whatToBring: {range: MultilingualText, inlined: true, required: true, description: "APT-070."}
       serviceLevels: {range: ServiceLevels, inlined: true, required: true, description: "APT-024."}
       manageDomains: {multivalued: true, required: true, description: "The domains of the body to which links may point. APT-073, APP-086."}
+      managePageUri: {range: uri, required: true, description: "The page to manage a booking, which holds no secret and asks for the reference with a second factor, or a sign-in. A calendar export links to it. APT-073, APT-074."}
       waitingRoom: {range: boolean, required: true, description: "Whether scheduled releases go through a waiting room. APT-060."}
+
+  CheckInRule:
+    description: "A declared rule that records an outcome without staff, such as a no-show when no kiosk or staff check-in came by the end and the grace period. APT-041."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-041."}
+      version: {range: SemanticVersion, required: true, description: "APT-041."}
+      condition: {range: MultilingualText, inlined: true, required: true, description: "The condition in plain language, in each language. APT-041."}
+
+  NoShowTerms:
+    description: "The terms that a program adds to a no-show policy of its profile. APT-043, APT-045."
+    attributes:
+      excusePeriod: {range: Duration, required: true, description: "How long after the no-show the person has to give a reason. APT-043, APT-045."}
+      excusePath: {range: MultilingualText, inlined: true, required: true, description: "How to give a reason. APT-043."}
+      noticeTemplate: {range: CodeValue, required: true, description: "APT-043."}
+      timing: {range: NoShowTiming, required: true, description: "When a consequence may start. APT-045."}
 
   ResourceRequirement:
     description: "A resource that a booking takes. APT-032."
@@ -321,7 +340,7 @@ classes:
       actor: {range: ActingParty, inlined: true, required: true, description: "Who moved it, and for whom. APT-036, APP-071."}
       reason: {range: CodeValue, required: true, description: "A reason code, coded for each cancellation and each no-show. APT-036."}
       channel: {range: Channel, description: "APT-090."}
-      ruleApplied: {range: CodeValue, description: "The declared check-in rule, when a service moved it. APT-041."}
+      ruleApplied: {range: CodeValue, description: "The code of a check-in rule of the service type, when the service moved it. APT-041."}
 
   DeduplicationKey:
     description: "The key that the duplicate rule counts open bookings by. APT-038."
@@ -364,9 +383,9 @@ classes:
       decidedAt: {range: Instant, required: true, description: "APT-044."}
       actor: {range: ActingParty, inlined: true, required: true, description: "APT-044."}
       noticeId: {range: AppointmentNotification, required: true, description: "The notice to the person. APT-044."}
-      excuseDeadline: {range: CalendarDate, required: true, description: "Until when the person may give an excuse. APT-043, APT-044."}
+      excuseDeadline: {range: CalendarDate, required: true, description: "Until when the person may give an excuse: the local date of the no-show plus the excuse period. APT-043, APT-045."}
       feeOrderId: {range: Uuid, description: "The fee order under FEE-040, for a fee. APT-101."}
-      decisionRecordId: {range: DecisionRecord, description: "The decision record under DEC-040, when the consequence is a decision. APT-044."}
+      decisionRecordId: {range: DecisionRecord, description: "The decision record under DEC-040, when the consequence is a decision; its degree of automation is human-confirmed or human-decided under DEC-060. APT-044."}
       withdrawnAt: {range: Instant, description: "When the consequence was withdrawn, such as after a reversal. APT-042, APT-044."}
       withdrawnReason: {range: CodeValue, description: "Required with withdrawnAt. APT-044."}
 
@@ -375,12 +394,13 @@ classes:
     attributes:
       uri: {range: uri, required: true, description: "On a domain of the body, in full. APT-073."}
       expiresAt: {range: Instant, required: true, description: "APT-073."}
+      secondFactor: {range: boolean, required: true, description: "Whether a change or a cancellation through the link asks for a second factor; true for a non-transferable booking. APT-073."}
 
   RebookingOffer:
-    description: "An offer of rebooking ahead of new demand, after the body cancelled or moved a booking. APT-095."
+    description: "An offer of rebooking ahead of new demand, after the body canceled or moved a booking. APT-095."
     attributes:
       id: {identifier: true, range: Uuid, description: "DMO-021."}
-      bookingId: {range: Booking, required: true, description: "The booking that the body cancelled. APT-095."}
+      bookingId: {range: Booking, required: true, description: "The booking that the body canceled. APT-095."}
       slotIds: {range: Slot, multivalued: true, required: true, description: "The slots withheld from new demand for the offer. APT-095."}
       offeredAt: {range: Instant, required: true, description: "APT-095."}
       reservedUntil: {range: Instant, required: true, description: "APT-095."}
@@ -405,6 +425,7 @@ classes:
       instantAfter: {range: Instant, required: true, description: "APT-028."}
       outcome: {range: RevalidationOutcome, required: true, description: "APT-028."}
       notificationId: {range: AppointmentNotification, description: "Required when the instant changed. APT-028."}
+      resourcesRecheckedAt: {range: Instant, description: "When the service checked the resources again, required when the instant changed. APT-028."}
 
   # Walk-in tickets and queues (APT-050 to APT-057)
 
@@ -414,7 +435,9 @@ classes:
       code: {range: QueueCode, required: true, description: "APT-052."}
       version: {range: SemanticVersion, required: true, description: "APT-054."}
       servicePointId: {range: ServicePoint, required: true, description: "APT-052."}
-      name: {range: MultilingualText, inlined: true, required: true, description: "The name that announcements say. APT-052."}
+      name: {range: MultilingualText, inlined: true, required: true, description: "The name that announcements say, unless the queue is sensitive. APT-052."}
+      sensitive: {range: boolean, required: true, description: "True when a service type that the queue serves is sensitive. APT-052."}
+      announcesQueueName: {range: boolean, required: true, description: "Whether a call says the name of the queue; false for a sensitive queue. APT-052."}
       priorityClasses: {range: CodeValue, multivalued: true, description: "Codes from the priority classes of a profile. APT-054."}
       interleaveRule: {range: InterleaveRule, required: true, description: "APT-054."}
       bookedGraceWindow: {range: Duration, description: "Required with booked-first-within-grace. APT-054."}
@@ -516,6 +539,7 @@ classes:
       channel: {range: NotificationChannel, required: true, description: "APP-087."}
       language: {range: LanguageTag, required: true, description: "APT-085."}
       template: {range: CodeValue, required: true, description: "APT-071."}
+      text: {description: "The text of the message as sent, in its language; required for a reminder. APT-071."}
       statesTime: {range: ZonedLocalDateTime, inlined: true, description: "The time that the message states, with its zone. APT-070, APT-071."}
       namesServicePoint: {range: boolean, required: true, description: "APT-071."}
       namesProgram: {range: boolean, required: true, description: "APT-071."}
@@ -537,6 +561,7 @@ classes:
       sequence: {range: integer, minimum_value: 0, required: true, description: "APT-075."}
       method: {range: CalendarMethod, required: true, description: "APT-074, APT-075."}
       status: {range: CalendarStatus, required: true, description: "APT-074, APT-075."}
+      tzdbRelease: {range: TzdbRelease, required: true, description: "The release of the time zone database that gave its VTIMEZONE. APT-028, APT-074."}
       createdAt: {range: Instant, required: true, description: "APT-074."}
 
   # Profiles (APT-010 to APT-014, APT-043)
@@ -584,6 +609,7 @@ classes:
       code: {range: CodeValue, required: true, description: "APT-082."}
       period: {range: Duration, description: "How long after the outcome. Absent: the retention schedule of the linked file governs. APT-082."}
       appliesWhen: {range: MultilingualText, inlined: true, required: true, description: "APT-082."}
+      appliesTo: {range: RetentionTrigger, required: true, description: "The condition that a check can test. APT-082."}
       sourceId: {range: CodeValue, description: "Absent only in core. APT-011."}
 
   NoShowPolicy:
@@ -596,9 +622,8 @@ classes:
       legalBasis: {range: CodeValue, required: true, description: "The id of a source of the same profile. APT-043."}
       cancellationWindow: {range: Duration, required: true, description: "A cancellation at least this long before the start avoids the consequence. APT-043."}
       missesBeforeConsequence: {range: integer, minimum_value: 1, required: true, description: "APT-043."}
-      excusePeriod: {range: Duration, required: true, description: "How long the person has to give a reason. APT-043."}
-      excusePath: {range: MultilingualText, inlined: true, required: true, description: "How to give a reason. APT-043."}
-      noticeTemplate: {range: CodeValue, required: true, description: "APT-043."}
+      countingPeriod: {range: Duration, description: "The period in which misses count, required when more than one miss leads to the consequence. APT-043."}
+      excusePeriod: {range: Duration, description: "Only when the legal basis sets it; the terms of each service type then match it. APT-043."}
       feeItem: {range: CodeValue, description: "The fee item of a fee schedule under FEE, required for a fee. APT-043, APT-101."}
 
 enums:
@@ -672,5 +697,11 @@ enums:
     description: "The STATUS of the event. APT-074, APT-075."
     permissible_values: {confirmed: {}, tentative: {}, cancelled: {}}
   RevalidationOutcome:
-    description: "APT-028."
-    permissible_values: {unchanged: {}, instant-changed: {}}
+    description: "referred: the kept local time no longer exists or occurs twice, and a person decides. APT-028."
+    permissible_values: {unchanged: {}, instant-changed: {}, referred: {}}
+  NoShowTiming:
+    description: "after-excuse-period: the consequence starts only after the excuse deadline; immediate-with-reversal: it starts at once and an excuse withdraws it. APT-045."
+    permissible_values: {after-excuse-period: {}, immediate-with-reversal: {}}
+  RetentionTrigger:
+    description: "default: any booking; linked-application: a booking that serves an application; consequence-applied: a booking with a no-show consequence. APT-082."
+    permissible_values: {default: {}, linked-application: {}, consequence-applied: {}}

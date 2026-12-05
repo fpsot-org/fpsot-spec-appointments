@@ -4,6 +4,8 @@ include::_fpsot-terms.adoc[]
 In May 2026, the Conseil d'État of France ruled on online services for residence permits.
 When such a service is mandatory, it needs help for its users and a substitute route.
 An order of 2023 already asked French prefectures for at least two ways to book, one of them not digital.
+That order is _to be verified_.
+
 The driving test service of the United Kingdom closed 880 business accounts in 2025 for breaching its terms.
 From spring 2026, only learners may book their own test, and a learner may change it at most twice.
 This page sets the channels, the routes that are not digital, waitlists, hoarding and cancellations by the body.
@@ -71,11 +73,17 @@ The person keeps their place, and their count of changes stays the same.
 *APT-096.* A service type MUST be able to cap the open bookings per person or key.
 It MUST be able to cap the changes per booking.
 It MUST be able to mark its bookings non-transferable.
-Only the subject of a non-transferable booking, or a representative on record, MAY book or change it.
+
+A booking of a non-transferable service type MUST keep its subject across its whole chain of replacements, under APT-037.
+Only three parties may act on such a booking.
+They are its subject, a representative on record, and staff who act for the subject or the body.
+Any other party MUST NOT book, change or cancel it.
 Representation follows IAM-060 to IAM-065 and APP-070 to APP-074.
 A change by the body MUST NOT count against the cap.
 
 A booking tied to the person cannot be sold.
+In the United Kingdom, business accounts booked driving tests with the details of learners.
+They swapped those tests between learners at far above normal rates.
 A representative still acts for a person who needs one.
 
 [[APT-097]]

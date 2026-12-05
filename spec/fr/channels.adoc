@@ -4,6 +4,8 @@ include::_fpsot-terms.adoc[]
 En mai 2026, le Conseil d’État français a statué sur les téléservices des titres de séjour.
 Quand un tel service est obligatoire, il exige un accompagnement des usagers et une solution de substitution.
 Un arrêté de 2023 demandait déjà aux préfectures au moins deux façons de prendre rendez-vous, dont une non numérique.
+Cet arrêté est _à vérifier_.
+
 Le service des examens de conduite du Royaume-Uni a fermé 880 comptes d’entreprise en 2025 pour violation de ses conditions.
 Depuis le printemps 2026, seuls les apprentis peuvent réserver leur examen.
 Un apprenti peut le modifier au plus deux fois.
@@ -18,7 +20,7 @@ Elles DOIVENT suivre le même cycle de vie et partager un seul registre.
 Les billets sans rendez-vous DOIVENT partager le modèle de file d’APT-050 avec les enregistrements.
 Chaque rendez-vous DOIT consigner son canal, selon APP-091.
 Un écran du personnel NE DOIT PAS réserver ce que le canal en ligne refuse.
-Seule une règle du type de service PEUT le permettre.
+Cela vaut sauf si une règle du type de service le permet.
 
 Le National Health Service a employé la même application Web pour sa ligne téléphonique que pour le public.
 Un seul registre signifie une seule plage horaire, jamais deux promesses pour la même heure.
@@ -78,12 +80,18 @@ La personne garde sa place, et son nombre de modifications reste le même.
 *APT-096.* Un type de service DOIT pouvoir plafonner les rendez-vous ouverts par personne ou par clé.
 Il DOIT pouvoir plafonner les modifications par rendez-vous.
 Il DOIT pouvoir marquer ses rendez-vous comme incessibles.
-Seule la personne visée ou son représentant au dossier PEUT réserver ou modifier un rendez-vous incessible.
+
+Un rendez-vous d’un type de service incessible DOIT garder sa personne visée dans toute sa chaîne de remplacements, selon APT-037.
+Seules trois parties peuvent agir sur un tel rendez-vous.
+Ce sont sa personne visée, un représentant au dossier, et le personnel qui agit pour la personne visée ou l’organisme.
+Toute autre partie NE DOIT PAS le réserver, le modifier ou l’annuler.
 La représentation suit IAM-060 à IAM-065 et APP-070 à APP-074.
 Une modification par l’organisme NE DOIT PAS compter dans le plafond.
 
 Un rendez-vous lié à la personne ne peut pas être vendu.
-Une personne qui représente quelqu’un agit toujours pour la personne qui en a besoin.
+Au Royaume-Uni, des comptes d’entreprise réservaient des examens de conduite avec les données d’apprentis.
+Ils échangeaient ces examens entre apprentis à un rythme bien supérieur à la normale.
+Une personne qui représente quelqu’un peut toujours agir pour une personne qui en a besoin.
 
 [[APT-097]]
 *APT-097.* Un exploitant PEUT annuler les rendez-vous qui violent ses conditions, comme ceux de robots ou de revendeurs.

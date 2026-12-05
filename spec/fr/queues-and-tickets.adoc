@@ -10,7 +10,7 @@ Il échange ainsi la confidentialité contre la reconnaissance.
 
 Cette page fixe le billet sans rendez-vous, la file d’attente, l’appel et l’attente publiée.
 
-image::../../diagrams/ticket-lifecycle-fr.svg["Diagramme d’états d’un billet : il est émis et attend; il est appelé, et peut l’être de nouveau; il est servi à un guichet, mis en attente ou transféré à une autre file; il finit servi, annulé, expiré ou en non-présentation après son dernier appel."]
+image::../../diagrams/ticket-lifecycle-fr.svg["Diagramme d’états d’un billet : il est émis et attend; il est appelé, et peut l’être de nouveau; il est servi à un guichet, mis en attente ou transféré à une autre file; il finit servi, annulé, expiré ou en non-présentation après son dernier appel. Le diagramme est simplifié, et le tableau d’APT-050 énumère chaque passage."]
 
 == Billets
 
@@ -40,7 +40,7 @@ Son numéro DOIT être unique pour un point de service, une file et un jour loca
 Le compte DOIT recommencer à minuit, heure locale, dans le fuseau du point de service.
 Un billet NE DOIT PAS contenir de renseignement personnel ni ouvrir quoi que ce soit en ligne.
 Le billet NE DOIT PAS être le numéro de référence d’un rendez-vous, selon APT-039.
-Son code est un code d’affichage, et non un identifiant, selon DAT-061 et DAT-062.
+Son code est un code d’affichage, et non un identifiant, et son `id` reste un identifiant selon DAT-061 à DAT-063.
 
 Un numéro sur un billet remplace le nom d’une personne dans une salle publique.
 Sa portée est une salle pour une journée, et il n’a donc pas besoin de caractère de contrôle.
@@ -52,9 +52,14 @@ Un code de file DOIT être une ou deux lettres majuscules, sans I ni O.
 Un profil PEUT restreindre les codes que les annonces disent à voix haute.
 Un appel DOIT dire par défaut le nom de la file et le numéro, comme « Passeports, 41 ».
 
+Chaque file DOIT déclarer si elle sert un type de service sensible selon APT-023.
+Un appel d’une telle file NE DOIT PAS dire le nom de la file.
+Il dit seulement le guichet et le numéro, comme « Guichet 3, numéro 41 ».
+
 B, D, E, G, P, T et V se confondent à l’oral en anglais.
 Certaines lettres se confondent aussi en français.
 Un nom et un numéro entendus ensemble se confondent moins.
+Pourtant, « Services en dépendances, 41 », dit à voix haute, apprend à toute la salle pourquoi la personne est venue.
 
 == Appels
 
@@ -92,11 +97,11 @@ La trace de chaque règle appliquée montre que les priorités de l’organisme 
 Elle montre aussi qu’elles ne laissent personne attendre indéfiniment.
 
 [[APT-056]]
-*APT-056.* Chaque passage d’un billet DOIT être un événement métier selon OBS-070.
+*APT-056.* Chaque passage d’un billet DOIT être un événement d’affaires selon OBS-070.
 Son objet principal est le billet, selon OBS-079.
 Les temps d’attente et de service DOIVENT venir de ces événements, jamais de champs que le personnel saisit en plus.
 Une mesure des attentes NE DOIT PAS contenir l’identifiant d’un billet, d’un rendez-vous ou d’une personne, selon OBS-062.
-Une exportation pour la fouille de processus DOIT employer des pseudonymes à clé, selon OBS-093.
+Une exportation pour l’exploration de processus DOIT employer des pseudonymes à clé, selon OBS-093.
 
 L’historique des passages contient déjà quand une personne est arrivée, a attendu, a été appelée et est partie.
 

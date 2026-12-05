@@ -10,7 +10,7 @@ Les personnes avaient réservé dans deux systèmes.
 Cette page fixe les états d’une plage horaire et d’un rendez-vous, et les retenues.
 Elle fixe aussi la réservation atomique, les reports et les doublons.
 
-image::../../diagrams/booking-lifecycle-fr.svg["Diagramme d’états d’un rendez-vous : une retenue devient une réservation ou prend fin; un rendez-vous peut être confirmé, enregistré, en service puis réalisé; il peut devenir une non-présentation après sa fin, que le personnel peut annuler; la personne ou l’organisme peut l’annuler; un report y met fin et un nouveau rendez-vous le remplace."]
+image::../../diagrams/booking-lifecycle-fr.svg["Diagramme d’états d’un rendez-vous : une retenue devient une réservation ou prend fin; un rendez-vous peut être confirmé, enregistré, en service puis réalisé; il peut devenir une non-présentation après sa fin, que le personnel peut lever; la personne ou l’organisme peut l’annuler; un report y met fin et un nouveau rendez-vous le remplace. Le diagramme est simplifié, et le tableau d’APT-036 énumère chaque passage."]
 
 == Plages horaires
 
@@ -46,10 +46,15 @@ Une retenue qui prend fin sans un mot renvoie au début la personne qui tape len
 [[APT-032]]
 *APT-032.* Un rendez-vous DOIT prendre en une seule étape atomique chaque ressource dont il a besoin.
 Ces ressources comprennent le personnel, la salle, l’interprète et l’équipement.
-Deux rendez-vous NE DOIVENT PAS dépasser la capacité d’une ressource sur un intervalle qui se chevauche, marges comprises.
+Les plages horaires qui se chevauchent sur une ressource, marges comprises, NE DOIVENT PAS dépasser sa capacité.
+Une plage horaire de groupe DOIT compter une seule fois pour chacune de ses ressources.
+Le nombre de ses rendez-vous n’y change rien.
+
+Les rendez-vous d’une plage horaire NE DOIVENT PAS dépasser la capacité de cette plage, selon APT-022.
 Un rendez-vous DOIT prendre les ressources dont ont besoin les accommodements codés de la personne, selon APT-081.
 
 Un rendez-vous qui obtient la salle et non l’interprète a échoué, même si la salle est libre.
+Une séance de groupe de vingt personnes prend un agent et une salle une seule fois, et non vingt fois.
 Une contrainte de base de données sur chaque ressource et chaque intervalle rend l’étape sûre.
 Une étape atomique qui réduit la capacité restante aussi.
 
@@ -57,6 +62,8 @@ Une étape atomique qui réduit la capacité restante aussi.
 *APT-033.* Une requête pour retenir, réserver, reporter ou annuler DOIT être idempotente, selon API-060 à API-063.
 Une répétition avec la même clé DOIT rendre le même rendez-vous.
 Une modification d’un rendez-vous DOIT porter `If-Match` avec sa dernière étiquette d’entité, selon API-008 et API-009.
+API-009 fixe les réponses 428 et 412 pour `PUT`, `PATCH` et `DELETE`.
+Cette règle les étend aux opérations `POST` d’APT-100.
 
 Un double clic ou un délai expiré ne réserve alors jamais deux fois.
 Une modification du personnel et une de la personne au même moment ne peuvent pas l’emporter toutes deux.
@@ -91,13 +98,17 @@ Une erreur générique fait recommencer la personne, et engorge les lignes tél�
 |===
 
 `fulfilled`, `cancelled-by-person`, `cancelled-by-body`, `rescheduled` et `entered-in-error` sont finaux.
-`no-show` est final, sauf si une annulation de la non-présentation le change, selon APT-042.
+`no-show` est final, sauf si une levée de la non-présentation le change, selon APT-042.
 
 [[APT-036]]
 *APT-036.* Un rendez-vous DOIT changer d’état seulement selon les passages de ce tableau.
 Chaque passage DOIT ajouter une entrée à `stateHistory`.
-L’entrée contient l’instant, la partie qui agit selon APP-071 et un code de motif.
+L’entrée DOIT contenir l’instant, la partie qui agit selon APP-071 et un code de motif.
 Chaque annulation et chaque non-présentation DOIT porter un motif codé.
+
+Un passage de `held` à `cancelled-by-person` DOIT porter le motif `hold-expired` ou `person-left`.
+Une levée d’une non-présentation vers `cancelled-by-person` DOIT porter le motif `excused-after-no-show`.
+Les statistiques des annulations par les personnes DOIVENT exclure ces trois motifs.
 
 [cols="1,3",options="header"]
 |===
@@ -117,9 +128,11 @@ Une annulation par l’organisme ne compte jamais contre la personne.
 *APT-037.* Un report DOIT être une seule opération explicite.
 Il fait passer l’ancien rendez-vous à `rescheduled` et crée un nouveau rendez-vous qui le nomme dans `replaces`.
 Le nouveau rendez-vous DOIT garder le numéro de référence et l’UID de calendrier de l’ancien, selon APT-039 et APT-075.
+Le nouveau rendez-vous DOIT avoir la même personne visée que l’ancien, selon APT-096.
 La personne NE DOIT PAS avoir à annuler puis réserver de nouveau.
 
 La personne garde un seul numéro et une seule entrée dans son calendrier.
+Le numéro et l’entrée de calendrier restent : un changement de personne visée échapperait à la personne et au personnel.
 Pour modifier un rendez-vous, Service Canada demande de l’annuler puis de réserver de nouveau.
 
 [[APT-038]]

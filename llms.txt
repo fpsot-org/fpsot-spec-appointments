@@ -23,7 +23,7 @@
 - [LinkML model](model/appointments.yaml)
 - [Profiles](profiles/)
 - [Event schemas](registry/events/)
-- Examples: [passport booking](examples/passport-booking/appointments.json), [Québec service point without daylight time](examples/quebec-no-dst/appointments.json), [multi-resource booking](examples/multi-resource/appointments.json), [walk-in tickets](examples/walk-in-tickets/appointments.json), [waiting room](examples/waiting-room/appointments.json), [cancellation by the body](examples/body-cancellation/appointments.json), [no-show](examples/no-show/appointments.json)
+- Examples: [passport booking](examples/passport-booking/appointments.json), [Québec service point without daylight time](examples/quebec-no-dst/appointments.json), [multi-resource booking](examples/multi-resource/appointments.json), [walk-in tickets](examples/walk-in-tickets/appointments.json), [waiting room](examples/waiting-room/appointments.json), [cancellation by the body](examples/body-cancellation/appointments.json), [no-show](examples/no-show/appointments.json), [zone rule change](examples/zone-rule-change/appointments.json)
 - [Scenario](examples/features/en/appointments.feature)
 - [Booking lifecycle diagram](diagrams/booking-lifecycle-en.svg)
 - [How-to guide: run appointments under the specification](docs/modules/en/pages/index.adoc)

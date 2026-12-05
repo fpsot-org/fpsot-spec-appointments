@@ -31,8 +31,8 @@ jobs:
     # waiting-room releases and tokens, notifications, calendar files, event schemas and scenarios in
     # examples/ against the structural rules of the specification, then checks that the check
     # rejects broken copies (APT-006).
-    # Python standard library and PyYAML. A required check of the main branch once the
-    # ruleset lists it.
+    # Python standard library, PyYAML and tzdata (release 2026f). A required check of the main
+    # branch once the ruleset lists it.
     if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:

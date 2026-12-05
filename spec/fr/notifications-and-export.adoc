@@ -4,7 +4,7 @@ include::_fpsot-terms.adoc[]
 RDV Service Public et le service de rendez-vous des préfectures françaises envoient tous deux un rappel 48 heures avant.
 GOV.UK laisse les données sensibles hors de ses messages, et ne renvoie qu’à ses propres domaines.
 Un rappel doit tout de même donner un lieu et une heure.
-Or le nom d’un lieu peut révéler un programme.
+Or le nom d’un lieu peut révéler un programme, et un rappel donne donc le nom public du lieu.
 
 RDV Service Public garde un seul UID de calendrier pour chaque rendez-vous.
 Il avertit ses développeurs de ne jamais le changer.
@@ -29,16 +29,18 @@ Une personne qui réserve par téléphone reçoit la même confirmation, par le 
 [[APT-071]]
 *APT-071.* Le service DEVRAIT envoyer un rappel environ 48 heures avant le début.
 Il DEVRAIT passer par le canal choisi et inviter la personne à annuler une plage horaire inutile.
-Un rappel DOIT nommer le point de service et l’heure avec son fuseau.
+Un rappel DOIT nommer le point de service par son nom public, selon APT-020, et l’heure avec son fuseau.
 Il NE DOIT PAS nommer le programme ni le motif du rendez-vous.
-Seul un type de service qui déclare son nom non sensible selon APT-023 PEUT nommer son programme.
+Cela vaut sauf si le type de service déclare son nom non sensible selon APT-023.
 Il NE DOIT PAS demander de paiement ni de renseignements personnels.
+
+Le service DOIT garder le texte de chaque rappel qu’il envoie, pour qu’une vérification puisse le lire.
 
 Un texto sur un téléphone verrouillé est un avis public.
 Un rappel qui ne demande jamais rien ne donne rien à copier à un faux rappel.
 
 [[APT-072]]
-*APT-072.* Chaque avis DOIT suivre APP-084 à APP-088 pour tout le reste.
+*APT-072.* Chaque avis DOIT suivre APP-086 et APP-087 pour tout le reste.
 Le service consigne son genre, son canal, son instant et l’état de sa livraison.
 Le personnel voit chaque échec de livraison.
 Chaque lien renvoie à un domaine de l’organisme, en entier, sans redirection ni paramètre de suivi.
@@ -53,8 +55,20 @@ Il DOIT cesser de fonctionner quand un rendez-vous de remplacement prend le rela
 Il DOIT aussi cesser à la fin de la fenêtre de résultat.
 Une connexion PEUT remplacer le lien, selon ACC-024.
 
+Un rendez-vous peut relever d’un type de service incessible.
+Son lien DOIT alors demander un second facteur avant une modification ou une annulation, selon APP-046.
+Un code envoyé à la coordonnée au dossier est un tel facteur.
+Une exportation de calendrier NE DOIT PAS contenir le lien de cette règle, selon APT-074.
+
 Un lien dans un courriel fonctionne comme une clé.
 Une clé qui ouvre une seule porte pour peu de temps fait peu de tort quand elle fuit.
+Un fichier de calendrier circule plus loin qu’un message.
+Les fournisseurs le synchronisent, les familles le partagent et les adjoints le lisent.
+Quiconque lit une clé dans un tel fichier pourrait annuler une plage horaire obtenue après des semaines.
+
+Le fichier renvoie donc à une page de gestion sans secret.
+Cette page demande le numéro avec un second facteur, ou une connexion.
+Le compromis est une étape de plus pour la personne qui gère le rendez-vous depuis son calendrier.
 
 == Exportation de calendrier
 
@@ -66,13 +80,17 @@ Le fichier DOIT suivre ces règles.
 * Un `UID` qui est un UUID aléatoire, le même pour la vie du rendez-vous et de ses remplacements.
 * `DTSTAMP`, et un `SEQUENCE` selon APT-075.
 * `DTSTART` et `DTEND` avec un paramètre `TZID`, et un `VTIMEZONE` pour chaque `TZID`.
-* `SUMMARY` qui nomme le point de service et non le programme d’un service sensible, selon APT-071.
+* `SUMMARY` qui nomme le point de service par son nom public, jamais un programme sensible, selon APT-020 et APT-071.
 * `LOCATION` et `GEO`, ou `CONFERENCE` pour un point de service virtuel.
-* `DESCRIPTION` avec le numéro et le lien de gestion, et `URL` avec le lien de gestion.
+* `DESCRIPTION` avec le numéro et l’adresse de la page de gestion du type de service, et `URL` avec cette adresse.
+Cette page NE DOIT PAS contenir de secret.
+Elle DOIT demander le numéro avec un second facteur selon APP-046, ou une connexion.
+* `ORGANIZER` avec une adresse `mailto:` de l’organisme qui ne reçoit pas de réponses, et un paramètre `CN` qui nomme l’organisme.
 * `STATUS`, et `CLASS:PRIVATE`.
 * Un `VALARM` facultatif, aucun `RRULE` et aucun `ATTENDEE`.
 
 La norme exige un `VTIMEZONE` pour chaque `TZID`.
+La link:https://www.rfc-editor.org/info/rfc5546[RFC 5546] exige un organisateur dans chaque composant publié, et aucun participant.
 Elle recommande un UUID aléatoire comme `UID`.
 Un fichier envoyé avec `METHOD:PUBLISH` ne demande aucune réponse, et un logiciel de courriel ne répond donc jamais à l’organisme.
 Un rendez-vous est une seule visite, et son fichier ne contient donc aucune récurrence.
@@ -124,7 +142,7 @@ Il le fait avec ses propres droits.
 * link:https://www.gov.uk/service-manual/design/sending-emails-and-text-messages[Sending emails and text messages], GOV.UK Service Manual, mis à jour le 2017-10-03. link:https://web.archive.org/web/20260802115617/https://www.gov.uk/service-manual/design/sending-emails-and-text-messages[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], IETF, 2009-09. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc7986[RFC 7986, New Properties for iCalendar], IETF, 2016-10, section 5.3. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc7986/[Copie archivée]
-* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], IETF, 2009-12, sections 2.1.4 et 3.2.5. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], IETF, 2009-12, sections 2.1.4, 3.2.1 et 3.2.5. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc8984[RFC 8984, JSCalendar], IETF, 2021-07. link:https://web.archive.org/web/20261121003221/https://www.rfc-editor.org/info/rfc8984/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc7953[RFC 7953, Calendar Availability], IETF, 2016-08. link:https://web.archive.org/web/20261107144631/https://www.rfc-editor.org/info/rfc7953/[Copie archivée]
 * link:https://schema.org/Reservation[Reservation], schema.org, version 30.1, 2026-09-16. link:https://web.archive.org/web/20261203150312/https://schema.org/Reservation[Copie archivée]

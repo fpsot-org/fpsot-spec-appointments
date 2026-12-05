@@ -28,10 +28,19 @@ Nobody can claim later that the rule changed for them.
 *APT-061.* For a scheduled release, the waiting room MUST open a pre-queue before the opening.
 At the opening, it MUST give each person in the pre-queue a random position.
 People who arrive after the opening MUST follow, in arrival order.
-First come, first served MAY apply only to steady traffic outside a scheduled release.
+
+The waiting room MUST bind each entry to a keyed pseudonym when the entry joins.
+It MUST derive the pseudonym from the account or the key under APT-038 of the booking session.
+The draw MUST hold at most one entry for each pseudonym.
+Before the draw, the waiting room MUST refuse a later entry with the same pseudonym, or merge it.
+
+The waiting room MUST NOT admit a scheduled release first come, first served.
+It MAY admit steady traffic outside a scheduled release first come, first served.
 
 A random order at the opening removes the speed advantage of bots and fast connections.
-It does not remove the advantage of many sessions, which APT-063 addresses.
+One entry for each pseudonym removes the advantage of many entries.
+A bot that opens a thousand of them still gets one draw.
+APT-063 then limits the sessions.
 
 [[APT-062]]
 *APT-062.* The waiting room MUST admit people at a declared rate per minute, in the order of their positions.
@@ -69,9 +78,12 @@ People who could not get an appointment then had nothing to show a judge.
 == Bot checks
 
 [[APT-065]]
-*APT-065.* A waiting room MUST NOT rely on a puzzle alone to keep bots out, under ACC-024.
+*APT-065.* A waiting room MUST NOT rely on a puzzle alone to keep bots out.
 A challenge that a person must solve MUST offer an alternative that needs no puzzle.
 The operator MUST monitor how many real people its bot controls block.
+
+A bot check before booking is not a sign-in step, yet it follows the same idea as ACC-024.
+A person never has to solve a puzzle to get through.
 
 The anti-bot measures of the driving test service of the United Kingdom sometimes blocked real people.
 Its national audit office found that anti-bot software worked at first, then lost ground.

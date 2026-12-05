@@ -61,6 +61,8 @@ The same booking service then serves a federal office in Toronto and a Québec o
 [[APT-013]]
 *APT-013.* A rule may need a value that neither the profile, the service type nor `core` gives for a date.
 An example is availability past the end of the calendar of its profile.
+Another is a calendar that its profile marks incomplete, under APT-025.
+
 The service MUST NOT then open slots for that date.
 It MUST refer the gap to a person, with a code that names the missing value, under APP-013.
 It MUST NOT assume a value.

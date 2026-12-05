@@ -37,12 +37,17 @@ Une note en texte libre n’atteint personne, et peut contenir des données de s
 
 [[APT-082]]
 *APT-082.* Chaque rendez-vous DOIT relever d’une catégorie de conservation de ses profils.
-Par défaut, il relève de la catégorie courte de `core` : trois mois après son résultat.
-Un rendez-vous DOIT relever d’une catégorie plus longue quand il sert une fin administrative.
-Il DOIT aussi le faire quand il sert un dossier dont le propre calendrier de conservation s’applique.
+Chaque catégorie de conservation d’un profil DOIT indiquer dans `appliesTo` la condition dans laquelle elle s’applique : `default`, `linked-application` ou `consequence-applied`.
+Quand la condition d’une catégorie de ses profils est remplie, le rendez-vous DOIT relever de cette catégorie.
+Un rendez-vous qui a une conséquence DOIT relever de la catégorie `consequence-applied` quand ses profils en ont une.
+Sinon, un rendez-vous qui sert une demande DOIT relever de la catégorie `linked-application`.
+
+Sans une telle condition, le rendez-vous relève de la catégorie courte de `core` : trois mois après son résultat.
 Le service DOIT détruire ou anonymiser chaque rendez-vous à la fin de sa catégorie, et consigner qu’il l’a fait.
 
-Le règlement fédéral garde au moins deux ans les renseignements utilisés à des fins administratives.
+Chaque profil indique quelle loi fixe une catégorie plus longue.
+Le profil `ca-federal`, par exemple, cite le Règlement sur la protection des renseignements personnels.
+Il garde au moins deux ans les renseignements utilisés à des fins administratives.
 La question de savoir si un simple rendez-vous est un tel usage relève des conseillers juridiques.
 
 == Profilage

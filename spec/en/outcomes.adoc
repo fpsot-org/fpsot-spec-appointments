@@ -29,6 +29,10 @@ A short code proves the booking at a counter, and stays useless to anyone who ov
 *APT-041.* After its end, the service MUST flag each booking that is still `booked`, `confirmed` or `checked-in`.
 A person MUST then record its outcome, or a check-in rule that the service type declares MUST do so.
 The service MUST NOT record a no-show on its own, without such a rule.
+
+Each such rule MUST be a `CheckInRule` in the `checkInRules` of the service type.
+It MUST give a code, a version and its condition in plain language.
+An outcome that a rule records MUST name the code of that rule in `ruleApplied`.
 Staff and rules MUST NOT record a no-show before the end of the booking.
 They MUST NOT record one before its start plus its grace period either.
 
@@ -37,6 +41,7 @@ After the grace period, the rule of the service type for a late arrival applies:
 
 A server clock cannot know that the person sat in the waiting room while the queue ran late.
 A person, or a rule that a person can read, decides.
+"No check-in at the kiosk or by staff by the end and the grace period" is such a rule.
 
 == No-show
 
@@ -54,25 +59,35 @@ So does a person whom a storm or a hospital stay kept away.
 [[APT-043]]
 *APT-043.* Any consequence that follows a no-show MUST rest on a `NoShowPolicy` of a profile.
 The service type MUST name that policy.
-Each policy MUST give these values as data.
+Each policy MUST give these values as data, as its legal basis sets them.
 
 * Its consequence: `none`, `fee`, `rebooking-block`, `lower-priority` or `application-abandonment`.
 * Its legal basis, as the id of a source of the same profile.
 * The cancellation window: a cancellation at least this long before the start avoids the consequence.
-* How many misses lead to the consequence.
-* The period and the path through which the person can give a reason.
-* The template of the notice to the person.
+* How many misses lead to the consequence and, for more than one, the period in which they count.
 * For a fee, the item of a fee schedule of the fees specification, which holds the amount.
 
+In its `noShowTerms`, the service type MUST give the period and the path to give a reason.
+It MUST also give the template of the notice to the person, and the timing of APT-045.
+A policy MAY hold the period, the path or the template only when its legal basis sets them.
+The terms of the service type MUST then hold the same values.
+
 The default of `core` is `none`.
-This specification defines the data, and the policy itself belongs to the program and its profile.
+This specification defines the data.
+The policy holds what the law sets, and the terms of the service type hold what the program chooses.
+
 The `ca-qc` profile holds the policy of the road test of Québec, with a window of 48 hours.
+It holds no excuse period, since the regulation sets none.
 The federal profile holds none, since the research found no federal no-show fee.
 
 [[APT-044]]
 *APT-044.* A service MUST apply a consequence only after the no-show, and only under the policy of the service type.
-A person MUST decide it, or a decision record under DEC-040 MUST hold it.
-The service MUST send the person a notice with the consequence, the path to give a reason and its deadline.
+A person MUST decide it, as the acting party of the consequence.
+
+When a decision record under DEC-040 holds it, its degree of automation under DEC-060 MUST be `human-confirmed` or `human-decided`.
+A decision record alone MUST NOT apply a consequence.
+The service MUST send the person a notice with the consequence.
+The notice MUST give the path to give a reason and its deadline.
 A fee MUST be a fee order under FEE-040, and its refund or remission MUST follow FEE-060 to FEE-066.
 
 A no-show after a cancellation by the body MUST NOT lead to a consequence.
@@ -81,6 +96,29 @@ To treat a linked application as abandoned is a decision, and it MUST follow the
 
 The amount, its indexation and its refund all belong to the fees specification.
 This page only says when a consequence may start, and what the person must hear about it.
+A decision service can return a result with no review step, under DEC-060.
+Such a result may propose a consequence, and a person then decides.
+
+[[APT-045]]
+*APT-045.* The excuse deadline MUST be the local date of the no-show plus the excuse period of the service type.
+The service type MUST declare the timing of its consequences in its `noShowTerms`.
+With `after-excuse-period`, a consequence MUST NOT start until the excuse deadline has passed.
+The person MUST hear of the no-show and of the path to give a reason before that deadline.
+With `immediate-with-reversal`, a consequence MAY start at once, and a reason given in time MUST withdraw it.
+A `rebooking-block`, a `lower-priority` and an `application-abandonment` MUST use `after-excuse-period`.
+
+The body may have moved the time or the place of a booking without its notice reaching the person.
+A no-show MUST NOT then lead to a consequence.
+That holds when the notice of the last such move is `failed` or `pending`, under APP-087.
+Such a move can follow new zone rules under APT-028, or a cancellation by the body under APT-095.
+
+A consequence MUST NOT start before the person misses as many bookings as the policy counts.
+Only bookings of the same service type within the counting period of the policy count.
+A reversed no-show MUST NOT count.
+
+A fee that comes back with an excuse is a nuisance.
+A blocked rebooking or an abandoned application, decided before the person can speak, is a decision without a hearing.
+Section 13.2 of the federal citizenship law, for example, lets an application lapse only without a reasonable excuse.
 
 == References
 

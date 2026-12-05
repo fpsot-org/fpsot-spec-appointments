@@ -52,16 +52,24 @@ Fonctionnalité: Prendre, servir et consigner les rendez-vous et les visites san
   Scénario: L’organisme annule deux rendez-vous et offre une nouvelle réservation avant la nouvelle demande
     Étant donné les rendez-vous "D4KW-8N2Q-Q" et "V7F1-RJ6C-M" du "2026-11-27"
     Quand le personnel les annule pour le motif "staff-absence" le "2026-11-26T15:00:00Z"
-    Alors chaque personne reçoit un avis et une offre qui réserve une plage horaire jusqu’au "2026-11-28T23:00:00Z"
+    Alors chaque personne reçoit un avis et une offre qui met de côté une plage horaire jusqu’au "2026-11-28T23:00:00Z"
     Et les exportations de calendrier annulent avec le statut "cancelled" et la séquence "1"
     Quand la première personne accepte le "2026-11-26T18:10:00Z"
     Alors le nouveau rendez-vous garde le numéro "D4KW-8N2Q-Q", a la séquence "2" et ne compte aucune modification
 
-  @APT-041 @APT-042 @APT-043 @APT-044
-  Scénario: Une non-présentation est consignée par le personnel, facturée selon la politique du profil, puis annulée
+  @APT-041 @APT-042 @APT-043 @APT-044 @APT-045
+  Scénario: Une non-présentation est consignée par le personnel, facturée selon la politique du profil, puis levée
     Étant donné le type de service "examen-pratique-exemple" avec la politique "road-test-no-show-fee" du profil "ca-qc"
-    Et un rappel qui a "failed" le "2026-11-15T14:00:00Z"
+    Et un rappel dont l’état de livraison est "failed" le "2026-11-15T14:00:00Z"
     Quand le personnel consigne le rendez-vous "W8C3-HZ10-B" en "no-show" le "2026-11-17T15:05:00Z"
     Alors les frais s’appliquent avec un avis et la date limite d’excuse "2026-12-17"
-    Quand la personne donne une raison et que le personnel annule la non-présentation le "2026-11-21T15:00:00Z"
+    Quand la personne donne une raison et que le personnel lève la non-présentation le "2026-11-21T15:00:00Z"
     Alors le rendez-vous est "cancelled-by-person" et les frais sont retirés pour "reasonable-excuse"
+
+  @APT-027 @APT-028 @APT-075
+  Scénario: Un rendez-vous à Winnipeg change d’instant quand le Manitoba cesse de changer l’heure
+    Étant donné le point de service "example-service-centre-winnipeg" dans le fuseau horaire "America/Winnipeg"
+    Et le rendez-vous "N3HQ-6W2T-H" pour le "2026-11-20T10:00:00" pris sous la version "2026d" avec l’instant "2026-11-20T16:00:00Z"
+    Quand le service passe de la version "2026d" à la version "2026f" le "2026-10-28T14:00:00Z"
+    Alors le rendez-vous garde son heure locale et prend l’instant "2026-11-20T15:00:00Z", avec le résultat "instant-changed"
+    Et la personne reçoit un avis "time-change", les ressources sont vérifiées de nouveau, et l’exportation de calendrier prend la séquence "1"

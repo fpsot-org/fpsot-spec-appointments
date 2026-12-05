@@ -57,11 +57,19 @@ Feature: Book, serve and record appointments and walk-in visits
     When the first person accepts on "2026-11-26T18:10:00Z"
     Then the new booking keeps the reference "D4KW-8N2Q-Q", has the sequence "2" and counts no change
 
-  @APT-041 @APT-042 @APT-043 @APT-044
+  @APT-041 @APT-042 @APT-043 @APT-044 @APT-045
   Scenario: A no-show is recorded by staff, charged under the policy of the profile and reversed
     Given the service type "examen-pratique-exemple" with the policy "road-test-no-show-fee" of the profile "ca-qc"
-    And a reminder that "failed" on "2026-11-15T14:00:00Z"
+    And a reminder whose delivery status is "failed" on "2026-11-15T14:00:00Z"
     When staff record the booking "W8C3-HZ10-B" as "no-show" on "2026-11-17T15:05:00Z"
     Then the fee applies with a notice and the excuse deadline "2026-12-17"
     When the person gives a reason and staff reverse the no-show on "2026-11-21T15:00:00Z"
     Then the booking is "cancelled-by-person" and the fee is withdrawn for "reasonable-excuse"
+
+  @APT-027 @APT-028 @APT-075
+  Scenario: A booking in Winnipeg moves its instant when Manitoba stops moving its clocks
+    Given the service point "example-service-centre-winnipeg" in the time zone "America/Winnipeg"
+    And the booking "N3HQ-6W2T-H" for "2026-11-20T10:00:00" made under the release "2026d" with the instant "2026-11-20T16:00:00Z"
+    When the service moves from the release "2026d" to the release "2026f" on "2026-10-28T14:00:00Z"
+    Then the booking keeps its local time and takes the instant "2026-11-20T15:00:00Z", with the outcome "instant-changed"
+    And the person gets a "time-change" notice, the resources are checked again, and the calendar export takes the sequence "1"

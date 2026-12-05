@@ -20,9 +20,15 @@ Each service point MUST have one time zone from the time zone database, under DA
 It MUST take the zone of its own place, never one zone for a whole jurisdiction.
 When a profile of the service point lists its legal time zones, the zone MUST be one of them.
 
+Each service point MUST have a public name in each language, such as "Service center, 100 Maple Street".
+When it offers a sensitive service type under APT-023, that name MUST NOT name a program.
+Reminders, calendar exports and public displays use that name, under APT-052, APT-071 and APT-074.
+
 Québec has three behaviors of legal time.
 A service point in Blanc-Sablon keeps Atlantic standard time all year.
 One in Montréal moves its clocks twice a year.
+
+A place named after its program, such as an addiction service, reveals that program in every reminder.
 
 [[APT-021]]
 *APT-021.* Each actor that a booking takes MUST be a `Resource`, with one schedule and a capacity.
@@ -81,8 +87,14 @@ An exception MUST win over the rules.
 An availability MAY name a calendar of a profile.
 It MUST then close on each holiday of that calendar that falls on one of its weekdays.
 
+An availability MUST NOT name a calendar that its profile marks incomplete, under APT-013.
+The body then lists each of its closure days as a dated exception.
+
 A rule says "Tuesday from 9:00 to 15:00" in the time of the place.
 A closure calendar is part of the correctness of the slots, not a convenience.
+A calendar of a profile lists the holidays that move a deadline.
+An office can also close on other days, such as those that a collective agreement sets.
+Those days belong to the body, as exceptions of its availability.
 
 [[APT-026]]
 *APT-026.* A service MUST NOT create a slot whose local start or end does not exist in its zone.
@@ -111,11 +123,18 @@ The release says which rules turned one into the other.
 It MUST keep the local time and compute the instant again.
 It MUST record each check, and the new release on each booking.
 When an instant changes, it MUST tell the person and check the resources again.
+It MUST then export the booking again under APT-075, with a `VTIMEZONE` of the new release.
+
+The kept local time may no longer exist, or may occur twice.
+The service MUST then refer the booking to a person, with the outcome `referred`.
+It MUST NOT pick an instant.
 A booked time MUST NOT roll to the next working day.
-Only a deadline that derives from a booking MAY roll, under the calendar of the profile, under APP-012 and APP-055.
+A deadline that derives from a booking MAY roll, under the calendar of the profile, under APP-012 and APP-055.
 
 The appointment at 10:00 stays at 10:00 when a government changes its clocks.
 Each server must then agree on the instant of that 10:00.
+In 2026, Manitoba stopped moving its clocks.
+A booking at 10:00 in Winnipeg on 20 November 2026 then took an instant one hour earlier.
 
 == Slots
 

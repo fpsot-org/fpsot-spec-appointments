@@ -7,6 +7,10 @@
         "en": "Example Service Centre, Maple Street",
         "fr": "Centre de services Exemple, rue Maple"
       },
+      "publicName": {
+        "en": "Example Service Centre",
+        "fr": "Centre de services Exemple"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
       "timeZone": "America/Toronto",
@@ -54,6 +58,8 @@
         "en": "General services",
         "fr": "Services généraux"
       },
+      "sensitive": false,
+      "announcesQueueName": true,
       "priorityClasses": [
         "accommodation"
       ],
@@ -76,6 +82,8 @@
         "en": "Passport pick-up",
         "fr": "Remise de passeports"
       },
+      "sensitive": true,
+      "announcesQueueName": false,
       "interleaveRule": "arrival-order",
       "antiStarvationAfter": 3,
       "recallLimit": 1

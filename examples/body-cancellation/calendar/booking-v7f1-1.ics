@@ -30,11 +30,13 @@ SUMMARY:Rendez-vous au Centre de services Exemple
 LOCATION:Centre de services Exemple\, rue Maple\, 100 Maple Example Street\
  , Toronto ON X0X 0X0
 GEO:43.6532;-79.3832
-DESCRIPTION:Numéro de rendez-vous : V7F1-RJ6C-M. Pour modifier ou annuler 
- : https://booking.example.org/manage/f45613c3648b19abc0e1cd0ddb
-URL:https://booking.example.org/manage/f45613c3648b19abc0e1cd0ddb
+DESCRIPTION:Numéro de rendez-vous : V7F1-RJ6C-M. Pour le modifier ou l’a
+ nnuler\, connectez-vous ou entrez le numéro avec un code que nous vous en
+ voyons : https://booking.example.org/manage
+URL:https://booking.example.org/manage
 STATUS:CANCELLED
 CLASS:PRIVATE
+ORGANIZER;CN=Example Federal Body:mailto:no-reply@booking.example.org
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR

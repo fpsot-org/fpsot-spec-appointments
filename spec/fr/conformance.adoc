@@ -10,7 +10,7 @@ Elle fixe aussi les données d’essai qui prouvent les deux.
 [[APT-100]]
 *APT-100.* Une interface DOIT créer chaque retenue, rendez-vous, report, annulation, enregistrement et résultat avec `POST`.
 Elle DOIT accepter un `Idempotency-Key` sur chacun, selon API-060.
-Une modification d’un rendez-vous DOIT porter `If-Match`, selon API-009.
+Une modification d’un rendez-vous DOIT porter `If-Match`, selon API-009 tel qu’APT-033 l’étend à ces opérations `POST`.
 Une annulation DOIT être un nouvel état du rendez-vous, jamais un `DELETE`.
 L’interface DOIT interroger le moteur d’autorisation à chaque requête, selon IAM-050.
 

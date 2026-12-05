@@ -13,6 +13,8 @@ The rules leave to jurisdiction profiles every value and every rule that a law s
 The research compared booking in Canada, Québec and France.
 Québec has three behaviors of legal time, and one of its regions never moves its clocks.
 France asks for at least two ways to book a residence permit, one of them not digital.
+The order that asks for them is _to be verified_.
+
 Québec allows a fee for a missed road test, and no federal or French text read sets one.
 Yet all three need the same records.
 They need to know who booked what, when and where, in which zone, and what happened at the time.
@@ -54,11 +56,14 @@ A party can claim more than one.
 |===
 |Class |Who claims it |Rules
 |`service` |A booking or queue service, which keeps service types, availability, slots, bookings and tickets |The rules of every page, except those that bind only a front end, a waiting room, a profile or an operator
-|`front-end` |A booking page, an app, a kiosk, a display board or a staff screen |APT-034, APT-053, APT-064, APT-071, APT-073, APT-085, APT-092 and APT-094
+|`front-end` |A booking page, an app, a kiosk, a display board or a staff screen |APT-031, APT-034, APT-053, APT-064, APT-071, APT-073, APT-080, APT-081, APT-084, APT-085, APT-090, APT-092 and APT-094
 |`waiting-room` |A service in front of a release, such as a network service of a vendor |APT-060 to APT-066 and APT-084
 |`profile` |The author of a jurisdiction profile or of a service type |APT-010 to APT-014, APT-022 to APT-024 and APT-043
-|`operator` |A {term-deploying-body} that runs appointments for its programs |APT-003, APT-024, APT-041, APT-042, APT-044, APT-057, APT-060, APT-091, APT-095 and APT-097
+|`operator` |A {term-deploying-body} that runs appointments for its programs |APT-003, APT-024, APT-041, APT-042, APT-044, APT-045, APT-057, APT-060, APT-065, APT-091, APT-095 and APT-097
 |===
+
+A rule in several classes binds each class for the sentences that name what that class does.
+A rule listed for another class still binds the `service` class for its sentences on the service.
 
 A buyer can then ask each supplier for the class it delivers.
 A vendor of waiting rooms can claim its class without the rest of the booking service.
@@ -152,18 +157,28 @@ It sets idempotency under API-060 to API-063, and events under API-100 to API-10
 * The decisions specification sets the decision record under DEC-040, for a decision that a booking or a no-show starts.
 * The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
 
+This release cites these versions of the other specifications.
+
+* Applications v0.1.1, data types v0.1.2, decisions v0.2.0 and data models v0.1.1.
+It imports their models.
+* Writing v0.2.12, naming v0.5.2 and documentation v0.3.1.
+It follows their rules.
+
 == Examples
 
-The folder `examples/` holds seven synthetic examples under the profiles `ca-federal` and `ca-qc`.
+The folder `examples/` holds eight synthetic examples under the profiles `ca-federal` and `ca-qc`.
 Every person, number, body and program in it is fictional, except the texts of law that the profiles cite.
 
 * `passport-booking/` holds a booking tied to an application reference, its calendar files, a reschedule and a reminder.
 * `quebec-no-dst/` holds a service point east of the 63rd meridian, where clocks never move.
 It also holds the check of its bookings after a new release of the time zone database.
 * `multi-resource/` holds one booking that takes an agent, a step-free room and an interpreter of a sign language at once.
+It also holds a group session, whose one slot takes one agent and one room for two bookings.
 * `walk-in-tickets/` holds the tickets of one day, through call, recall, priority, transfer and service.
 * `waiting-room/` holds a scheduled release, its fairness rule, its random draw and its signed admission tokens.
 * `body-cancellation/` holds two bookings that the body cancels, and the offer of rebooking ahead of new demand.
+* `zone-rule-change/` holds a booking in Winnipeg whose instant moved by one hour when Manitoba stopped moving its clocks.
+It holds its check under the new release, the notice of the new time and the calendar file exported again.
 * `no-show/` holds a no-show under the road-test policy of the Québec profile, and its reversal for a reasonable excuse.
 * `features/` holds the scenarios in English and in French.
 

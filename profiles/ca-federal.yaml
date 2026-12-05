@@ -4,9 +4,16 @@
 # (APT-011). Appointments with federal bodies of Canada.
 # The research read the federal texts at the Justice Laws Website (current to 2026-11-12) and the
 # Treasury Board instruments at tbs-sct.canada.ca on 2026-11-28. Not legal advice.
+# Some archived copies below predate the text in force that was read: the Privacy Regulations
+# (archived 2026-03-07), section 13.2 of the Citizenship Act (2026-08-01) and the Service Fees Act
+# (2026-07-31). No newer capture existed on 2026-12-05, so the reading rests on the live text.
 # The calendar is the national calendar of the applications profile ca-federal 0.1.0, copied with
 # its sources. It holds the national days only, so it is marked incomplete. A booked time never
 # rolls on it; only a deadline derived from a booking does (APT-028, APP-012, APP-055).
+# Being incomplete, it closes no availability (APT-013, APT-025): federal offices also
+# close on days that the Interpretation Act does not list, such as the days of their collective
+# agreements, so each body lists its closure days as dated exceptions of its availability. Which
+# instrument sets those days for each office is to be verified.
 # No federal clock law exists: a service point takes the zone of its province (APT-020), so this
 # profile lists no legal time zone. Section 29 of the Interpretation Act concerns times written in
 # enactments; whether it has any effect on an appointment time is a question for counsel.
@@ -114,7 +121,12 @@ languageRules:
 priorityClasses:
   - {code: accommodation, sourceId: human-rights-act}
 retentionClasses:
+  - code: linked-file
+    appliesTo: linked-application
+    appliesWhen: {en: "A booking that serves an application: the record is used for an administrative purpose, and follows the retention schedule of the file, with a floor of two years after its last such use.", fr: "Un rendez-vous qui sert une demande : la donnée est utilisée à des fins administratives et suit le calendrier de conservation du dossier, avec un minimum de deux ans après sa dernière utilisation à ces fins."}
+    sourceId: privacy-regulations
   - code: administrative-purpose
+    appliesTo: consequence-applied
     period: P2Y
     appliesWhen: {en: "Personal information used for an administrative purpose, such as a booking whose no-show leads to a program consequence: at least two years after its last such use.", fr: "Renseignement personnel utilisé à des fins administratives, comme un rendez-vous dont la non-présentation entraîne une conséquence de programme : au moins deux ans après sa dernière utilisation à ces fins."}
     sourceId: privacy-regulations

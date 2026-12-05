@@ -22,11 +22,13 @@ SUMMARY:Rendez-vous au Point de service Exemple
 LOCATION:Point de service Exemple\, Basse-Côte-Nord\, 12 chemin Exemple\, 
  Blanc-Sablon QC X0X 0X0
 GEO:51.426;-57.127
-DESCRIPTION:Numéro de rendez-vous : H2V9-QX5E-M. Pour modifier ou annuler 
- : https://rendezvous.example.org/manage/a1118deb455fc6615710b15322
-URL:https://rendezvous.example.org/manage/a1118deb455fc6615710b15322
+DESCRIPTION:Numéro de rendez-vous : H2V9-QX5E-M. Pour le modifier ou l’a
+ nnuler\, connectez-vous ou entrez le numéro avec un code que nous vous en
+ voyons : https://rendezvous.example.org/manage
+URL:https://rendezvous.example.org/manage
 STATUS:CONFIRMED
 CLASS:PRIVATE
+ORGANIZER;CN=Organisme Exemple:mailto:no-reply@rendezvous.example.org
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY

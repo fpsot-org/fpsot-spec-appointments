@@ -7,6 +7,10 @@
         "en": "Example Service Centre, Maple Street",
         "fr": "Centre de services Exemple, rue Maple"
       },
+      "publicName": {
+        "en": "Example Service Centre",
+        "fr": "Centre de services Exemple"
+      },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
       "timeZone": "America/Toronto",
@@ -134,7 +138,7 @@
           "retentionClass": "booking-short"
         }
       ],
-      "retentionClass": "booking-short",
+      "retentionClass": "linked-file",
       "sensitive": true,
       "checkInCode": true,
       "reminderLeadTime": "PT48H",
@@ -151,6 +155,7 @@
       "manageDomains": [
         "booking.example.org"
       ],
+      "managePageUri": "https://booking.example.org/manage",
       "waitingRoom": false
     }
   ],
@@ -191,9 +196,13 @@
           "date": "2026-12-25",
           "kind": "holiday",
           "reason": "christmas-day"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "holiday",
+          "reason": "boxing-day-observed"
         }
-      ],
-      "calendar": "ca-federal-national"
+      ]
     }
   ],
   "slots": [
@@ -312,11 +321,12 @@
       "checkInCode": "4821",
       "manageLink": {
         "uri": "https://booking.example.org/manage/7ec06da6af9acca830bf21ace2",
-        "expiresAt": "2026-11-18T16:00:00Z"
+        "expiresAt": "2026-11-18T16:00:00Z",
+        "secondFactor": true
       },
       "changeCount": 0,
       "nonTransferable": true,
-      "retentionClass": "booking-short",
+      "retentionClass": "linked-file",
       "createdAt": "2026-11-16T14:05:00Z",
       "updatedAt": "2026-11-18T16:00:00Z"
     },
@@ -429,11 +439,12 @@
       },
       "manageLink": {
         "uri": "https://booking.example.org/manage/2077a77a32e93f8ce6dec6871f",
-        "expiresAt": "2026-11-27T19:20:00Z"
+        "expiresAt": "2026-11-27T19:20:00Z",
+        "secondFactor": true
       },
       "changeCount": 1,
       "nonTransferable": true,
-      "retentionClass": "booking-short",
+      "retentionClass": "linked-file",
       "createdAt": "2026-11-18T16:00:00Z",
       "updatedAt": "2026-11-26T19:18:00Z"
     }
@@ -488,6 +499,7 @@
       "channel": "sms",
       "language": "en",
       "template": "reminder-place-and-time",
+      "text": "Reminder: you have an appointment at Example Service Centre on Thursday 26 November 2026 at 2:00 p.m., Eastern time. If you no longer need it, please cancel it so that someone else can take it.",
       "statesTime": {
         "localDateTime": "2026-11-26T14:00:00",
         "timeZone": "America/Toronto"
@@ -509,12 +521,13 @@
       "file": "calendar/booking-k7wd-0.ics",
       "digest": {
         "algorithm": "sha-256",
-        "value": "96610e99ec112fd458cda47b05b8602f3fedf3618da02c3e6e513e423e336b66"
+        "value": "c0695a8c33fab7b04738429c0ece0a558ba47a361c57192b01b85fa26680b9c0"
       },
       "uid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
       "sequence": 0,
       "method": "publish",
       "status": "confirmed",
+      "tzdbRelease": "2026f",
       "createdAt": "2026-11-16T14:05:10Z"
     },
     {
@@ -523,12 +536,13 @@
       "file": "calendar/booking-k7wd-1.ics",
       "digest": {
         "algorithm": "sha-256",
-        "value": "b2959d5b1e221b59a64f311f79d08987a109855e64cdfbb1a3967a4f13f04617"
+        "value": "06a26531aced60e534ca7b35f11c6e3348e87a677fd1b2e0115179881112c615"
       },
       "uid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
       "sequence": 1,
       "method": "publish",
       "status": "confirmed",
+      "tzdbRelease": "2026f",
       "createdAt": "2026-11-18T16:00:10Z"
     }
   ]

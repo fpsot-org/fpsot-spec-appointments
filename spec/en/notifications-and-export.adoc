@@ -4,6 +4,7 @@ include::_fpsot-terms.adoc[]
 RDV Service Public and the appointment service of French prefectures both send a reminder 48 hours before.
 GOV.UK leaves sensitive data out of its messages, and links only to its own domains.
 A reminder must still give a place and a time, and the name of a place can reveal a program.
+A reminder therefore gives the public name of the place.
 RDV Service Public keeps one calendar UID for each appointment, and warns its developers never to change it.
 This page sets the confirmation, the reminder, the manage link and the calendar file.
 
@@ -26,16 +27,18 @@ A person who books by phone gets the same confirmation, on the channel that they
 [[APT-071]]
 *APT-071.* The service SHOULD send a reminder about 48 hours before the start, on the channel that the person chose.
 The reminder SHOULD invite the person to cancel if they no longer need the slot.
-A reminder MUST name the service point and the time with its zone.
+A reminder MUST name the service point by its public name, under APT-020, and the time with its zone.
 It MUST NOT name the program or the reason for the booking.
-Only a service type that declares its name non-sensitive under APT-023 MAY name its program.
+That holds unless the service type declares its name non-sensitive under APT-023.
 It MUST NOT ask for payment or for personal data.
+
+The service MUST keep the text of each reminder that it sends, so that a check can read it.
 
 A text message on a locked phone is a public notice.
 A reminder that never asks for anything gives a fake one nothing to copy.
 
 [[APT-072]]
-*APT-072.* Each notification MUST follow APP-084 to APP-088 in every other respect.
+*APT-072.* Each notification MUST follow APP-086 and APP-087 in every other respect.
 The service records its kind, channel, instant and delivery status, and staff can see each delivery failure.
 Each link points to a domain of the body, in full, without a redirect or a tracking parameter.
 A failed reminder MUST NOT justify on its own any consequence that follows a no-show, under APT-044.
@@ -48,8 +51,19 @@ It MUST open that one booking only, and nothing else of the person.
 It MUST stop working when a replacement takes over the booking, and at the end of the outcome window.
 A sign-in MAY replace the link, under ACC-024.
 
+A booking may be of a non-transferable service type.
+Its link MUST then ask for a second factor before a change or a cancellation, under APP-046.
+A code sent to the contact on record is such a factor.
+A calendar export MUST NOT hold the link of this rule, under APT-074.
+
 A link in an email works like a key.
 A key that opens one door for a short time does little harm when it leaks.
+A calendar file travels further than a message: providers sync it, families share it and assistants read it.
+Whoever reads a key in such a file could cancel a slot that took weeks to get.
+
+The file therefore links to a manage page that holds no secret.
+That page asks for the reference with a second factor, or a sign-in.
+The trade-off is one more step for the person who manages the booking from their calendar.
 
 == Calendar export
 
@@ -61,13 +75,17 @@ The file MUST follow these rules.
 * A `UID` that is a random UUID, the same for the life of the booking and its replacements.
 * `DTSTAMP`, and a `SEQUENCE` under APT-075.
 * `DTSTART` and `DTEND` with a `TZID` parameter, and a `VTIMEZONE` for each `TZID`.
-* `SUMMARY` that names the service point and not the program of a sensitive service, under APT-071.
+* `SUMMARY` that names the service point by its public name, never a sensitive program, under APT-020 and APT-071.
 * `LOCATION` and `GEO`, or `CONFERENCE` for a virtual service point.
-* `DESCRIPTION` with the reference and the manage link, and `URL` with the manage link.
+* `DESCRIPTION` with the reference and the address of the manage page of the service type, and `URL` with that address.
+That page MUST hold no secret.
+It MUST ask for the reference with a second factor under APP-046, or a sign-in.
+* `ORGANIZER` with a `mailto:` address of the body that takes no replies, and a `CN` parameter that names the body.
 * `STATUS`, and `CLASS:PRIVATE`.
 * An optional `VALARM`, no `RRULE` and no `ATTENDEE`.
 
 The standard asks for one `VTIMEZONE` for each `TZID`.
+link:https://www.rfc-editor.org/info/rfc5546[RFC 5546] asks for an organizer in each published component, and for no attendee.
 It recommends a random UUID as the `UID`.
 A file sent with `METHOD:PUBLISH` asks for no reply, so a mail client never answers the body.
 A booking is one visit, so its file holds no recurrence.
@@ -99,7 +117,7 @@ It MUST NOT hold a party id, a reference, a ticket code, a name, an address or a
 [cols="2,3",options="header"]
 |===
 |Type |When
-|`org.fpsot.appointments.booking.changed` |A booking took a state, such as when a person booked, checked in or cancelled.
+|`org.fpsot.appointments.booking.changed` |A booking took a state, such as when a person booked, checked in or canceled.
 |`org.fpsot.appointments.ticket.changed` |A ticket moved to another state.
 |`org.fpsot.appointments.queue-entry.admitted` |A waiting room admitted a queue entry.
 |`org.fpsot.appointments.time-zone.revalidated` |A service checked its future bookings after a new release of the time zone database.
@@ -117,7 +135,7 @@ A case system or a fee engine reads the booking by its id, with its own authorit
 * link:https://www.gov.uk/service-manual/design/sending-emails-and-text-messages[Sending emails and text messages], GOV.UK Service Manual, updated 2017-10-03. link:https://web.archive.org/web/20260802115617/https://www.gov.uk/service-manual/design/sending-emails-and-text-messages[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], IETF, 2009-09. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc7986[RFC 7986, New Properties for iCalendar], IETF, 2016-10, section 5.3. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc7986/[Archived copy]
-* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], IETF, 2009-12, sections 2.1.4 and 3.2.5. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], IETF, 2009-12, sections 2.1.4, 3.2.1 and 3.2.5. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc8984[RFC 8984, JSCalendar], IETF, 2021-07. link:https://web.archive.org/web/20261121003221/https://www.rfc-editor.org/info/rfc8984/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc7953[RFC 7953, Calendar Availability], IETF, 2016-08. link:https://web.archive.org/web/20261107144631/https://www.rfc-editor.org/info/rfc7953/[Archived copy]
 * link:https://schema.org/Reservation[Reservation], schema.org, version 30.1, 2026-09-16. link:https://web.archive.org/web/20261203150312/https://schema.org/Reservation[Archived copy]

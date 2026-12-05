@@ -32,6 +32,10 @@ Un code court prouve le rendez-vous au guichet, et reste inutile à qui l’ente
 *APT-041.* Après sa fin, le service DOIT signaler chaque rendez-vous encore `booked`, `confirmed` ou `checked-in`.
 Une personne DOIT alors consigner son résultat, ou une règle d’enregistrement que déclare le type de service DOIT le faire.
 Le service NE DOIT PAS consigner une non-présentation de lui-même, sans une telle règle.
+
+Chaque règle de ce genre DOIT être une `CheckInRule` des `checkInRules` du type de service.
+Elle DOIT donner un code, une version et sa condition en langage clair.
+Un résultat que consigne une règle DOIT nommer le code de cette règle dans `ruleApplied`.
 Le personnel et les règles NE DOIVENT PAS consigner une non-présentation avant la fin du rendez-vous.
 Ils NE DOIVENT PAS non plus en consigner une avant son début plus son délai de grâce.
 
@@ -41,14 +45,15 @@ Après le délai de grâce, la règle du type de service pour un retard s’appl
 L’horloge d’un serveur ne sait pas que la personne était dans la salle d’attente.
 La file avait peut-être pris du retard.
 Une personne décide, ou une règle qu’une personne peut lire.
+« Aucun enregistrement à la borne ou au guichet avant la fin et le délai de grâce » est une telle règle.
 
 == Non-présentation
 
 [[APT-042]]
 *APT-042.* Une non-présentation DOIT être un `NoShowRecord` sur le rendez-vous.
 La donnée contient l’instant, la partie qui agit, la fin du délai de grâce et un code de motif.
-Le personnel DOIT pouvoir l’annuler, avec un motif, vers `fulfilled`, `cancelled-by-person` ou `cancelled-by-body`.
-L’annulation DOIT retirer chaque conséquence qui a suivi la non-présentation, selon APT-044.
+Le personnel DOIT pouvoir lever la non-présentation, avec un motif, vers `fulfilled`, `cancelled-by-person` ou `cancelled-by-body`.
+La levée DOIT retirer chaque conséquence qui a suivi la non-présentation, selon APT-044.
 
 Une personne venue, mais dont l’enregistrement manque, a besoin d’un recours.
 Une personne qu’une tempête ou une hospitalisation a retenue en a besoin aussi.
@@ -58,26 +63,36 @@ Une personne qu’une tempête ou une hospitalisation a retenue en a besoin auss
 [[APT-043]]
 *APT-043.* Toute conséquence qui suit une non-présentation DOIT reposer sur une `NoShowPolicy` d’un profil.
 Le type de service DOIT nommer cette politique.
-Chaque politique DOIT donner ces valeurs sous forme de données.
+Chaque politique DOIT donner ces valeurs sous forme de données, telles que les fixe sa base légale.
 
 * Sa conséquence : `none`, `fee`, `rebooking-block`, `lower-priority` ou `application-abandonment`.
 * Sa base légale, comme identifiant d’une source du même profil.
 * Le délai d’annulation : une annulation au moins aussi longtemps avant le début évite la conséquence.
-* Combien d’absences mènent à la conséquence.
-* Le délai et la voie par lesquels la personne peut donner une raison.
-* Le gabarit de l’avis à la personne.
+* Combien d’absences mènent à la conséquence et, s’il en faut plus d’une, la période pendant laquelle elles comptent.
 * Pour des frais, l’article d’un barème de la spécification sur les frais, qui contient le montant.
 
+Dans ses `noShowTerms`, le type de service DOIT donner le délai et la voie pour donner une raison.
+Il DOIT aussi donner le gabarit de l’avis à la personne, et le moment d’application d’APT-045.
+Une politique PEUT contenir le délai, la voie ou le gabarit seulement quand sa base légale les fixe.
+Les modalités du type de service DOIVENT alors contenir les mêmes valeurs.
+
 La valeur par défaut de `core` est `none`.
-Cette spécification définit les données, et la politique elle-même appartient au programme et à son profil.
+Cette spécification définit les données.
+La politique contient ce que la loi fixe.
+Les modalités du type de service contiennent ce que le programme choisit.
+
 Le profil `ca-qc` contient la politique de l’examen pratique du Québec, avec un délai de 48 heures.
+Il ne contient aucun délai d’excuse, car le règlement n’en fixe aucun.
 Le profil fédéral n’en contient aucune, car la recherche n’a trouvé aucuns frais fédéraux de non-présentation.
 
 [[APT-044]]
 *APT-044.* Un service DOIT appliquer une conséquence seulement après la non-présentation, et seulement selon la politique du type de service.
-Une personne DOIT la décider, ou un enregistrement de décision selon DEC-040 DOIT la contenir.
+Une personne DOIT la décider, comme partie qui agit de la conséquence.
+
+Quand un enregistrement de décision selon DEC-040 la contient, son degré d’automatisation selon DEC-060 DOIT être `human-confirmed` ou `human-decided`.
+Un enregistrement de décision seul NE DOIT PAS appliquer une conséquence.
 Le service DOIT envoyer à la personne un avis avec la conséquence.
-L’avis donne la voie pour donner une raison et son échéance.
+L’avis DOIT donner la voie pour donner une raison et son échéance.
 Des frais DOIVENT être une demande de paiement selon FEE-040.
 Leur remboursement ou leur remise DOIT suivre FEE-060 à FEE-066.
 
@@ -87,6 +102,29 @@ Considérer une demande liée comme abandonnée est une décision, et cela DOIT 
 
 Le montant, son indexation et son remboursement relèvent tous de la spécification sur les frais.
 Cette page dit seulement quand une conséquence peut commencer, et ce que la personne doit en apprendre.
+Un service de décision peut rendre un résultat sans étape de révision, selon DEC-060.
+Un tel résultat peut proposer une conséquence, et une personne décide alors.
+
+[[APT-045]]
+*APT-045.* L’échéance d’excuse DOIT être la date locale de la non-présentation plus le délai d’excuse du type de service.
+Le type de service DOIT déclarer le moment d’application de ses conséquences dans ses `noShowTerms`.
+Avec `after-excuse-period`, une conséquence NE DOIT PAS commencer avant que l’échéance d’excuse soit passée.
+La personne DOIT apprendre la non-présentation et la voie pour donner une raison avant cette échéance.
+Avec `immediate-with-reversal`, une conséquence PEUT commencer tout de suite, et une raison donnée à temps DOIT la retirer.
+Un `rebooking-block`, un `lower-priority` et un `application-abandonment` DOIVENT employer `after-excuse-period`.
+
+L’organisme peut avoir déplacé l’heure ou le lieu du rendez-vous sans que son avis joigne la personne.
+Une non-présentation NE DOIT PAS alors mener à une conséquence.
+C’est le cas quand l’avis du dernier tel déplacement est `failed` ou `pending`, selon APP-087.
+Un tel déplacement peut suivre de nouvelles règles de fuseau selon APT-028, ou une annulation par l’organisme selon APT-095.
+
+Une conséquence NE DOIT PAS commencer avant que la personne manque autant de rendez-vous que la politique en compte.
+Seuls comptent les rendez-vous du même type de service dans la période de calcul de la politique.
+Une non-présentation levée NE DOIT PAS compter.
+
+Des frais qui reviennent avec une excuse sont un désagrément.
+Un nouveau rendez-vous bloqué ou une demande abandonnée, décidés avant que la personne puisse parler, sont une décision sans audition.
+Par exemple, l’article 13.2 de la loi fédérale sur la citoyenneté ne permet l’abandon que sans excuse raisonnable.
 
 == Références
 
