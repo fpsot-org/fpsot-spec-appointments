@@ -1,0 +1,156 @@
+= Slots and bookings
+include::_fpsot-terms.adoc[]
+
+The visits service of the prisons of England and Wales reserves a slot for ten minutes while a person books.
+RDV Service Public holds nothing, and checks the slot again when the person confirms.
+Ontario counted more than 227,000 missed vaccination appointments in 2021 from people who booked in two systems.
+This page sets the states of a slot and of a booking, holds, atomic booking, reschedules and duplicates.
+
+image::../../diagrams/booking-lifecycle-en.svg["State diagram of a booking: a hold becomes booked or ends; a booking can be confirmed, checked in, in service and fulfilled; it can become a no-show after its end, which staff can reverse; the person or the body can cancel it; a reschedule ends it and a new booking replaces it."]
+
+== Slots
+
+[[APT-030]]
+*APT-030.* The `state` of a slot MUST be one of these five values.
+
+[cols="1,3",options="header"]
+|===
+|State |Meaning
+|`free` |Nobody holds or books it.
+|`held` |A person holds it during booking, until its hold expires, under APT-031.
+|`busy` |Bookings take its capacity.
+|`blocked` |The body withholds it, such as for an offer of priority rebooking, with a reason code.
+|`removed` |The body withdrew it, with a reason code. It never comes back.
+|===
+
+The states map to the five states of a Slot of FHIR R5, as the page xref:alignment.adoc[Alignment] shows.
+
+[[APT-031]]
+*APT-031.* Each service type MUST declare whether it holds a slot while a person books, under APT-022.
+By default, it holds none, and checks the slot again at confirm, under APT-034.
+A hold MUST have a declared duration.
+It MUST end when it expires, when the person cancels or when the person leaves.
+
+A hold is a time limit under ACC-025.
+The front end MUST warn the person before the hold expires.
+It MUST let the person extend the hold, unless the service type declares the limit essential and says why.
+
+Criterion 2.2.1 of WCAG 2.2 asks for a warning with at least 20 seconds to extend a time limit.
+A hold that ends without a word sends a person who types slowly back to the start.
+
+[[APT-032]]
+*APT-032.* A booking MUST take every resource that it needs in one atomic step.
+Those resources include the staff, the room, the interpreter and the equipment.
+Two bookings MUST NOT take more than the capacity of a resource over any overlapping interval, buffers included.
+A booking MUST take the resources that the coded adjustments of the person need, under APT-081.
+
+A booking that gets the room and not the interpreter has failed, even if the room is free.
+A database constraint on each resource and time range makes the step safe.
+So does an atomic step that lowers the capacity left.
+
+[[APT-033]]
+*APT-033.* A request to hold, book, reschedule or cancel MUST be idempotent, under API-060 to API-063.
+A repeat with the same key MUST return the same booking.
+A change to a booking MUST carry `If-Match` with its last entity tag, under API-008 and API-009.
+
+A double click or a timeout then never books twice.
+A change by staff and a change by the person at the same moment cannot both win.
+
+[[APT-034]]
+*APT-034.* At confirm, the service MUST check that every slot and resource is still free.
+If one is gone, the front end MUST say so in plain words, and offer the nearest slots that remain.
+
+RDV Service Public says that the slot is no longer available.
+A generic error makes the person start again, and fills the phone lines.
+
+== Bookings
+
+[[APT-035]]
+*APT-035.* Each booking MUST be a `Booking`, and its `state` MUST be one of these eleven values.
+
+[cols="1,3",options="header"]
+|===
+|State |Meaning
+|`held` |The person holds slots during booking, under APT-031.
+|`booked` |The service booked the slots.
+|`confirmed` |The person confirmed, when the service type asks for it.
+|`checked-in` |The person arrived, under APT-040.
+|`in-service` |Staff are serving the person.
+|`fulfilled` |The visit took place.
+|`no-show` |Staff, or a declared check-in rule, recorded that the person did not come, under APT-042.
+|`cancelled-by-person` |The person, or a representative, cancelled.
+|`cancelled-by-body` |The body cancelled, under APT-095.
+|`rescheduled` |A new booking replaced this one, under APT-037.
+|`entered-in-error` |Staff created it by mistake.
+|===
+
+`fulfilled`, `cancelled-by-person`, `cancelled-by-body`, `rescheduled` and `entered-in-error` are final.
+`no-show` is final unless a reversal moves it, under APT-042.
+
+[[APT-036]]
+*APT-036.* A booking MUST move only along the moves of this table.
+Each move MUST add an entry to `stateHistory`, with the instant, the acting party under APP-071 and a reason code.
+Each cancellation and each no-show MUST carry a coded reason.
+
+[cols="1,3",options="header"]
+|===
+|From |To
+|None |`held`, `booked`
+|`held` |`booked`, `cancelled-by-person` when the person leaves or the hold expires, `entered-in-error`
+|`booked`, `confirmed` |`confirmed` from `booked` only, `checked-in`, `fulfilled`, `no-show`, `cancelled-by-person`, `cancelled-by-body`, `rescheduled`, `entered-in-error`
+|`checked-in` |`in-service`, `fulfilled`, `cancelled-by-body`, `entered-in-error`
+|`in-service` |`fulfilled`, `entered-in-error`
+|`no-show` |`fulfilled`, `cancelled-by-person`, `cancelled-by-body`, `entered-in-error`, each under APT-042
+|===
+
+Separate states for each kind of cancellation keep statistics fair.
+A cancellation by the body never counts against the person.
+
+[[APT-037]]
+*APT-037.* A reschedule MUST be one explicit operation.
+It moves the old booking to `rescheduled` and creates a new booking that names it in `replaces`.
+The new booking MUST keep the reference and the calendar UID of the old one, under APT-039 and APT-075.
+The person MUST NOT have to cancel and book again.
+
+The person keeps one reference and one entry in their calendar.
+To change a booking, Service Canada asks people to cancel it and book again.
+
+[[APT-038]]
+*APT-038.* Each service type MUST declare its duplicate rule: how many open bookings one person or one key may hold.
+By default, one person or one key holds at most one open booking of each service type.
+A booking that serves an application MUST carry its reference as a link.
+It MUST use that reference as its key.
+It MUST NOT replace that reference with its own.
+
+The purpose of a booking may end elsewhere, such as when its application closes.
+The service SHOULD then cancel the booking and tell the person.
+
+The French passport service lets one application number hold one active appointment, across every town hall.
+A coordination interface across systems is informative in this release, on the page xref:alignment.adoc[Alignment].
+
+[[APT-039]]
+*APT-039.* Each booking MUST have a reference number under APP-045 and APP-046, with no prefix.
+The page or the message that shows it MUST say that it is the booking reference.
+The reference MUST NOT be the ticket that a counter calls, under APT-051.
+
+One format across {abbr-fpsot-first} means one parser and one set of input rules.
+A prefix would mean a second format for no gain, since the context already says what the number is.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/ministryofjustice/visit-scheduler/7a999b72570689efe5affd77443bad89da4ef487/src/main/resources/application.yml[Visit scheduler, application.yml], Ministry of Justice of the United Kingdom, commit 7a999b7, 2026-11-25.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/controllers/users/rdvs_controller.rb[RDV Service Public, rdvs_controller.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://www.auditor.on.ca/en/content/annualreports/arreports/en22/AR_COVIDVaccination_en22.pdf[COVID-19 Vaccination Program, value-for-money audit], Office of the Auditor General of Ontario, 2022-11, section 4.2. link:https://web.archive.org/web/20260919101417/https://www.auditor.on.ca/en/content/annualreports/arreports/en22/AR_COVIDVaccination_en22.pdf[Archived copy]
+* link:https://www.w3.org/TR/WCAG22/[Web Content Accessibility Guidelines (WCAG) 2.2], W3C Recommendation, 2024-12-12, criterion 2.2.1. link:https://web.archive.org/web/20261124112015/https://www.w3.org/TR/WCAG22/[Archived copy]
+* link:https://eservices.canada.ca/en/reservation/[eServiceCanada appointment booking], Service Canada, read 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Archived copy]
+* link:https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Optimisation des rendez-vous en mairies, API], Agence nationale des titres sécurisés, version 8.1.0, 2026-10-29. link:https://web.archive.org/web/20260806175542/https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

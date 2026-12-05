@@ -1,0 +1,92 @@
+= Questions for counsel
+include::_fpsot-terms.adoc[]
+
+This page is informative.
+It sets no rule, and it is not legal advice.
+It lists the legal questions that this specification raises but cannot answer.
+A lawyer must answer each one before {abbr-fpsot-first} or a body that books appointments relies on it.
+
+The research read the federal texts at the Justice Laws Website, current to 2026-11-12.
+It read the Québec texts at LégisQuébec, current to 2026-10-15.
+It read the French decisions of the Conseil d'État at their source.
+It read most French codes and orders only in summaries.
+A point marked _to be verified_ rests on a secondary source, a search result or a summary.
+
+== Canada, federal
+
+. *Administrative purpose.* Is a plain booking record used for an administrative purpose under the Privacy Act?
+If so, the floor of two years of section 4 of the Privacy Regulations applies.
+May a department purge it soon after the appointment?
+Does the answer change once a no-show leads to a consequence under a program?
+
+. *A new use.* May a department use the history of attendance to lower a priority or block a rebooking?
+Section 7 of the Privacy Act limits use to the purpose of the collection.
+Would such a rule also need the authority of a program, given section 5 of the Canadian Human Rights Act?
+
+. *Fee or penalty.* A charge for a no-show or a late cancellation gives nothing in return.
+May a department set it as a fee under the Service Fees Act?
+May it set one under section 19 of the Financial Administration Act?
+Or does it need an express authority to impose a penalty?
+
+. *Online only.* A booking step may be online only, with a walk-in fallback.
+Does it meet section 5 of the Canadian Human Rights Act and the Accessible Canada Act?
+Or is a telephone route a required accommodation, short of undue hardship?
+
+. *Language.* Take the display, the ticket dispenser or the reminder of an office without a bilingual designation.
+Do sections 27 and 28 of the Official Languages Act apply to them?
+Does section 11 of its regulations on communications apply to them?
+Is the directive of 2012 on official languages still the operative instrument after the amendments of 2023?
+
+== Québec
+
+[start=6]
+. *Authority for a fee.* May a body set a no-show fee by regulation alone?
+Article 83.8 of the Loi sur l'administration financière gives a general power.
+Or does it need a sectoral clause, like article 624 of the Highway Safety Code?
+Is a fee for a late change, without a text of regulation, lawful?
+
+. *Profiling.* Is a count of no-shows, or a flag of reliability, profiling under article 65.0.1 of the access law?
+If so, it must stay off by default, and the person turns it on.
+
+. *Oral language.* Take the greeting at check-in, or a call over a speaker.
+Is it an oral communication under article 13.2 of the Charter of the French language?
+May staff switch to English on request before they check eligibility under article 22.2?
+
+. *Signs.* Are queue displays and kiosk screens signs under article 22 of the Charter?
+Does the regulation on the language of the Administration govern them?
+Or are they writings under article 13.2?
+
+. *Hosting.* A virtual waiting room runs on a network outside Québec, and processes only an address and a token.
+Does it need an assessment and a written agreement under article 70.1 of the access law?
+
+. *Walk-ins.* For Services Québec, article 2 of the law on its ministry protects the choice of delivery mode.
+Does that article create a right to book in person or to walk in?
+Does the policy of 2006 on access for disabled persons create one?
+Does it bind any other body?
+
+== Both
+
+[start=12]
+. *Which time binds.* A confirmation shows a local time, and the device of the person may sit in another zone.
+Which time binds the body and the person?
+Section 29 of the federal Interpretation Act reads times as standard time.
+Does it affect the time of an appointment, or only statutory deadlines?
+
+. *Reasonable excuse.* What notice and what path to give an excuse must a no-show rule carry to meet procedural fairness?
+Section 13.2 of the Citizenship Act and article 6 of the Québec Act respecting administrative justice offer models.
+
+== France, for comparison
+
+[start=14]
+. *Resale and the order of 2023.* Did any text of 2025 or 2026 create an offense of reselling public appointments?
+Article R431-2 of the code on foreigners and an order of 1 August 2023 set how to book a permit.
+What is their status after decision n° 502860 of the Conseil d'État?
+Both texts are _to be verified_.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

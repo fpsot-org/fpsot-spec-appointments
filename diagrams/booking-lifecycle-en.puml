@@ -1,0 +1,36 @@
+@startuml booking-lifecycle-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' State diagram of a booking (spec/en/slots-and-bookings.adoc, APT-035 to APT-037, APT-041, APT-042, APT-095).
+title State diagram of a booking
+hide empty description
+skinparam monochrome true
+[*] --> held : hold
+[*] --> booked : book
+held --> booked : book
+held --> cancelled_by_person : leave or hold expires
+booked --> confirmed : person confirms
+booked --> checked_in : check in
+confirmed --> checked_in : check in
+checked_in --> in_service : serve
+in_service --> fulfilled : done
+checked_in --> fulfilled : done
+booked --> fulfilled : outcome recorded
+booked --> no_show : after end and grace, by staff or declared rule
+confirmed --> no_show : after end and grace, by staff or declared rule
+no_show --> fulfilled : reversal with reason
+no_show --> cancelled_by_person : reversal with reason
+no_show --> cancelled_by_body : reversal with reason
+booked --> cancelled_by_person : person cancels
+booked --> cancelled_by_body : body cancels, offers rebooking
+booked --> rescheduled : reschedule, a new booking replaces it
+confirmed --> rescheduled : reschedule
+state "checked-in" as checked_in
+state "in-service" as in_service
+state "no-show" as no_show
+state "cancelled-by-person" as cancelled_by_person
+state "cancelled-by-body" as cancelled_by_body
+fulfilled --> [*]
+cancelled_by_person --> [*]
+cancelled_by_body --> [*]
+rescheduled --> [*]
+@enduml

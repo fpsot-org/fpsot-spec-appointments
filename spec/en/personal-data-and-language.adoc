@@ -1,0 +1,96 @@
+= Personal data and language
+include::_fpsot-terms.adoc[]
+
+The national booking service for vaccination in England made a mobile number and an email optional.
+The rescheduler of the federal citizenship test kept no database at all, and its cookies expired after a day.
+
+The Conseil d'État of France declined to stop vaccination bookings on a private platform.
+That platform deleted them three months after the appointment at the latest.
+Québec law asks a body to tell people before a technology locates or profiles them.
+Those functions stay off until the person turns them on.
+This page sets the notice, the data, the retention, profiling, the views of staff and the language of a booking.
+
+== Notice and data
+
+[[APT-080]]
+*APT-080.* Each service type MUST declare each field of personal data that it collects, as a `DataField`.
+Each field MUST state its purpose and whether it is mandatory.
+It MUST state the source that allows it, the country that hosts it and its retention class.
+The front end MUST show that notice for each field, in the language of the person.
+
+The notice of eServiceCanada names its legal authority, the bank of personal information and its foreign host.
+A notice per field lets a person see why each question is there.
+
+[[APT-081]]
+*APT-081.* A service type MUST limit the personal data of a booking to three kinds.
+They are a contact, a key under APT-038, and the adjustments that the person asks for.
+It MAY collect more only for a need of its program that a source of its profile allows.
+Adjustments MUST be codes, not free text, and the booking MUST take the resources that they need, under APT-032.
+A front end SHOULD ask for personal data only after the person chooses a time.
+
+A coded adjustment, such as an interpreter of a sign language, reaches the right resource.
+A note in free text reaches nobody, and may hold health data that nobody asked for.
+
+== Retention
+
+[[APT-082]]
+*APT-082.* Each booking MUST fall in one retention class of its profiles.
+By default, it falls in the short class of `core`: three months after its outcome.
+A booking MUST fall in a longer class when it serves an administrative purpose.
+It MUST also do so when it serves a file whose own schedule governs.
+The service MUST purge or anonymize each booking at the end of its class, and record that it did.
+
+The federal Privacy Regulations keep information used for an administrative purpose for at least two years.
+Whether a plain booking is such a use is a question for counsel.
+
+== Profiling
+
+[[APT-083]]
+*APT-083.* By default, a service MUST NOT score a person on past no-shows.
+It MUST NOT detect the presence of a person, or locate a person, by default either.
+Each such function MUST need the choice of the person, after a notice that says what it does.
+
+A score of reliability is profiling.
+A message that says "you are next" because a phone came near the office is location.
+
+== Views of staff
+
+[[APT-084]]
+*APT-084.* A staff screen of a counter or a queue MUST show only what its work needs.
+A public display MUST show ticket codes and counters only, never names, references or reasons.
+A waiting room MUST keep no personal data beyond the keyed pseudonym of APT-063.
+
+The access law of Québec opens personal information to a staff member only when their functions need it.
+A display board in a waiting room is public by nature.
+
+== Language
+
+[[APT-085]]
+*APT-085.* Each booking MUST record the language that the person chose.
+It MUST record the language rule of its profiles that allows that language.
+The service MUST carry that language to every confirmation, reminder, check-in, call and ticket of the booking.
+A front end that offers a choice MUST offer it at the first contact, and keep it.
+
+The federal directive on official languages asks that a communication continue in the language that the person chose.
+Québec speaks French by default, and allows English under the conditions that its charter sets.
+Each case is a language rule of a profile, with its source.
+
+== References
+
+=== Informative
+
+* link:https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Designing a national booking service for COVID-19 vaccination appointments], GDS Services blog, 2021-07-05. link:https://web.archive.org/web/20260613030045/https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Archived copy]
+* link:https://raw.githubusercontent.com/cds-snc/ircc-rescheduler/5b948eaf0a3bb21db2a1fa0c8b927b6d312f4984/README.md[Reschedule a Citizenship Test, README], Canadian Digital Service, commit 5b948ea, archived repository.
+* link:https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163[Conseil d'État, ordonnance du 12 mars 2021, n° 450163], Conseil d'État, 2021-03-12. link:https://web.archive.org/web/20260514162555/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels], RLRQ, c. A-2.1, articles 62, 63.7 and 65.0.1, LégisQuébec, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy]
+* link:https://eservices.canada.ca/en/reservation/[eServiceCanada appointment booking], Service Canada, read 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/regulations/SOR-83-508/FullText.html[Privacy Regulations], SOR/83-508, section 4, Justice Laws Website, current to 2026-11-12. link:https://web.archive.org/web/20260307024532/https://laws-lois.justice.gc.ca/eng/regulations/sor-83-508/FullText.html[Archived copy]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164[Directive on Official Languages for Communications and Services], Treasury Board of Canada Secretariat, section 6.2.1, effective 2012-11-19. link:https://web.archive.org/web/20261110200025/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

@@ -1,0 +1,131 @@
+= Correspondance avec d’autres normes
+include::_fpsot-terms.adoc[]
+
+Cette page est informative, et elle ne fixe aucune règle.
+Aucune norme publiée ne vise à la fois un rendez-vous, une file sans rendez-vous et une salle d’attente.
+Chaque source ci-dessous convient à un élément, et cette spécification établit donc la correspondance sans déclarer de conformité à aucune.
+Les produits de cette page sont des exemples seulement, et aucune règle n’en exige un.
+
+== GovStack Scheduler
+
+Le bloc fonctionnel Scheduler de GovStack, version 1.0.1, planifie des événements et les alertes qui les concernent.
+La recherche a lu la version 1.0.1 dans son link:https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/7-data-structures.md[dépôt], au commit 8bec9e9 de la branche `1.0.1`.
+Son événement est une plage horaire d’une activité, et son rendez-vous inscrit un participant à un événement.
+Il n’a ni enregistrement, ni report, ni fuseau horaire, ni file sans rendez-vous, ni exportation de calendrier, ni retenue.
+Il marque une non-présentation à partir d’une échéance seule, ce qu’interdit APT-041.
+Cette spécification l’emploie comme référence seulement, et APT-104 permet un adaptateur.
+
+[cols="2,2,3",options="header"]
+|===
+|GovStack |Cette spécification |Note
+|Event |`Slot` |Un événement de GovStack a une chaîne pour sa capacité, et aucun fuseau.
+|Appointment |`Booking` |GovStack inscrit une ressource ou un abonné, et n’a pas de numéro de référence pour la personne.
+|Affiliation, avec jours et heures de travail |`Availability` |GovStack fixe des heures sans fuseau et sans exceptions.
+|Alert schedule |`AppointmentNotification` |GovStack envoie une alerte à une heure fixe, et cette spécification emploie les avis d’APP-084 à APP-088.
+|`no-show` à partir de l’échéance |`no-show` par une personne ou une règle déclarée |Voir APT-041.
+|Valeurs d’état en prose |`BookingState` |GovStack ne fixe aucune liste fermée dans son interface.
+|===
+
+== HL7 FHIR R5
+
+link:https://hl7.org/fhir/R5/appointment.html[Appointment], link:https://hl7.org/fhir/R5/slot.html[Slot] et link:https://hl7.org/fhir/R5/schedule.html[Schedule] de FHIR R5 forment le modèle ouvert le plus complet de prise de rendez-vous.
+FHIR garde un horaire pour chaque acteur que l’on réserve seul, comme le fait APT-021.
+Ses plages horaires gardent des instants, et ses rendez-vous récurrents portent un fuseau horaire.
+Cette spécification établit la correspondance avec ses codes et garde ses propres listes, plus courtes.
+
+[cols="2,2",options="header"]
+|===
+|FHIR R5 |Cette spécification
+|Slot `free`, `busy-tentative`, `busy`, `busy-unavailable`, `entered-in-error` |Plage horaire `free`, `held`, `busy`, `blocked`, `removed`
+|Appointment `pending` |Rendez-vous `held`
+|Appointment `booked` |`booked`, `confirmed`
+|Appointment `arrived`, `checked-in` |`checked-in`
+|Appointment `fulfilled` |`in-service`, `fulfilled`
+|Appointment `noshow` |`no-show`
+|Appointment `cancelled` avec un motif |`cancelled-by-person`, `cancelled-by-body`
+|Appointment `replaces` |`replaces`, et l’ancien rendez-vous `rescheduled`
+|Appointment `entered-in-error` |`entered-in-error`
+|Appointment `waitlist` |Une liste d’attente selon APT-093, qui n’est pas un rendez-vous
+|===
+
+== Famille iCalendar
+
+L’exportation de calendrier d’APT-074 suit link:https://www.rfc-editor.org/info/rfc5545[RFC 5545], avec les règles sur l’`UID` de link:https://www.rfc-editor.org/info/rfc7986[RFC 7986].
+Son annulation suit les règles sur le `SEQUENCE` de link:https://www.rfc-editor.org/info/rfc5546[RFC 5546], et sa forme par courriel suit link:https://www.rfc-editor.org/info/rfc6047[RFC 6047].
+link:https://www.rfc-editor.org/info/rfc7953[RFC 7953] donne `VAVAILABILITY` pour les heures d’une ressource, selon APT-076.
+link:https://www.rfc-editor.org/info/rfc8984[RFC 8984] donne JSCalendar, dont le début est une heure locale avec un fuseau, comme l’exige DAT-015.
+Cette spécification laisse de côté le côté serveur des calendriers partagés, et la façon dont les calendriers négocient les invitations.
+
+== schema.org
+
+Le type link:https://schema.org/Reservation[Reservation] de schema.org convient à une page de confirmation, selon APT-076.
+Ses link:https://schema.org/ReservationStatusType[valeurs d’état] sont en attente, confirmée, retenue et annulée, sans valeur pour une visite ni une non-présentation.
+Elles sont trop grossières pour modéliser un rendez-vous.
+
+== RDV Service Public et les services de la France
+
+link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/rdv.rb[RDV Service Public] est la plateforme libre de prise de rendez-vous des services publics français, sous licence AGPL-3.0.
+La recherche a lu son commit 1a37a5f du 2026-11-22.
+Cette spécification en reprend le modèle seulement, et aucun code.
+
+[cols="2,2,3",options="header"]
+|===
+|RDV Service Public |Cette spécification |Note
+|`unknown`, futur |`booked` |
+|`unknown`, passé |`booked`, signalé pour un résultat |Voir APT-041.
+|`seen` |`fulfilled` |
+|`noshow` |`no-show` |
+|`excused` |`cancelled-by-person` |
+|`revoked` |`cancelled-by-body` |
+|`motif` |`ServiceType` |Ses délais, ses canaux et qui peut réserver deviennent des données d’APT-022 et d’APT-023.
+|`file_attente` |Une liste d’attente selon APT-093 |Trois offres, une par jour, qui s’arrêtent sept jours avant.
+|===
+
+L’link:https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[interface de coordination] du service français des passeports associe chaque rendez-vous au numéro d’une prédemande.
+Chaque éditeur de logiciel des mairies y déclare ses rendez-vous et lit ceux des autres.
+Il en résulte un seul rendez-vous actif par prédemande, dans chaque mairie qui y participe.
+Cette version garde une telle coordination informative.
+Une version ultérieure pourra fixer une interface à cette fin.
+Les services de rendez-vous déclareraient et interrogeraient alors les rendez-vous par le numéro de référence d’une demande.
+
+== Files d’attente et salles d’attente
+
+Aucune norme ouverte et aucun modèle commun n’existe pour les billets sans rendez-vous ni pour les salles d’attente virtuelles.
+
+Le billet d’APT-051 suit la forme courante de link:https://raw.githubusercontent.com/novosga/novosga/ac8c911cb696f8285ee65558be02e2faf0ce3fce/src/Entity/Senha.php[NovoSGA] : un code de file et trois chiffres.
+link:https://raw.githubusercontent.com/bcgov/queue-management/ce51cc6606124e4ec6d040adfc97c3a9031170b0/api/app/models/theq/citizen.py[The Q] de Service BC garde une période pour chaque état.
+Ces périodes donnent les temps d’attente, comme le font les événements métier d’APT-056.
+La salle d’attente d’APT-060 à APT-066 s’inspire de la link:https://developers.cloudflare.com/waiting-room/about/[Cloudflare Waiting Room] et de Queue-it.
+Elle s’inspire aussi de la link:https://raw.githubusercontent.com/aws-solutions/virtual-waiting-room-on-aws/e43fb92d5d7d58248161c5c69ea7381e5bb3c727/docs/software-architecture.md[Virtual Waiting Room on AWS], aujourd’hui archivée.
+Aucune n’est une norme, et aucune n’est exigée.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/7-data-structures.md[GovStack Scheduler Building Block, structures de données], GovStack, version 1.0.1, commit 8bec9e9, 2023-09-12.
+* link:https://hl7.org/fhir/R5/appointment.html[Appointment], HL7 FHIR R5, version 5.0.0. link:https://web.archive.org/web/20261204043839/https://hl7.org/fhir/R5/appointment.html[Copie archivée]
+* link:https://hl7.org/fhir/R5/slot.html[Slot], HL7 FHIR R5, version 5.0.0. link:https://web.archive.org/web/20260606024534/https://www.hl7.org/fhir/R5/slot.html[Copie archivée]
+* link:https://hl7.org/fhir/R5/schedule.html[Schedule], HL7 FHIR R5, version 5.0.0. link:https://web.archive.org/web/20251024113806/http://hl7.org/fhir/R5/schedule.html[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], IETF, 2009-09. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc7986[RFC 7986, New Properties for iCalendar], IETF, 2016-10. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc7986/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], IETF, 2009-12. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc6047[RFC 6047, iMIP], IETF, 2010-12. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc6047/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc7953[RFC 7953, Calendar Availability], IETF, 2016-08. link:https://web.archive.org/web/20261107144631/https://www.rfc-editor.org/info/rfc7953/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc8984[RFC 8984, JSCalendar], IETF, 2021-07. link:https://web.archive.org/web/20261121003221/https://www.rfc-editor.org/info/rfc8984/[Copie archivée]
+* link:https://schema.org/Reservation[Reservation], schema.org, version 30.1, 2026-09-16. link:https://web.archive.org/web/20261203150312/https://schema.org/Reservation[Copie archivée]
+* link:https://schema.org/ReservationStatusType[ReservationStatusType], schema.org, version 30.1, 2026-09-16. link:https://web.archive.org/web/20261117090904/https://schema.org/ReservationStatusType[Copie archivée]
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/rdv.rb[RDV Service Public, rdv.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Optimisation des rendez-vous en mairies, API], Agence nationale des titres sécurisés, version 8.1.0, 2026-10-29. link:https://web.archive.org/web/20260806175542/https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Copie archivée]
+* link:https://raw.githubusercontent.com/novosga/novosga/ac8c911cb696f8285ee65558be02e2faf0ce3fce/src/Entity/Senha.php[NovoSGA, Senha.php], NovoSGA, commit ac8c911, 2026-10-23.
+* link:https://raw.githubusercontent.com/bcgov/queue-management/ce51cc6606124e4ec6d040adfc97c3a9031170b0/api/app/models/theq/citizen.py[The Q, citizen.py], gouvernement de la Colombie-Britannique, commit ce51cc6, 2026-11-04.
+* link:https://developers.cloudflare.com/waiting-room/about/[About Cloudflare Waiting Room], Cloudflare, mis à jour le 2026-04-16. link:https://web.archive.org/web/20261005234250/https://developers.cloudflare.com/waiting-room/about/[Copie archivée]
+* link:https://raw.githubusercontent.com/aws-solutions/virtual-waiting-room-on-aws/e43fb92d5d7d58248161c5c69ea7381e5bb3c727/docs/software-architecture.md[Virtual Waiting Room on AWS, architecture logicielle], Amazon Web Services, commit e43fb92, dépôt archivé.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

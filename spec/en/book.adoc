@@ -4,4 +4,28 @@
 
 include::index.adoc[leveloffset=+1]
 
+include::profiles.adoc[leveloffset=+1]
+
+include::services-and-availability.adoc[leveloffset=+1]
+
+include::slots-and-bookings.adoc[leveloffset=+1]
+
+include::outcomes.adoc[leveloffset=+1]
+
+include::queues-and-tickets.adoc[leveloffset=+1]
+
+include::waiting-room.adoc[leveloffset=+1]
+
+include::notifications-and-export.adoc[leveloffset=+1]
+
+include::personal-data-and-language.adoc[leveloffset=+1]
+
+include::channels.adoc[leveloffset=+1]
+
+include::conformance.adoc[leveloffset=+1]
+
+include::alignment.adoc[leveloffset=+1]
+
+include::questions-for-counsel.adoc[leveloffset=+1]
+
 include::glossary.adoc[leveloffset=+1]

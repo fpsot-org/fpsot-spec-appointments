@@ -1,0 +1,101 @@
+= Jurisdiction profiles
+include::_fpsot-terms.adoc[]
+
+The booking rules that the research compared share their mechanics and split on every legal value.
+Québec runs Eastern time west of the 63rd meridian and Atlantic time east of it, where clocks never move.
+The Îles-de-la-Madeleine keep Atlantic time with daylight time.
+Federal law gives a choice of two official languages, and Québec speaks French by default.
+Québec allows a fee for a missed road test by regulation.
+The federal texts that the research read set none.
+
+No single rule could serve all of them.
+This page therefore keeps each legal value and each legal rule in a jurisdiction profile, apart from the core rules.
+A profile states the practice of {abbr-fpsot-first}, and it is not legal advice.
+
+== Profile files
+
+[[APT-010]]
+*APT-010.* Each {term-deploying-body} MUST name the profiles whose law applies to each of its service points and service types.
+Each profile MUST be a file of the class `AppointmentProfile` of `model/appointments.yaml`, in the folder `profiles/`.
+Each profile MUST list its sources, and mark each one read or `to-be-verified`.
+APP-010 asks the same of a profile of applications.
+A source that the research read MUST state the date of the text in force.
+
+[cols="2,3,4",options="header"]
+|===
+|Profile |Applies to |Content of this release
+|`core` |Every booking |The defaults of APT-014.
+|`ca-federal` |Appointments with federal bodies of Canada |The national calendar, both official languages with an active offer, service standards, the purpose notice, the retention floor of two years, accommodation, and no no-show policy.
+|`ca-qc` |Appointments with Québec public bodies |The calendar, the three legal time zones, French in writing, orally and on signs, the statement of services, the choice of channel, accommodation, the access law, and the no-show fee of the road test.
+|===
+
+A French profile does not exist in this release.
+The file `jurisdictions/fr.yaml` describes France as a comparison, without a normative profile.
+
+== Sources, dates and versions
+
+[[APT-011]]
+*APT-011.* Each rule and each value of a profile MUST cite one of the sources of that profile.
+Each dated value, such as a holiday, MUST carry the dates to which it applies.
+Each profile MUST have its own version number under Semantic Versioning 2.0.0, apart from the version of this specification.
+A release that removes or relaxes a value of the same profile MUST take a new major version.
+
+The calendars of both profiles copy those of the applications profiles of the same name, with their sources.
+The holidays of 2027 are then a release of both profiles, not a change to the rules.
+
+== No law in the core
+
+[[APT-012]]
+*APT-012.* A service MUST take each calendar from a profile, under APP-012 and APP-055.
+It MUST take each legal time zone, each language rule, each priority class and each retention floor from a profile.
+It MUST take each no-show policy from a profile too.
+It MUST NOT hard-code one.
+A profile MUST NOT relax a MUST of the core rules.
+
+A service type holds the values of one program, such as its duration and its cut-offs.
+A profile holds the law that many programs share.
+The same booking service then serves a federal office in Toronto and a Québec office on the Lower North Shore.
+
+== Missing values
+
+[[APT-013]]
+*APT-013.* A rule may need a value that neither the profile, the service type nor `core` gives for a date.
+An example is availability past the end of the calendar of its profile.
+The service MUST NOT then open slots for that date.
+It MUST refer the gap to a person, with a code that names the missing value, under APP-013.
+It MUST NOT assume a value.
+
+A calendar that ends is safer than one that guesses.
+A slot on a day that nobody checked becomes a promise that the body cannot keep.
+
+== Defaults
+
+[[APT-014]]
+*APT-014.* Each service MUST also follow the `core` profile, which sets these defaults.
+
+* A service type holds no slot during booking, and checks the slot again at confirm, under APT-031.
+* A reminder goes about 48 hours before the start, under APT-071.
+* A booking record falls in the short retention class of three months after its outcome, under APT-082.
+* A waitlist sends at most three offers, and at most one a day, under APT-093.
+* A scheduled release draws a random order among those present at its opening, under APT-061.
+* A person or a key holds at most one open booking of each service type, under APT-038.
+* A no-show has no consequence, under APT-043.
+
+A service type MAY choose a hold, a longer reminder lead or a higher limit of open bookings.
+It states each choice as data.
+It MUST NOT choose a consequence that no no-show policy of its profiles allows.
+
+== References
+
+=== Informative
+
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1[Loi sur le temps légal], RLRQ, c. T-5.1, articles 1 and 2, LégisQuébec, current to 2026-10-15. link:https://web.archive.org/web/20250822041232/https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Règlement sur les frais exigibles en vertu du Code de la sécurité routière], RLRQ, c. C-24.2, r. 27, article 4, LégisQuébec, current to 2026-07-01. link:https://web.archive.org/web/20260419162253/https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

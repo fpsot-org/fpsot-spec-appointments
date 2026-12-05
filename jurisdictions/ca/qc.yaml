@@ -1,0 +1,27 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The research read the French text of each act at LégisQuébec, current to 2026-10-15, and each
+# regulation current to 2026-07-01. The archived copies are older and serve as copies only. This
+# file is informational and not legal advice.
+code: CA-QC
+name: {en: Québec, fr: Québec}
+rows:
+  - id: APT-020
+    text: {en: "Eastern time with daylight time west of the 63rd meridian and in Minganie; Atlantic standard time all year east of it; Atlantic time with daylight time on the Îles-de-la-Madeleine and at Listuguj.", fr: "Heure de l’Est avec heure avancée à l’ouest du 63e méridien et dans la Minganie; heure normale de l’Atlantique toute l’année à l’est; heure de l’Atlantique avec heure avancée aux Îles-de-la-Madeleine et à Listuguj."}
+    status: same
+    source: {title: "Loi sur le temps légal, RLRQ, c. T-5.1, articles 1 et 2", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1", archive: "https://web.archive.org/web/20250822041232/https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1"}
+    last_checked: "2026-11-28"
+  - id: APT-043
+    text: {en: "A regulation sets a fee for a candidate who does not show up for a road test, unless the appointment was canceled at least 48 hours before. No such fee was found for the health booking system.", fr: "Un règlement fixe des frais pour le candidat qui ne se présente pas à un examen pratique, sauf si le rendez-vous a été annulé au moins 48 heures à l’avance. Aucuns frais semblables n’ont été trouvés pour le système de rendez-vous en santé."}
+    status: stricter
+    source: {title: "Règlement sur les frais exigibles en vertu du Code de la sécurité routière, RLRQ, c. C-24.2, r. 27, article 4, paragraphe 11°", date: "2026-07-01", url: "https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027", archive: "https://web.archive.org/web/20260419162253/https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027"}
+    last_checked: "2026-11-28"
+  - id: APT-091
+    text: {en: "Services Québec keeps a presence in every region and respects the choice of delivery mode of citizens. A government policy of 2006, whose full text is to be verified, asks that disabled persons reach staff by telephone, in person and electronically.", fr: "Services Québec assure une présence dans toutes les régions et respecte le choix du mode de livraison des citoyens. Une politique gouvernementale de 2006, dont le texte complet est à vérifier, demande que les personnes handicapées puissent joindre le personnel par téléphone, en personne et par voie électronique."}
+    status: same
+    source: {title: "Loi sur le ministère de l'Emploi et de la Solidarité sociale et sur la Commission des partenaires du marché du travail, RLRQ, c. M-15.001, article 2", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/M-15.001", archive: "https://web.archive.org/web/20250911053938/https://www.legisquebec.gouv.qc.ca/fr/document/lc/M-15.001"}
+    last_checked: "2026-11-28"
+  - id: APT-082
+    text: {en: "When the purposes are achieved, a public body destroys or anonymizes personal information, subject to the archives law and its retention schedule.", fr: "Quand les fins sont accomplies, un organisme public détruit ou anonymise le renseignement personnel, sous réserve de la loi sur les archives et de son calendrier de conservation."}
+    status: same
+    source: {title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1, article 73", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1", archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"}
+    last_checked: "2026-11-28"

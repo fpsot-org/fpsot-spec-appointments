@@ -1,0 +1,35 @@
+@startuml ticket-lifecycle-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Diagramme d'états d'un billet sans rendez-vous (spec/fr/queues-and-tickets.adoc, APT-050, APT-053, APT-055).
+title Diagramme d’états d’un billet
+hide empty description
+skinparam monochrome true
+[*] --> issued
+issued --> waiting
+issued --> cancelled
+waiting --> called : appel avec le guichet
+waiting --> transferred : nouveau billet dans une autre file
+waiting --> cancelled
+waiting --> expired : fin de la journée
+called --> called : nouvel appel
+called --> serving
+called --> waiting : retour dans la file
+called --> on_hold
+called --> no_show : après le dernier appel
+called --> cancelled
+serving --> served
+serving --> on_hold
+serving --> transferred : nouveau billet dans une autre file
+on_hold --> called
+on_hold --> waiting
+on_hold --> serving
+on_hold --> cancelled
+on_hold --> expired
+no_show --> waiting : la personne revient
+state "on-hold" as on_hold
+state "no-show" as no_show
+served --> [*]
+cancelled --> [*]
+transferred --> [*]
+expired --> [*]
+@enduml

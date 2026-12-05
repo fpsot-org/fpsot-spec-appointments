@@ -1,0 +1,155 @@
+= Services et disponibilités
+include::_fpsot-terms.adoc[]
+
+RDV Service Public, la plateforme de rendez-vous des services publics français, garde l’heure de Paris pour chaque bureau.
+Elle ne la convertit dans le fuseau d’un bureau d’outre-mer que pour son interface et ses fichiers de calendrier.
+À partir du 22 décembre 2025, une plateforme de rendez-vous du Québec a offert des plages horaires des jours fériés.
+Une correction est venue le 5 janvier 2026.
+
+En 2026, quatre administrations canadiennes ont cessé de changer l’heure.
+La base de données des fuseaux horaires a publié une version pour chacune.
+Cette page fixe les lieux, les ressources et les services pour lesquels on prend rendez-vous.
+Elle fixe aussi l’heure dans laquelle on les réserve.
+
+== Points de service
+
+[[APT-020]]
+*APT-020.* Chaque lieu ou canal virtuel qui sert des personnes DOIT être une donnée de la classe `ServicePoint` de `model/appointments.yaml`.
+Un lieu DOIT donner son adresse, et un canal virtuel DOIT indiquer où la personne se joint.
+Chaque point de service DOIT indiquer comment une personne s’y rend et l’utilise, dans chaque langue de ses profils.
+Chaque point de service DOIT avoir un fuseau horaire de la base de données des fuseaux horaires, selon DAT-030.
+Il DOIT prendre le fuseau de son propre lieu, jamais un seul fuseau pour toute une administration.
+Quand un profil du point de service énumère ses fuseaux horaires légaux, le fuseau DOIT être l’un d’eux.
+
+Le Québec a trois régimes d’heure légale.
+Un point de service de Blanc-Sablon garde l’heure normale de l’Atlantique toute l’année.
+Un point de service de Montréal change d’heure deux fois par année.
+
+[[APT-021]]
+*APT-021.* Chaque acteur que prend un rendez-vous DOIT être une `Resource`, avec un horaire et une capacité.
+Une ressource est un rôle du personnel, une salle, un appareil ou un interprète.
+Son libellé DOIT nommer un rôle, une salle ou un appareil, jamais un membre du personnel.
+Une ressource DOIT énumérer les accommodements qu’elle fournit, comme une langue des signes ou une salle sans marche.
+
+Un horaire pour chaque ressource que l’on réserve seule suit le Schedule de FHIR R5.
+La personne voit un rôle et un lieu, et les noms du personnel restent hors du rendez-vous.
+
+== Types de service
+
+[[APT-022]]
+*APT-022.* Chaque chose qu’une personne peut réserver DOIT être un `ServiceType`, publié avec un code et une version.
+Il DOIT déclarer ces valeurs sous forme de données.
+
+* Sa durée, et toute marge des ressources avant et après.
+* Son préavis minimal et son horizon de réservation.
+* Sa capacité par plage horaire, et chaque ressource que prend un rendez-vous.
+* S’il retient des plages horaires pendant la réservation, selon APT-031.
+* Les heures limites pour que la personne annule ou modifie sans le personnel.
+* Son délai de grâce, sa règle pour les retards et sa fenêtre de résultat, selon APT-041.
+* Sa politique de non-présentation, s’il en a une, selon APT-043.
+
+RDV Service Public déclare les mêmes valeurs pour chacun de ses motifs de rendez-vous.
+N’importe qui peut publier, comparer et mettre à l’essai une règle qui est une donnée.
+
+[[APT-023]]
+*APT-023.* Chaque type de service DOIT aussi déclarer qui peut le réserver et par quels canaux.
+Il DOIT déclarer sa règle sur les doublons selon APT-038, et si un rendez-vous sert une demande.
+Il DOIT énumérer les renseignements personnels qu’il recueille, selon APT-080 et APT-081, et sa catégorie de conservation selon APT-082.
+Il DOIT indiquer si un rendez-vous est incessible, selon APT-096.
+Il DOIT indiquer si son nom est sensible, et il l’est sauf indication contraire, selon APT-071.
+
+Un rendez-vous dans une clinique de toxicomanie ou un refuge révèle le programme à quiconque le lit.
+Par défaut, chaque nom est donc sensible.
+
+[[APT-024]]
+*APT-024.* Chaque type de service DEVRAIT publier ses niveaux de service, dont son délai visé.
+S’il accepte les visites sans rendez-vous, il DEVRAIT publier son attente visée.
+Il DOIT indiquer où il les publie, ainsi que leurs résultats.
+Il DOIT indiquer la part des cas que couvre chaque cible.
+
+L’organisme de la sécurité routière du Québec promet une attente de 30 minutes sans rendez-vous dans sa déclaration de services.
+Il promet aussi un examen dans les 20 jours ouvrables.
+Chaque promesse couvre 80 % des cas.
+La directive fédérale sur les services exige le rendement en temps réel par rapport aux normes.
+Chaque profil nomme la source qui exige une telle déclaration.
+
+== Disponibilité
+
+[[APT-025]]
+*APT-025.* Chaque ressource DOIT avoir une `Availability` de règles récurrentes en heure locale du jour, selon DAT-016.
+Le fuseau DOIT être celui de son point de service.
+Chaque disponibilité DOIT énumérer ses exceptions datées : fermetures, jours fériés et absences.
+Une exception DOIT l’emporter sur les règles.
+Une disponibilité PEUT nommer un calendrier d’un profil.
+Elle DOIT alors fermer chaque jour férié de ce calendrier qui tombe un de ses jours d’ouverture.
+
+Une règle dit « mardi de 9 h à 15 h » dans l’heure du lieu.
+Un calendrier des fermetures fait partie de l’exactitude des plages horaires, et non du confort.
+
+[[APT-026]]
+*APT-026.* Un service NE DOIT PAS créer de plage horaire dont le début ou la fin manque dans son fuseau.
+Il NE DOIT PAS en créer une dont le début ou la fin survient deux fois dans son fuseau.
+De telles heures tombent dans le saut ou le chevauchement d’un passage à l’heure avancée ou à l’heure normale.
+
+La norme iCalendar lit une heure locale qui survient deux fois comme sa première occurrence.
+Elle lit une heure qui n’existe pas avec le décalage d’avant le saut.
+Un moteur de rendez-vous évite les deux en n’offrant aucune plage horaire à ces heures.
+
+== Fuseaux horaires
+
+[[APT-027]]
+*APT-027.* Chaque plage horaire et chaque rendez-vous DOIT garder son début et sa fin locaux, selon DAT-015.
+Il DOIT les garder avec le fuseau de son point de service.
+Chacun DOIT aussi garder les instants de son début et de sa fin.
+Il DOIT garder la version de la base de données des fuseaux horaires qui a donné ces instants, selon DAT-033.
+Un service NE DOIT PAS garder un instant seul pour une plage horaire ou un rendez-vous.
+Il NE DOIT PAS non plus garder une heure locale seule.
+
+L’heure locale est ce que la personne a accepté.
+L’instant est ce qu’un serveur compare, trie et transmet.
+La version dit quelles règles ont transformé l’un en l’autre.
+
+[[APT-028]]
+*APT-028.* Un service qui change de version de la base des fuseaux DOIT vérifier chaque rendez-vous futur, selon DAT-034.
+Il DOIT garder l’heure locale et calculer de nouveau l’instant.
+Il DOIT consigner chaque vérification, et la nouvelle version sur chaque rendez-vous.
+Quand un instant change, il DOIT en informer la personne et vérifier de nouveau les ressources.
+Une heure de rendez-vous NE DOIT PAS être reportée au jour ouvrable suivant.
+Seule une échéance qui découle d’un rendez-vous PEUT être reportée, selon le calendrier du profil, selon APP-012 et APP-055.
+
+Le rendez-vous de 10 h reste à 10 h quand un gouvernement change l’heure.
+Chaque serveur doit alors s’entendre sur l’instant de ce 10 h.
+
+== Plages horaires
+
+[[APT-029]]
+*APT-029.* Un service DOIT matérialiser les plages horaires comme des `Slot`.
+Il le fait dans l’horizon de planification de chaque disponibilité.
+Chaque plage horaire DOIT nommer sa disponibilité, son type de service et chaque ressource qu’elle prend.
+Sa longueur DOIT être la durée de son type de service.
+Une modification de la disponibilité NE DOIT PAS retirer une plage horaire qu’un rendez-vous occupe.
+Elle passe par une annulation par l’organisme selon APT-095.
+
+Une personne peut retenir, prendre et vérifier une plage horaire qui existe comme donnée.
+Une plage horaire calculée à chaque lecture ne peut pas montrer qui l’a prise.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/motif.rb[RDV Service Public, motif.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/concerns/rdv/timezone_concern.rb[RDV Service Public, timezone_concern.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://www.quebec.ca/nouvelles/actualites/details/difficultes-dans-la-prise-de-rendez-vous-en-ligne-la-saaq-accompagne-ses-clients-67906[Difficultés dans la prise de rendez-vous en ligne], Gouvernement du Québec, communiqué, 2026-01-07. link:https://web.archive.org/web/20260109150013/https://www.quebec.ca/nouvelles/actualites/details/difficultes-dans-la-prise-de-rendez-vous-en-ligne-la-saaq-accompagne-ses-clients-67906[Copie archivée]
+* link:https://data.iana.org/time-zones/tzdb/NEWS[NEWS de la base de données des fuseaux horaires], IANA, version 2026f, 2026-10-27. link:https://web.archive.org/web/20261105173937/https://data.iana.org/time-zones/tzdb/NEWS[Copie archivée]
+* link:https://hl7.org/fhir/R5/schedule.html[Schedule], HL7 FHIR R5, version 5.0.0. link:https://web.archive.org/web/20251024113806/http://hl7.org/fhir/R5/schedule.html[Copie archivée]
+* link:https://saaq.gouv.qc.ca/blob/saaq/documents/publications/declaration-services-clientele.pdf[Déclaration de services à la clientèle], Société de l’assurance automobile du Québec, 2025. link:https://web.archive.org/web/20260410200410/https://saaq.gouv.qc.ca/blob/saaq/documents/publications/declaration-services-clientele.pdf[Copie archivée]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601[Directive sur les services et le numérique], Secrétariat du Conseil du Trésor du Canada, sections 4.6.5 et 4.6.6, modifiée le 2025-08-29. link:https://web.archive.org/web/20261128220035/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], IETF, 2009-09, section 3.3.5. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

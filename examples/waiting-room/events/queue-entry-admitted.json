@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "019c7a00-00e0-7000-8000-000000000005",
+  "source": "/v1/appointments",
+  "type": "org.fpsot.appointments.queue-entry.admitted",
+  "time": "2026-11-02T13:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019c7a00-0800-7000-8000-000000000002",
+  "dataschema": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.queue-entry.admitted.schema.json",
+  "data": {
+    "releaseId": "019c7a00-0700-7000-8000-000000000001",
+    "queueEntryId": "019c7a00-0800-7000-8000-000000000002",
+    "position": 1,
+    "admittedAt": "2026-11-02T13:00:00Z"
+  }
+}

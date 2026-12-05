@@ -1,0 +1,100 @@
+= Outcomes
+include::_fpsot-terms.adoc[]
+
+The GovStack Scheduler marks a participant as a no-show when no attendance arrives by a deadline.
+No person takes part in that step.
+RDV Service Public lists each past appointment whose outcome is still unknown, and asks staff to fill it in.
+
+Under the federal citizenship law, the minister may treat an application as abandoned when the person fails to appear.
+That holds only without a reasonable excuse.
+Québec charges a fee for a missed road test, unless the person canceled at least 48 hours before.
+This page sets check-in, the no-show as a recorded event, and the data that any consequence needs.
+
+== Check-in
+
+[[APT-040]]
+*APT-040.* A service MUST record each arrival as a `CheckIn` on the booking.
+The record holds the instant, the method and the acting party.
+A check-in MAY issue a ticket for the queue of the service point, under APT-050.
+A service type MAY give each booking a short numeric check-in code.
+Staff can then confirm that a person holds the booking without reading the reference aloud.
+The code MUST NOT be part of the reference, and MUST NOT open the booking online.
+
+A reference read aloud in a waiting room lets anyone who hears it cancel the booking online.
+A short code proves the booking at a counter, and stays useless to anyone who overhears it.
+
+== Outcome window and grace period
+
+[[APT-041]]
+*APT-041.* After its end, the service MUST flag each booking that is still `booked`, `confirmed` or `checked-in`.
+A person MUST then record its outcome, or a check-in rule that the service type declares MUST do so.
+The service MUST NOT record a no-show on its own, without such a rule.
+Staff and rules MUST NOT record a no-show before the end of the booking.
+They MUST NOT record one before its start plus its grace period either.
+
+A person who arrives late but within the grace period counts as arrived.
+After the grace period, the rule of the service type for a late arrival applies: `serve`, `serve-if-capacity` or `rebook`.
+
+A server clock cannot know that the person sat in the waiting room while the queue ran late.
+A person, or a rule that a person can read, decides.
+
+== No-show
+
+[[APT-042]]
+*APT-042.* A no-show MUST be a `NoShowRecord` on the booking.
+The record holds the instant, the acting party, the end of the grace period and a reason code.
+Staff MUST be able to reverse it, with a reason, to `fulfilled`, `cancelled-by-person` or `cancelled-by-body`.
+The reversal MUST withdraw each consequence that followed the no-show, under APT-044.
+
+A person who came, but whose check-in went missing, needs a way back.
+So does a person whom a storm or a hospital stay kept away.
+
+== No-show policy
+
+[[APT-043]]
+*APT-043.* Any consequence that follows a no-show MUST rest on a `NoShowPolicy` of a profile.
+The service type MUST name that policy.
+Each policy MUST give these values as data.
+
+* Its consequence: `none`, `fee`, `rebooking-block`, `lower-priority` or `application-abandonment`.
+* Its legal basis, as the id of a source of the same profile.
+* The cancellation window: a cancellation at least this long before the start avoids the consequence.
+* How many misses lead to the consequence.
+* The period and the path through which the person can give a reason.
+* The template of the notice to the person.
+* For a fee, the item of a fee schedule of the fees specification, which holds the amount.
+
+The default of `core` is `none`.
+This specification defines the data, and the policy itself belongs to the program and its profile.
+The `ca-qc` profile holds the policy of the road test of Québec, with a window of 48 hours.
+The federal profile holds none, since the research found no federal no-show fee.
+
+[[APT-044]]
+*APT-044.* A service MUST apply a consequence only after the no-show, and only under the policy of the service type.
+A person MUST decide it, or a decision record under DEC-040 MUST hold it.
+The service MUST send the person a notice with the consequence, the path to give a reason and its deadline.
+A fee MUST be a fee order under FEE-040, and its refund or remission MUST follow FEE-060 to FEE-066.
+
+A no-show after a cancellation by the body MUST NOT lead to a consequence.
+A failed reminder MUST NOT justify a consequence on its own, under APT-072.
+To treat a linked application as abandoned is a decision, and it MUST follow the decisions specification.
+
+The amount, its indexation and its refund all belong to the fees specification.
+This page only says when a consequence may start, and what the person must hear about it.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/6-functional-requirements.md[GovStack Scheduler, functional requirements], GovStack, version 1.0.1, commit 8bec9e9, 2023-09-12.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/rdv.rb[RDV Service Public, rdv.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://laws-lois.justice.gc.ca/eng/acts/C-29/section-13.2.html[Citizenship Act, section 13.2], R.S.C. 1985, c. C-29, Justice Laws Website, current to 2026-11-12. link:https://web.archive.org/web/20260801022845/https://laws-lois.justice.gc.ca/eng/acts/c-29/section-13.2.html[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Règlement sur les frais exigibles en vertu du Code de la sécurité routière], RLRQ, c. C-24.2, r. 27, article 4, LégisQuébec, current to 2026-07-01. link:https://web.archive.org/web/20260419162253/https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

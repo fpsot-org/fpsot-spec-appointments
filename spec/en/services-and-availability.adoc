@@ -1,0 +1,151 @@
+= Services and availability
+include::_fpsot-terms.adoc[]
+
+RDV Service Public, the booking platform of French public services, stores the wall-clock time of Paris for every office.
+It converts them to the zone of an overseas office only for its interface and its calendar files.
+From 22 December 2025, a booking platform in Québec offered slots on public holidays.
+A fix came on 5 January 2026.
+
+In 2026, four Canadian jurisdictions stopped moving their clocks, and the time zone database took a new release for each.
+This page sets the places, the resources and the services that people book.
+It also sets the time in which they book them.
+
+== Service points
+
+[[APT-020]]
+*APT-020.* Each place or virtual channel that serves people MUST be a record of the class `ServicePoint` of `model/appointments.yaml`.
+A place MUST give its address, and a virtual channel MUST give where the person joins.
+Each service point MUST state how a person reaches and uses it, in each language of its profiles.
+Each service point MUST have one time zone from the time zone database, under DAT-030.
+It MUST take the zone of its own place, never one zone for a whole jurisdiction.
+When a profile of the service point lists its legal time zones, the zone MUST be one of them.
+
+Québec has three behaviors of legal time.
+A service point in Blanc-Sablon keeps Atlantic standard time all year.
+One in Montréal moves its clocks twice a year.
+
+[[APT-021]]
+*APT-021.* Each actor that a booking takes MUST be a `Resource`, with one schedule and a capacity.
+A resource is a staff role, a room, a device or an interpreter.
+Its label MUST name a role, a room or a device, never a staff member.
+A resource MUST list the adjustments that it provides, such as a sign language or a step-free room.
+
+A schedule for each resource that people book on its own follows the Schedule of FHIR R5.
+The person sees a role and a place, and staff names stay out of the booking.
+
+== Service types
+
+[[APT-022]]
+*APT-022.* Each thing that a person can book MUST be a `ServiceType`, published with a code and a version.
+It MUST declare these values as data.
+
+* Its duration, and any buffer of the resources before and after it.
+* Its minimum notice and its booking horizon.
+* Its capacity per slot, and each resource that a booking takes.
+* Whether it holds slots during booking, under APT-031.
+* The cut-offs for the person to cancel and to change without staff.
+* Its grace period, its rule for late arrivals and its outcome window, under APT-041.
+* Its no-show policy, if any, under APT-043.
+
+RDV Service Public declares the same values on each of its reasons for an appointment.
+Anyone can publish, compare and test a rule that sits in data.
+
+[[APT-023]]
+*APT-023.* Each service type MUST also declare who may book it and through which channels.
+It MUST declare its duplicate rule under APT-038, and whether a booking serves an application.
+It MUST list the personal data that it collects, under APT-080 and APT-081, and its retention class under APT-082.
+It MUST state whether a booking is non-transferable, under APT-096.
+It MUST state whether its name is sensitive, and it is sensitive unless it says otherwise, under APT-071.
+
+A booking at a clinic of addictions or a shelter reveals the program to anyone who reads it.
+The default therefore treats every name as sensitive.
+
+[[APT-024]]
+*APT-024.* Each service type SHOULD publish its service levels: its target lead time and, where walk-ins exist, its target wait.
+It MUST state where it publishes them and their results.
+It MUST state the share of cases that each target covers.
+
+The road safety body of Québec promises a walk-in wait of 30 minutes in its statement of services.
+It also promises a test within 20 working days.
+Each promise covers 80% of cases.
+The federal directive on service asks for real-time performance against standards.
+Each profile names the source that asks for such a statement.
+
+== Availability
+
+[[APT-025]]
+*APT-025.* Each resource MUST have an `Availability` of recurring rules in local time of day, under DAT-016.
+The zone MUST be that of its service point.
+Each availability MUST list its dated exceptions: closures, holidays and absences.
+An exception MUST win over the rules.
+An availability MAY name a calendar of a profile.
+It MUST then close on each holiday of that calendar that falls on one of its weekdays.
+
+A rule says "Tuesday from 9:00 to 15:00" in the time of the place.
+A closure calendar is part of the correctness of the slots, not a convenience.
+
+[[APT-026]]
+*APT-026.* A service MUST NOT create a slot whose local start or end does not exist in its zone.
+It MUST NOT create one whose start or end occurs twice in its zone.
+Such times fall in the gap or the overlap of a change to or from daylight time.
+
+The iCalendar standard reads a local time that occurs twice as its first occurrence.
+It reads a time that does not exist with the offset before the gap.
+A booking engine avoids both by offering no slot there.
+
+== Time zones
+
+[[APT-027]]
+*APT-027.* Each slot and each booking MUST store its local start and end, under DAT-015.
+It MUST store them with the zone of its service point.
+Each MUST also store the instants of its start and end.
+It MUST store the release of the time zone database that gave those instants, under DAT-033.
+A service MUST NOT store an instant alone for a slot or a booking, nor a local time alone.
+
+The local time is what the person agreed to.
+The instant is what a server compares, sorts and sends.
+The release says which rules turned one into the other.
+
+[[APT-028]]
+*APT-028.* A service that moves to a new release of the zone database MUST check each future booking, under DAT-034.
+It MUST keep the local time and compute the instant again.
+It MUST record each check, and the new release on each booking.
+When an instant changes, it MUST tell the person and check the resources again.
+A booked time MUST NOT roll to the next working day.
+Only a deadline that derives from a booking MAY roll, under the calendar of the profile, under APP-012 and APP-055.
+
+The appointment at 10:00 stays at 10:00 when a government changes its clocks.
+Each server must then agree on the instant of that 10:00.
+
+== Slots
+
+[[APT-029]]
+*APT-029.* A service MUST materialize slots as records of the class `Slot`, within the planning horizon of each availability.
+Each slot MUST name its availability, its service type and every resource that it takes.
+Its length MUST be the duration of its service type.
+A change to the availability MUST NOT remove a slot that a booking holds.
+It goes through a cancellation by the body under APT-095.
+
+A person can hold, take and audit a slot that exists as a record.
+A slot computed on each read cannot show who took it.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/motif.rb[RDV Service Public, motif.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/concerns/rdv/timezone_concern.rb[RDV Service Public, timezone_concern.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://www.quebec.ca/nouvelles/actualites/details/difficultes-dans-la-prise-de-rendez-vous-en-ligne-la-saaq-accompagne-ses-clients-67906[Difficultés dans la prise de rendez-vous en ligne], Gouvernement du Québec, news release, 2026-01-07. link:https://web.archive.org/web/20260109150013/https://www.quebec.ca/nouvelles/actualites/details/difficultes-dans-la-prise-de-rendez-vous-en-ligne-la-saaq-accompagne-ses-clients-67906[Archived copy]
+* link:https://data.iana.org/time-zones/tzdb/NEWS[NEWS of the time zone database], IANA, release 2026f, 2026-10-27. link:https://web.archive.org/web/20261105173937/https://data.iana.org/time-zones/tzdb/NEWS[Archived copy]
+* link:https://hl7.org/fhir/R5/schedule.html[Schedule], HL7 FHIR R5, version 5.0.0. link:https://web.archive.org/web/20251024113806/http://hl7.org/fhir/R5/schedule.html[Archived copy]
+* link:https://saaq.gouv.qc.ca/blob/saaq/documents/publications/declaration-services-clientele.pdf[Déclaration de services à la clientèle], Société de l'assurance automobile du Québec, 2025. link:https://web.archive.org/web/20260410200410/https://saaq.gouv.qc.ca/blob/saaq/documents/publications/declaration-services-clientele.pdf[Archived copy]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601[Directive on Service and Digital], Treasury Board of Canada Secretariat, sections 4.6.5 and 4.6.6, modified 2025-08-29. link:https://web.archive.org/web/20261128220035/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], IETF, 2009-09, section 3.3.5. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

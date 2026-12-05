@@ -1,0 +1,35 @@
+@startuml ticket-lifecycle-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' State diagram of a walk-in ticket (spec/en/queues-and-tickets.adoc, APT-050, APT-053, APT-055).
+title State diagram of a ticket
+hide empty description
+skinparam monochrome true
+[*] --> issued
+issued --> waiting
+issued --> cancelled
+waiting --> called : call with counter
+waiting --> transferred : new ticket in another queue
+waiting --> cancelled
+waiting --> expired : end of the day
+called --> called : call again
+called --> serving
+called --> waiting : back in line
+called --> on_hold
+called --> no_show : after the last call
+called --> cancelled
+serving --> served
+serving --> on_hold
+serving --> transferred : new ticket in another queue
+on_hold --> called
+on_hold --> waiting
+on_hold --> serving
+on_hold --> cancelled
+on_hold --> expired
+no_show --> waiting : person comes back
+state "on-hold" as on_hold
+state "no-show" as no_show
+served --> [*]
+cancelled --> [*]
+transferred --> [*]
+expired --> [*]
+@enduml

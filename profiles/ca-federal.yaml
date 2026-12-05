@@ -1,0 +1,148 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT appointments specification (APT-010 to APT-013), in the form
+# of the class AppointmentProfile of model/appointments.yaml. Released apart from the core rules
+# (APT-011). Appointments with federal bodies of Canada.
+# The research read the federal texts at the Justice Laws Website (current to 2026-11-12) and the
+# Treasury Board instruments at tbs-sct.canada.ca on 2026-11-28. Not legal advice.
+# The calendar is the national calendar of the applications profile ca-federal 0.1.0, copied with
+# its sources. It holds the national days only, so it is marked incomplete. A booked time never
+# rolls on it; only a deadline derived from a booking does (APT-028, APP-012, APP-055).
+# No federal clock law exists: a service point takes the zone of its province (APT-020), so this
+# profile lists no legal time zone. Section 29 of the Interpretation Act concerns times written in
+# enactments; whether it has any effect on an appointment time is a question for counsel.
+# No federal no-show fee, deposit or rebooking ban was found, so this profile holds no no-show
+# policy. A program statute may still attach a consequence to a failure to appear, such as
+# section 13.2 of the Citizenship Act; a service of that program writes it as a no-show policy
+# in its own release of this profile, under APT-043.
+# The accommodation priority class rests on the duty to accommodate of the Canadian Human Rights
+# Act; that this duty reaches priority in a queue is a reading, and a question for counsel.
+# Whether the 2012 directive on official languages is still the operative instrument after the
+# 2023 amendments of the Act is to be verified.
+code: ca-federal
+version: 0.1.0
+title: {en: Canada federal profile, fr: Profil fédéral canadien}
+jurisdiction: CA
+sources:
+  - id: interpretation-act
+    title: "Interpretation Act, R.S.C. 1985, c. I-21, sections 26, 29 and 35, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/I-21/FullText.html"
+    archive: "https://web.archive.org/web/20261111153752/https://laws-lois.justice.gc.ca/eng/acts/i-21/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: thanksgiving-proclamation-2026
+    title: "Proclamation appointing Thanksgiving Day for 2026"
+    url: "https://gazette.gc.ca/accueil-home-eng.html"
+    verification: to-be-verified
+  - id: directive-service-digital
+    title: "Directive on Service and Digital, Treasury Board of Canada Secretariat, sections 4.6.5 and 4.6.6, modified 2025-08-29"
+    url: "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601"
+    archive: "https://web.archive.org/web/20261128220035/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601"
+    date: "2025-08-29"
+    verification: read
+  - id: official-languages-act
+    title: "Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV, sections 22, 25, 27 and 28, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html"
+    archive: "https://web.archive.org/web/20261017152438/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: official-languages-regulations
+    title: "Official Languages (Communications with and Services to the Public) Regulations, SOR/92-48, section 11, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-92-48/"
+    archive: "https://web.archive.org/web/20261121163806/https://laws-lois.justice.gc.ca/eng/regulations/SOR-92-48/"
+    date: "2026-11-12"
+    verification: read
+  - id: directive-official-languages
+    title: "Directive on Official Languages for Communications and Services, Treasury Board of Canada Secretariat, section 6.2.1, effective 2012-11-19"
+    url: "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164"
+    archive: "https://web.archive.org/web/20261110200025/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164"
+    date: "2012-11-19"
+    verification: read
+  - id: privacy-act
+    title: "Privacy Act, R.S.C. 1985, c. P-21, sections 3 to 7, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    archive: "https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: privacy-regulations
+    title: "Privacy Regulations, SOR/83-508, section 4, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-83-508/FullText.html"
+    archive: "https://web.archive.org/web/20260307024532/https://laws-lois.justice.gc.ca/eng/regulations/sor-83-508/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: human-rights-act
+    title: "Canadian Human Rights Act, R.S.C. 1985, c. H-6, sections 5 and 15, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/H-6/FullText.html"
+    archive: "https://web.archive.org/web/20261110140411/https://laws-lois.justice.gc.ca/eng/acts/h-6/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: citizenship-act
+    title: "Citizenship Act, R.S.C. 1985, c. C-29, section 13.2, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-13.2.html"
+    archive: "https://web.archive.org/web/20260801022845/https://laws-lois.justice.gc.ca/eng/acts/c-29/section-13.2.html"
+    date: "2026-11-12"
+    verification: read
+  - id: service-fees-act
+    title: "Service Fees Act, S.C. 2017, c. 20, s. 451, section 2, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/S-8.4/FullText.html"
+    archive: "https://web.archive.org/web/20260731030650/https://laws-lois.justice.gc.ca/eng/acts/S-8.4/FullText.html"
+    date: "2026-11-12"
+    verification: read
+calendars:
+  - code: ca-federal-national
+    timeZone: America/Toronto
+    validity: {start: "2026-01-01", end: "2027-01-01"}
+    complete: false
+    weeklyHolidays: [sunday]
+    roll: next-non-holiday
+    sourceIds: [interpretation-act]
+    holidays:
+      - {date: "2026-01-01", name: {en: "New Year's Day", fr: "jour de l'An"}, sourceId: interpretation-act}
+      - {date: "2026-04-03", name: {en: Good Friday, fr: Vendredi saint}, sourceId: interpretation-act}
+      - {date: "2026-04-06", name: {en: Easter Monday, fr: lundi de Pâques}, sourceId: interpretation-act}
+      - {date: "2026-05-18", name: {en: Victoria Day, fr: fête de Victoria}, sourceId: interpretation-act}
+      - {date: "2026-07-01", name: {en: Canada Day, fr: fête du Canada}, sourceId: interpretation-act}
+      - {date: "2026-09-07", name: {en: Labour Day, fr: fête du Travail}, sourceId: interpretation-act}
+      - {date: "2026-09-30", name: {en: National Day for Truth and Reconciliation, fr: Journée nationale de la vérité et de la réconciliation}, sourceId: interpretation-act}
+      - {date: "2026-10-12", name: {en: Thanksgiving Day, fr: jour de l’Action de grâces}, sourceId: thanksgiving-proclamation-2026}
+      - {date: "2026-11-11", name: {en: Remembrance Day, fr: jour du Souvenir}, sourceId: interpretation-act}
+      - {date: "2026-12-25", name: {en: Christmas Day, fr: jour de Noël}, sourceId: interpretation-act}
+languageRules:
+  # Part IV: either official language, at the choice of the member of the public, with an active
+  # offer; the communication continues in the language chosen (directive 6.2.1).
+  - {code: official-languages-choice-en, language: en, appliesTo: any, exclusive: false, sourceId: official-languages-act}
+  - {code: official-languages-choice-fr, language: fr, appliesTo: any, exclusive: false, sourceId: official-languages-act}
+priorityClasses:
+  - {code: accommodation, sourceId: human-rights-act}
+retentionClasses:
+  - code: administrative-purpose
+    period: P2Y
+    appliesWhen: {en: "Personal information used for an administrative purpose, such as a booking whose no-show leads to a program consequence: at least two years after its last such use.", fr: "Renseignement personnel utilisé à des fins administratives, comme un rendez-vous dont la non-présentation entraîne une conséquence de programme : au moins deux ans après sa dernière utilisation à ces fins."}
+    sourceId: privacy-regulations
+rules:
+  - code: active-offer
+    summary: {en: "The institution makes known that its services are available in either official language, including when it starts a communication, and offers the choice at the first contact.", fr: "L’institution indique que ses services sont offerts dans l’une ou l’autre langue officielle, y compris quand elle amorce une communication, et offre le choix au premier contact."}
+    sourceIds: [official-languages-act, directive-official-languages]
+  - code: continue-in-chosen-language
+    summary: {en: "Once the person chooses a language, the communication continues in it.", fr: "Une fois la langue choisie, la communication se poursuit dans cette langue."}
+    sourceIds: [directive-official-languages]
+  - code: automated-systems-both-languages
+    summary: {en: "Services that an office offers through an automated system open to the public are offered in both official languages.", fr: "Les services qu’un bureau offre par un système automatisé accessible au public sont offerts dans les deux langues officielles."}
+    sourceIds: [official-languages-regulations]
+  - code: published-service-standards
+    summary: {en: "Each service has service standards for every channel in use, and the department publishes real-time performance against them on its website.", fr: "Chaque service a des normes de service pour chaque mode de prestation utilisé, et le ministère publie sur son site Web son rendement en temps réel par rapport à elles."}
+    sourceIds: [directive-service-digital]
+  - code: collect-only-what-relates-to-a-program
+    summary: {en: "An institution collects only the personal information that relates directly to one of its programs or activities.", fr: "Une institution ne recueille que les renseignements personnels qui ont un lien direct avec un de ses programmes ou une de ses activités."}
+    sourceIds: [privacy-act]
+  - code: purpose-notice
+    summary: {en: "The institution tells the person the purpose of the collection.", fr: "L’institution informe la personne de la fin de la collecte."}
+    sourceIds: [privacy-act]
+  - code: use-for-the-purpose-only
+    summary: {en: "Personal information is used only for the purpose of its collection or a use consistent with it.", fr: "Un renseignement personnel ne sert qu’aux fins de sa collecte ou à un usage compatible."}
+    sourceIds: [privacy-act]
+  - code: accommodation
+    summary: {en: "Denying a service customarily available to the public, or treating a person adversely in it, on a prohibited ground such as disability or age is discriminatory, unless accommodation would impose undue hardship.", fr: "Refuser à une personne un service habituellement offert au public, ou la défavoriser dans ce service, pour un motif de distinction illicite comme la déficience ou l’âge est discriminatoire, sauf si l’accommodement imposait une contrainte excessive."}
+    sourceIds: [human-rights-act]
+  - code: program-consequence-of-failure-to-appear
+    summary: {en: "A program statute may let the minister treat an application as abandoned when the person fails to appear without reasonable excuse; no general no-show fee was found.", fr: "Une loi de programme peut permettre au ministre de considérer une demande comme abandonnée quand la personne ne se présente pas sans excuse raisonnable; aucuns frais généraux de non-présentation n’ont été trouvés."}
+    sourceIds: [citizenship-act, service-fees-act]

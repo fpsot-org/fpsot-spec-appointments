@@ -1,0 +1,388 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-000000000002",
+      "code": "point-de-service-exemple-basse-cote-nord",
+      "name": {
+        "en": "Example Service Point, Lower North Shore",
+        "fr": "Point de service Exemple, Basse-Côte-Nord"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
+      "timeZone": "America/Blanc-Sablon",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-000000000002",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "12",
+        "street": "chemin Exemple",
+        "locality": "Blanc-Sablon",
+        "region": "QC",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -57.127,
+          51.426
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-qc"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "019c7a00-0200-7000-8000-000000000002",
+      "code": "agent-services",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000002",
+      "kind": "staff-role",
+      "label": {
+        "en": "Service agent",
+        "fr": "Agent ou agente de services"
+      },
+      "capacity": 1
+    }
+  ],
+  "serviceTypes": [
+    {
+      "code": "renouvellement-permis-exemple",
+      "version": "1.0.0",
+      "title": {
+        "en": "Example permit renewal",
+        "fr": "Renouvellement de permis exemple"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
+      "profiles": [
+        "core",
+        "ca-qc"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-000000000002"
+      ],
+      "duration": "PT20M",
+      "bufferAfter": "PT5M",
+      "minimumNotice": "PT2H",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 1,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT2H",
+      "selfChangeCutoff": "P1D",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "serve-if-capacity",
+      "outcomeWindow": "P1D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "person",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": false,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "booking-short",
+      "sensitive": true,
+      "checkInCode": true,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your current permit and an identity document with a photo.",
+        "fr": "Votre permis actuel et une pièce d’identité avec photo."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P20D",
+        "walkInWaitTarget": "PT30M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/declaration-de-services"
+      },
+      "manageDomains": [
+        "rendezvous.example.org"
+      ],
+      "waitingRoom": false
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "019c7a00-0300-7000-8000-000000000002",
+      "resourceId": "019c7a00-0200-7000-8000-000000000002",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000002",
+      "timeZone": "America/Blanc-Sablon",
+      "serviceTypes": [
+        "renouvellement-permis-exemple"
+      ],
+      "validity": {
+        "start": "2026-10-01",
+        "end": "2027-01-01"
+      },
+      "planningHorizon": "P3M",
+      "rules": [
+        {
+          "weekdays": [
+            "tuesday",
+            "thursday"
+          ],
+          "start": "09:00:00",
+          "end": "15:00:00"
+        }
+      ],
+      "exceptions": [
+        {
+          "date": "2026-10-12",
+          "kind": "holiday",
+          "reason": "second-monday-of-october"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "holiday",
+          "reason": "christmas-day"
+        }
+      ],
+      "calendar": "ca-qc"
+    }
+  ],
+  "slots": [
+    {
+      "id": "019c7a00-0400-7000-8000-000000000003",
+      "availabilityId": "019c7a00-0300-7000-8000-000000000002",
+      "serviceType": "renouvellement-permis-exemple",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000002",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000002"
+      ],
+      "start": {
+        "localDateTime": "2026-11-03T10:00:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "end": {
+        "localDateTime": "2026-11-03T10:20:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "startAt": "2026-11-03T14:00:00Z",
+      "endAt": "2026-11-03T14:20:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "busy"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "019c7a00-0500-7000-8000-000000000003",
+      "reference": "H2V9-QX5E-M",
+      "serviceType": "renouvellement-permis-exemple",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000002",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000003"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000002"
+      ],
+      "start": {
+        "localDateTime": "2026-11-03T10:00:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "end": {
+        "localDateTime": "2026-11-03T10:20:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "startAt": "2026-11-03T14:00:00Z",
+      "endAt": "2026-11-03T14:20:00Z",
+      "tzdbRelease": "2026f",
+      "state": "fulfilled",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-10-20T13:00:00Z",
+          "actor": {
+            "actorId": "acct-000201",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000201",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000201",
+            "authorityCheckedAt": "2026-10-20T13:00:00Z"
+          },
+          "reason": "booked-online",
+          "channel": "digital"
+        },
+        {
+          "state": "checked-in",
+          "at": "2026-11-03T13:55:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000201",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-03T13:55:00Z"
+          },
+          "reason": "arrived",
+          "channel": "counter"
+        },
+        {
+          "state": "fulfilled",
+          "at": "2026-11-03T14:18:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000201",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-03T14:18:00Z"
+          },
+          "reason": "served"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000201",
+      "channel": "digital",
+      "language": "fr",
+      "languageBasis": "french-default",
+      "calendarUid": "a3d9f1c4-6e2b-4f7a-8c5d-1b0e9f2a6c37",
+      "calendarSequence": 0,
+      "checkInCode": "7315",
+      "checkIn": {
+        "at": "2026-11-03T13:55:00Z",
+        "method": "counter",
+        "actor": {
+          "actorId": "acct-0000a2",
+          "role": "staff",
+          "subjectPartyId": "019c7a00-0003-7000-8000-000000000201",
+          "assurance": "verified",
+          "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+          "authorityCheckedAt": "2026-11-03T13:55:00Z"
+        },
+        "codeVerified": true
+      },
+      "manageLink": {
+        "uri": "https://rendezvous.example.org/manage/a1118deb455fc6615710b15322",
+        "expiresAt": "2026-11-04T14:20:00Z"
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-10-20T13:00:00Z",
+      "updatedAt": "2026-11-03T14:18:00Z"
+    }
+  ],
+  "tzRevalidations": [
+    {
+      "id": "019c7a00-0f00-7000-8000-000000000001",
+      "fromRelease": "2026e",
+      "toRelease": "2026f",
+      "at": "2026-10-28T12:00:00Z",
+      "results": [
+        {
+          "bookingId": "019c7a00-0500-7000-8000-000000000003",
+          "start": {
+            "localDateTime": "2026-11-03T10:00:00",
+            "timeZone": "America/Blanc-Sablon"
+          },
+          "instantBefore": "2026-11-03T14:00:00Z",
+          "instantAfter": "2026-11-03T14:00:00Z",
+          "outcome": "unchanged"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000004",
+      "bookingId": "019c7a00-0500-7000-8000-000000000003",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "fr",
+      "template": "confirmation-rendez-vous",
+      "statesTime": {
+        "localDateTime": "2026-11-03T10:00:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://rendezvous.example.org/manage/a1118deb455fc6615710b15322"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-000000000003",
+      "sentAt": "2026-10-20T13:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000005",
+      "bookingId": "019c7a00-0500-7000-8000-000000000003",
+      "kind": "reminder",
+      "channel": "sms",
+      "language": "fr",
+      "template": "rappel-lieu-et-heure",
+      "statesTime": {
+        "localDateTime": "2026-11-03T10:00:00",
+        "timeZone": "America/Blanc-Sablon"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://rendezvous.example.org/manage/a1118deb455fc6615710b15322"
+      ],
+      "sentAt": "2026-11-01T14:00:00Z",
+      "deliveryStatus": "delivered"
+    }
+  ],
+  "calendarExports": [
+    {
+      "id": "019c7a00-0e00-7000-8000-000000000003",
+      "bookingId": "019c7a00-0500-7000-8000-000000000003",
+      "file": "calendar/booking-h2v9-0.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "aef15a7278e46ea54c434a2f93d881f829163d3e14c700d48728bb3ad3aae74a"
+      },
+      "uid": "a3d9f1c4-6e2b-4f7a-8c5d-1b0e9f2a6c37",
+      "sequence": 0,
+      "method": "publish",
+      "status": "confirmed",
+      "createdAt": "2026-10-20T13:00:10Z"
+    }
+  ]
+}

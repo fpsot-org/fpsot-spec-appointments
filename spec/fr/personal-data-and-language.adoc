@@ -1,0 +1,99 @@
+= Renseignements personnels et langue
+include::_fpsot-terms.adoc[]
+
+Le service national de rendez-vous de vaccination de l’Angleterre a rendu facultatifs le numéro de cellulaire et le courriel.
+L’outil de report de l’examen fédéral de citoyenneté ne gardait aucune base de données.
+Ses témoins expiraient après un jour.
+
+Le Conseil d’État français a refusé d’arrêter les rendez-vous de vaccination sur une plateforme privée.
+Cette plateforme les supprimait au plus tard trois mois après le rendez-vous.
+La loi du Québec demande à un organisme d’informer les personnes avant qu’une technologie les localise ou les profile.
+Ces fonctions restent désactivées jusqu’à ce que la personne les active.
+Cette page fixe l’avis, les données, la conservation, le profilage, les vues du personnel et la langue d’un rendez-vous.
+
+== Avis et données
+
+[[APT-080]]
+*APT-080.* Chaque type de service DOIT déclarer chaque champ de renseignements personnels qu’il recueille, comme un `DataField`.
+Chaque champ DOIT indiquer sa fin et s’il est obligatoire.
+Il DOIT indiquer la source qui le permet, le pays qui l’héberge et sa catégorie de conservation.
+L’interface utilisateur DOIT afficher cet avis pour chaque champ, dans la langue de la personne.
+
+L’avis de eServiceCanada nomme son autorité légale, le fichier de renseignements personnels et son hébergeur étranger.
+Un avis par champ permet à une personne de voir pourquoi chaque question est là.
+
+[[APT-081]]
+*APT-081.* Un type de service DOIT limiter les renseignements personnels d’un rendez-vous à trois genres.
+Ce sont des coordonnées, une clé selon APT-038, et les accommodements que la personne demande.
+Il PEUT en recueillir plus seulement pour un besoin de son programme que permet une source de son profil.
+Les accommodements DOIVENT être des codes, et non du texte libre.
+Le rendez-vous DOIT prendre les ressources dont ils ont besoin, selon APT-032.
+Une interface utilisateur DEVRAIT demander les renseignements personnels seulement après que la personne a choisi une heure.
+
+Un accommodement codé, comme un interprète en langue des signes, atteint la bonne ressource.
+Une note en texte libre n’atteint personne, et peut contenir des données de santé que personne n’a demandées.
+
+== Conservation
+
+[[APT-082]]
+*APT-082.* Chaque rendez-vous DOIT relever d’une catégorie de conservation de ses profils.
+Par défaut, il relève de la catégorie courte de `core` : trois mois après son résultat.
+Un rendez-vous DOIT relever d’une catégorie plus longue quand il sert une fin administrative.
+Il DOIT aussi le faire quand il sert un dossier dont le propre calendrier de conservation s’applique.
+Le service DOIT détruire ou anonymiser chaque rendez-vous à la fin de sa catégorie, et consigner qu’il l’a fait.
+
+Le règlement fédéral garde au moins deux ans les renseignements utilisés à des fins administratives.
+La question de savoir si un simple rendez-vous est un tel usage relève des conseillers juridiques.
+
+== Profilage
+
+[[APT-083]]
+*APT-083.* Par défaut, un service NE DOIT PAS noter une personne selon ses non-présentations passées.
+Il NE DOIT PAS non plus, par défaut, détecter la présence d’une personne ni la localiser.
+Chaque fonction de ce genre DOIT exiger le choix de la personne, après un avis qui dit ce qu’elle fait.
+
+Une note de fiabilité est du profilage.
+Un message qui dit « c’est bientôt à vous » parce qu’un téléphone s’est approché du bureau est de la localisation.
+
+== Vues du personnel
+
+[[APT-084]]
+*APT-084.* Un écran du personnel d’un guichet ou d’une file DOIT afficher seulement ce dont son travail a besoin.
+Un écran public DOIT afficher seulement des codes de billet et des guichets.
+Il NE DOIT PAS afficher de noms, de numéros de référence ni de motifs.
+Une salle d’attente NE DOIT PAS garder d’autre renseignement personnel que le pseudonyme à clé d’APT-063.
+
+La loi québécoise sur l’accès ouvre un renseignement personnel à un membre du personnel seulement quand ses fonctions l’exigent.
+Un écran d’affichage dans une salle d’attente est public par nature.
+
+== Langue
+
+[[APT-085]]
+*APT-085.* Chaque rendez-vous DOIT consigner la langue que la personne a choisie.
+Il DOIT consigner la règle de langue de ses profils qui permet cette langue.
+Le service DOIT reporter cette langue sur chaque confirmation, rappel, enregistrement, appel et billet du rendez-vous.
+Une interface utilisateur qui offre un choix DOIT l’offrir au premier contact, et le garder.
+
+La directive fédérale sur les langues officielles demande qu’une communication se poursuive dans la langue que la personne a choisie.
+Le Québec parle français par défaut, et permet l’anglais aux conditions que fixe sa charte.
+Chaque cas est une règle de langue d’un profil, avec sa source.
+
+== Références
+
+=== Références informatives
+
+* link:https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Designing a national booking service for COVID-19 vaccination appointments], blogue GDS Services, 2021-07-05. link:https://web.archive.org/web/20260613030045/https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Copie archivée]
+* link:https://raw.githubusercontent.com/cds-snc/ircc-rescheduler/5b948eaf0a3bb21db2a1fa0c8b927b6d312f4984/README.md[Reschedule a Citizenship Test, README], Service numérique canadien, commit 5b948ea, dépôt archivé.
+* link:https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163[Conseil d’État, ordonnance du 12 mars 2021, n° 450163], Conseil d’État, 2021-03-12. link:https://web.archive.org/web/20260514162555/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels], RLRQ, c. A-2.1, articles 62, 63.7 et 65.0.1, LégisQuébec, à jour au 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Copie archivée]
+* link:https://eservices.canada.ca/en/reservation/[Prise de rendez-vous de eServiceCanada], Service Canada, lu le 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/regulations/SOR-83-508/FullText.html[Règlement sur la protection des renseignements personnels], DORS/83-508, article 4, site Web de la législation (Justice), à jour au 2026-11-12. link:https://web.archive.org/web/20260307024532/https://laws-lois.justice.gc.ca/eng/regulations/sor-83-508/FullText.html[Copie archivée]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164[Directive sur les langues officielles pour les communications et services], Secrétariat du Conseil du Trésor du Canada, section 6.2.1, en vigueur le 2012-11-19. link:https://web.archive.org/web/20261110200025/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=26164[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

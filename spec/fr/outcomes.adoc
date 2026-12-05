@@ -1,0 +1,106 @@
+= Résultats
+include::_fpsot-terms.adoc[]
+
+Le GovStack Scheduler marque une non-présentation quand aucune présence n’est signalée avant une échéance.
+Aucune personne ne prend part à cette étape.
+RDV Service Public énumère chaque rendez-vous passé dont le résultat reste inconnu, et demande au personnel de le remplir.
+
+Selon la loi fédérale sur la citoyenneté, le ministre peut considérer une demande comme abandonnée.
+C’est le cas quand la personne ne se présente pas.
+Cela ne vaut qu’en l’absence d’excuse raisonnable.
+Le Québec exige des frais pour un examen pratique manqué.
+Il ne les exige pas si la personne a annulé au moins 48 heures à l’avance.
+
+Cette page fixe l’enregistrement, la non-présentation comme événement consigné, et les données dont toute conséquence a besoin.
+
+== Enregistrement
+
+[[APT-040]]
+*APT-040.* Un service DOIT consigner chaque arrivée comme un `CheckIn` sur le rendez-vous.
+La donnée contient l’instant, la méthode et la partie qui agit.
+Un enregistrement PEUT émettre un billet pour la file d’attente du point de service, selon APT-050.
+Un type de service PEUT donner à chaque rendez-vous un court code numérique d’enregistrement.
+Le personnel peut alors confirmer qu’une personne détient le rendez-vous sans lire le numéro à voix haute.
+Le code NE DOIT PAS faire partie du numéro de référence, et NE DOIT PAS ouvrir le rendez-vous en ligne.
+
+Un numéro lu à voix haute dans une salle d’attente permet à quiconque l’entend d’annuler le rendez-vous en ligne.
+Un code court prouve le rendez-vous au guichet, et reste inutile à qui l’entend par hasard.
+
+== Fenêtre de résultat et délai de grâce
+
+[[APT-041]]
+*APT-041.* Après sa fin, le service DOIT signaler chaque rendez-vous encore `booked`, `confirmed` ou `checked-in`.
+Une personne DOIT alors consigner son résultat, ou une règle d’enregistrement que déclare le type de service DOIT le faire.
+Le service NE DOIT PAS consigner une non-présentation de lui-même, sans une telle règle.
+Le personnel et les règles NE DOIVENT PAS consigner une non-présentation avant la fin du rendez-vous.
+Ils NE DOIVENT PAS non plus en consigner une avant son début plus son délai de grâce.
+
+Une personne qui arrive en retard mais dans le délai de grâce compte comme arrivée.
+Après le délai de grâce, la règle du type de service pour un retard s’applique : `serve`, `serve-if-capacity` ou `rebook`.
+
+L’horloge d’un serveur ne sait pas que la personne était dans la salle d’attente.
+La file avait peut-être pris du retard.
+Une personne décide, ou une règle qu’une personne peut lire.
+
+== Non-présentation
+
+[[APT-042]]
+*APT-042.* Une non-présentation DOIT être un `NoShowRecord` sur le rendez-vous.
+La donnée contient l’instant, la partie qui agit, la fin du délai de grâce et un code de motif.
+Le personnel DOIT pouvoir l’annuler, avec un motif, vers `fulfilled`, `cancelled-by-person` ou `cancelled-by-body`.
+L’annulation DOIT retirer chaque conséquence qui a suivi la non-présentation, selon APT-044.
+
+Une personne venue, mais dont l’enregistrement manque, a besoin d’un recours.
+Une personne qu’une tempête ou une hospitalisation a retenue en a besoin aussi.
+
+== Politique de non-présentation
+
+[[APT-043]]
+*APT-043.* Toute conséquence qui suit une non-présentation DOIT reposer sur une `NoShowPolicy` d’un profil.
+Le type de service DOIT nommer cette politique.
+Chaque politique DOIT donner ces valeurs sous forme de données.
+
+* Sa conséquence : `none`, `fee`, `rebooking-block`, `lower-priority` ou `application-abandonment`.
+* Sa base légale, comme identifiant d’une source du même profil.
+* Le délai d’annulation : une annulation au moins aussi longtemps avant le début évite la conséquence.
+* Combien d’absences mènent à la conséquence.
+* Le délai et la voie par lesquels la personne peut donner une raison.
+* Le gabarit de l’avis à la personne.
+* Pour des frais, l’article d’un barème de la spécification sur les frais, qui contient le montant.
+
+La valeur par défaut de `core` est `none`.
+Cette spécification définit les données, et la politique elle-même appartient au programme et à son profil.
+Le profil `ca-qc` contient la politique de l’examen pratique du Québec, avec un délai de 48 heures.
+Le profil fédéral n’en contient aucune, car la recherche n’a trouvé aucuns frais fédéraux de non-présentation.
+
+[[APT-044]]
+*APT-044.* Un service DOIT appliquer une conséquence seulement après la non-présentation, et seulement selon la politique du type de service.
+Une personne DOIT la décider, ou un enregistrement de décision selon DEC-040 DOIT la contenir.
+Le service DOIT envoyer à la personne un avis avec la conséquence.
+L’avis donne la voie pour donner une raison et son échéance.
+Des frais DOIVENT être une demande de paiement selon FEE-040.
+Leur remboursement ou leur remise DOIT suivre FEE-060 à FEE-066.
+
+Une non-présentation après une annulation par l’organisme NE DOIT PAS mener à une conséquence.
+Un rappel qui a échoué NE DOIT PAS justifier à lui seul une conséquence, selon APT-072.
+Considérer une demande liée comme abandonnée est une décision, et cela DOIT suivre la spécification sur les décisions.
+
+Le montant, son indexation et son remboursement relèvent tous de la spécification sur les frais.
+Cette page dit seulement quand une conséquence peut commencer, et ce que la personne doit en apprendre.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/6-functional-requirements.md[GovStack Scheduler, exigences fonctionnelles], GovStack, version 1.0.1, commit 8bec9e9, 2023-09-12.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/rdv.rb[RDV Service Public, rdv.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://laws-lois.justice.gc.ca/eng/acts/C-29/section-13.2.html[Loi sur la citoyenneté, article 13.2], L.R.C. 1985, ch. C-29, site Web de la législation (Justice), à jour au 2026-11-12. link:https://web.archive.org/web/20260801022845/https://laws-lois.justice.gc.ca/eng/acts/c-29/section-13.2.html[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Règlement sur les frais exigibles en vertu du Code de la sécurité routière], RLRQ, c. C-24.2, r. 27, article 4, LégisQuébec, à jour au 2026-07-01. link:https://web.archive.org/web/20260419162253/https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

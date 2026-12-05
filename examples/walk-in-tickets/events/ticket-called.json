@@ -1,0 +1,19 @@
+{
+  "specversion": "1.0",
+  "id": "019c7a00-00e0-7000-8000-000000000001",
+  "source": "/v1/appointments",
+  "type": "org.fpsot.appointments.ticket.changed",
+  "time": "2026-11-20T14:08:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019c7a00-0600-7000-8000-000000000003",
+  "dataschema": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.ticket.changed.schema.json",
+  "data": {
+    "ticketId": "019c7a00-0600-7000-8000-000000000003",
+    "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+    "queueCode": "B",
+    "from": "waiting",
+    "to": "called",
+    "ruleApplied": "priority-accommodation",
+    "changedAt": "2026-11-20T14:08:00Z"
+  }
+}

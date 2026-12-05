@@ -1,0 +1,34 @@
+# FPSOT appointments specification
+
+> What software must record and prove when a public body books people for a time and a place, in any channel, and when it serves walk-in visits and virtual waiting rooms: service points with the time zone of their own place; service types and availability as data; slots and bookings that keep the local time, the zone, the instant and the release of the time zone database; atomic, idempotent booking with optional holds and a re-check at confirm; reschedules that keep the reference and the calendar UID; no-shows that a person records after a grace period, with any consequence under a no-show policy of a profile; walk-in tickets of a queue code and three digits, without personal data; waiting rooms with a published fairness rule, a random draw at the opening and signed tokens; reminders that never name a sensitive program; and iCalendar exports with a stable UID and a growing SEQUENCE.
+
+## Specification
+
+- [Overview](spec/en/index.adoc): scope, conformance classes, legal status, owners of the parts and conformance; APT-001 to APT-006.
+- [Jurisdiction profiles](spec/en/profiles.adoc): APT-010 to APT-014.
+- [Services and availability](spec/en/services-and-availability.adoc): APT-020 to APT-029.
+- [Slots and bookings](spec/en/slots-and-bookings.adoc): APT-030 to APT-039.
+- [Outcomes](spec/en/outcomes.adoc): APT-040 to APT-044.
+- [Queues and tickets](spec/en/queues-and-tickets.adoc): APT-050 to APT-057.
+- [Waiting room](spec/en/waiting-room.adoc): APT-060 to APT-066.
+- [Notifications and export](spec/en/notifications-and-export.adoc): APT-070 to APT-077.
+- [Personal data and language](spec/en/personal-data-and-language.adoc): APT-080 to APT-085.
+- [Channels and alternatives](spec/en/channels.adoc): APT-090 to APT-097.
+- [Interfaces, handoffs and conformance](spec/en/conformance.adoc): APT-100 to APT-105.
+- [Alignment with other standards](spec/en/alignment.adoc): informative.
+- [Questions for counsel](spec/en/questions-for-counsel.adoc): informative, not legal advice.
+
+## Model, profiles and examples
+
+- [LinkML model](model/appointments.yaml)
+- [Profiles](profiles/)
+- [Event schemas](registry/events/)
+- Examples: [passport booking](examples/passport-booking/appointments.json), [Québec service point without daylight time](examples/quebec-no-dst/appointments.json), [multi-resource booking](examples/multi-resource/appointments.json), [walk-in tickets](examples/walk-in-tickets/appointments.json), [waiting room](examples/waiting-room/appointments.json), [cancellation by the body](examples/body-cancellation/appointments.json), [no-show](examples/no-show/appointments.json)
+- [Scenario](examples/features/en/appointments.feature)
+- [Booking lifecycle diagram](diagrams/booking-lifecycle-en.svg)
+- [How-to guide: run appointments under the specification](docs/modules/en/pages/index.adoc)
+
+## Optional
+
+- [Agent skill](skill/SKILL.md)
+- [Français](spec/fr/index.adoc)

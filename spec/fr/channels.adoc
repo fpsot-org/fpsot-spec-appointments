@@ -1,0 +1,117 @@
+= Canaux et solutions de rechange
+include::_fpsot-terms.adoc[]
+
+En mai 2026, le Conseil d’État français a statué sur les téléservices des titres de séjour.
+Quand un tel service est obligatoire, il exige un accompagnement des usagers et une solution de substitution.
+Un arrêté de 2023 demandait déjà aux préfectures au moins deux façons de prendre rendez-vous, dont une non numérique.
+Le service des examens de conduite du Royaume-Uni a fermé 880 comptes d’entreprise en 2025 pour violation de ses conditions.
+Depuis le printemps 2026, seuls les apprentis peuvent réserver leur examen.
+Un apprenti peut le modifier au plus deux fois.
+
+Cette page fixe les canaux, les voies non numériques, les listes d’attente, l’accaparement et les annulations par l’organisme.
+
+== Un seul registre pour tous les canaux
+
+[[APT-090]]
+*APT-090.* Les réservations en ligne, par téléphone et au guichet DOIVENT créer le même genre de rendez-vous.
+Elles DOIVENT suivre le même cycle de vie et partager un seul registre.
+Les billets sans rendez-vous DOIVENT partager le modèle de file d’APT-050 avec les enregistrements.
+Chaque rendez-vous DOIT consigner son canal, selon APP-091.
+Un écran du personnel NE DOIT PAS réserver ce que le canal en ligne refuse.
+Seule une règle du type de service PEUT le permettre.
+
+Le National Health Service a employé la même application Web pour sa ligne téléphonique que pour le public.
+Un seul registre signifie une seule plage horaire, jamais deux promesses pour la même heure.
+
+[[APT-091]]
+*APT-091.* Chaque type de service DOIT offrir une voie de réservation non numérique, selon APP-093.
+Un type de service PEUT offrir seulement des voies numériques quand son profil cite une loi qui le permet.
+Pendant une panne d’un canal numérique, APP-096 s’applique, et l’organisme DOIT honorer chaque rendez-vous qu’il a déjà confirmé.
+
+La politique québécoise sur les personnes handicapées demande qu’elles puissent joindre le personnel.
+Elles doivent pouvoir le faire par téléphone, en personne et par voie électronique.
+La France exige une solution de substitution dès qu’un téléservice devient obligatoire.
+
+[[APT-092]]
+*APT-092.* « Aucune plage horaire disponible » NE DOIT PAS être une impasse.
+L’interface utilisateur DOIT offrir au moins une suite.
+Ce peut être une visite sans rendez-vous, une liste d’attente ou le téléphone.
+Ce peut aussi être la date et l’heure où de nouvelles plages horaires ouvrent.
+
+Une personne qui trouve un calendrier vide téléphone alors, revient à des heures au hasard, ou paie un revendeur.
+Service Canada envoie les personnes à un centre sans rendez-vous quand aucune plage horaire n’est libre.
+
+[[APT-093]]
+*APT-093.* Une liste d’attente DOIT plafonner le nombre d’offres qu’elle envoie, et leur fréquence.
+La valeur par défaut de `core` est de trois offres, au plus une par jour.
+Une liste d’attente NE DOIT PAS déplacer un rendez-vous sans un geste de la personne.
+Elle DOIT s’arrêter à une heure limite avant le rendez-vous qu’elle améliorerait.
+
+RDV Service Public envoie au plus trois offres d’une plage horaire plus hâtive, une par jour.
+Il s’arrête sept jours avant.
+La personne réserve de nouveau, et rien ne bouge de lui-même.
+
+[[APT-094]]
+*APT-094.* Une interface de réservation DOIT offrir les prochaines plages horaires libres sous forme de simple liste de choix.
+Elle DOIT accepter une date saisie au clavier.
+Elle NE DOIT PAS exiger un script ni un glissement pour choisir une plage horaire, selon ACC-001.
+
+Le système de conception de GOV.UK ne fait jamais d’un calendrier la seule façon d’entrer une date.
+L’outil de report de l’examen fédéral de citoyenneté fonctionnait sans script.
+
+== Annulations par l’organisme
+
+[[APT-095]]
+*APT-095.* Quand l’organisme annule ou déplace un rendez-vous, il DOIT en aviser la personne par chaque canal inscrit au dossier.
+L’avis DOIT porter un motif codé.
+L’organisme DOIT offrir à chaque personne une nouvelle réservation prioritaire.
+Il met de côté pour elle des plages horaires jusqu’à une heure indiquée.
+Le nouveau rendez-vous DOIT remplacer celui qui a été annulé, selon APT-037.
+Une annulation ou un déplacement par l’organisme NE DOIT PAS compter comme une non-présentation ni comme une modification.
+
+Une absence du personnel ou une fermeture est le choix de l’organisme, et non celui de la personne.
+La personne garde sa place, et son nombre de modifications reste le même.
+
+== Accaparement et revente
+
+[[APT-096]]
+*APT-096.* Un type de service DOIT pouvoir plafonner les rendez-vous ouverts par personne ou par clé.
+Il DOIT pouvoir plafonner les modifications par rendez-vous.
+Il DOIT pouvoir marquer ses rendez-vous comme incessibles.
+Seule la personne visée ou son représentant au dossier PEUT réserver ou modifier un rendez-vous incessible.
+La représentation suit IAM-060 à IAM-065 et APP-070 à APP-074.
+Une modification par l’organisme NE DOIT PAS compter dans le plafond.
+
+Un rendez-vous lié à la personne ne peut pas être vendu.
+Une personne qui représente quelqu’un agit toujours pour la personne qui en a besoin.
+
+[[APT-097]]
+*APT-097.* Un exploitant PEUT annuler les rendez-vous qui violent ses conditions, comme ceux de robots ou de revendeurs.
+Chaque annulation de ce genre DOIT porter un motif consigné et un avis à la personne.
+Ses contrôles contre les robots DOIVENT suivre APT-065, et il DOIT surveiller les personnes réelles qu’ils bloquent.
+
+La revente est apparue partout où les plages horaires étaient rares et gratuites.
+C’était le cas des examens de conduite comme des titres de séjour.
+La recherche n’a trouvé aucune loi au Canada, au Québec ou en France sur ce point.
+Aucune ne fait de la revente d’un rendez-vous public une infraction.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860[Conseil d’État, décision du 5 mai 2026, n° 502860], Conseil d’État, 2026-05-05. link:https://web.archive.org/web/20261103125221/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860[Copie archivée]
+* link:https://eservices.canada.ca/en/reservation/[Prise de rendez-vous de eServiceCanada], Service Canada, lu le 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Copie archivée]
+* link:https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Investigation into car driving test waiting times, résumé], National Audit Office, 2025-12. link:https://web.archive.org/web/20251217015146/https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Copie archivée]
+* link:https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Designing a national booking service for COVID-19 vaccination appointments], blogue GDS Services, 2021-07-05. link:https://web.archive.org/web/20260613030045/https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Copie archivée]
+* link:https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services[Mise en œuvre de la politique L’accès aux documents et aux services offerts au public pour les personnes handicapées], Office des personnes handicapées du Québec, mis à jour le 2026-10-26. link:https://web.archive.org/web/20251101184009/https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services[Copie archivée]
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/file_attente.rb[RDV Service Public, file_attente.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://design-system.service.gov.uk/patterns/dates/[Dates], GOV.UK Design System, lu le 2026-11-28. link:https://web.archive.org/web/20261203182802/https://design-system.service.gov.uk/patterns/dates/[Copie archivée]
+* link:https://raw.githubusercontent.com/cds-snc/ircc-rescheduler/5b948eaf0a3bb21db2a1fa0c8b927b6d312f4984/README.md[Reschedule a Citizenship Test, README], Service numérique canadien, commit 5b948ea, dépôt archivé.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

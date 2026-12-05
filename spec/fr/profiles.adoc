@@ -1,0 +1,108 @@
+= Profils juridictionnels
+include::_fpsot-terms.adoc[]
+
+Les règles de rendez-vous que la recherche a comparées partagent leur mécanique et divergent sur chaque valeur juridique.
+Le Québec suit l’heure de l’Est à l’ouest du 63e méridien.
+À l’est, il suit l’heure de l’Atlantique, et l’heure n’y change jamais.
+Les Îles-de-la-Madeleine gardent l’heure de l’Atlantique avec l’heure avancée.
+La loi fédérale donne le choix entre deux langues officielles, et le Québec parle français par défaut.
+
+Le Québec permet par règlement des frais pour un examen pratique manqué.
+Les textes fédéraux que la recherche a lus n’en fixent aucun.
+
+Aucune règle unique ne pourrait les servir tous.
+Cette page garde donc chaque valeur et chaque règle juridiques dans un profil juridictionnel.
+Ce profil reste à part des règles de base.
+Un profil énonce la pratique de la {abbr-fpsot-first}, et il ne constitue pas un avis juridique.
+
+== Fichiers de profil
+
+[[APT-010]]
+*APT-010.* Chaque {term-deploying-body} DOIT nommer les profils dont la loi s’applique à chacun de ses points de service.
+Il DOIT faire de même pour chacun de ses types de service.
+Chaque profil DOIT être un fichier de la classe `AppointmentProfile` de `model/appointments.yaml`, dans le dossier `profiles/`.
+Chaque profil DOIT énumérer ses sources, et marquer chacune comme lue ou `to-be-verified`.
+APP-010 exige la même chose d’un profil des demandes.
+Une source que la recherche a lue DOIT indiquer la date du texte en vigueur.
+
+[cols="2,3,4",options="header"]
+|===
+|Profil |S’applique à |Contenu de cette version
+|`core` |Chaque rendez-vous |Les valeurs par défaut d’APT-014.
+|`ca-federal` |Les rendez-vous avec les organismes fédéraux du Canada |Le calendrier national, les deux langues officielles avec une offre active, les normes de service, l’avis de finalité, la durée minimale de conservation de deux ans, l’accommodement, et aucune politique de non-présentation.
+|`ca-qc` |Les rendez-vous avec les organismes publics du Québec |Le calendrier, les trois fuseaux horaires légaux, le français à l’écrit, à l’oral et dans l’affichage, la déclaration de services aux citoyens, le choix du canal, l’accommodement, la loi sur l’accès, et les frais de non-présentation de l’examen pratique.
+|===
+
+Il n’existe pas de profil français dans cette version.
+Le fichier `jurisdictions/fr.yaml` décrit la France à titre de comparaison, sans profil normatif.
+
+== Sources, dates et versions
+
+[[APT-011]]
+*APT-011.* Chaque règle et chaque valeur d’un profil DOIT citer une des sources de ce profil.
+Chaque valeur datée, comme un jour férié, DOIT porter les dates auxquelles elle s’applique.
+Chaque profil DOIT avoir son propre numéro de version selon Semantic Versioning 2.0.0, distinct de la version de cette spécification.
+Une version qui retire ou assouplit une valeur du même profil DOIT prendre un nouveau numéro de version majeure.
+
+Les calendriers des deux profils reprennent ceux des profils de demandes du même nom, avec leurs sources.
+Les jours fériés de 2027 sont alors une version des deux profils, et non une modification des règles.
+
+== Pas de loi dans la base
+
+[[APT-012]]
+*APT-012.* Un service DOIT prendre chaque calendrier d’un profil, selon APP-012 et APP-055.
+Il DOIT prendre d’un profil chaque fuseau horaire légal, chaque règle de langue et chaque catégorie prioritaire.
+Il DOIT aussi en prendre chaque durée minimale de conservation.
+Il DOIT aussi prendre chaque politique de non-présentation d’un profil.
+Il NE DOIT PAS en coder une en dur.
+Un profil NE DOIT PAS assouplir une exigence DOIT des règles de base.
+
+Un type de service contient les valeurs d’un programme, comme sa durée et ses heures limites.
+Un profil contient la loi que plusieurs programmes partagent.
+Le même service de rendez-vous sert alors un bureau fédéral de Toronto et un bureau québécois de la Basse-Côte-Nord.
+
+== Valeurs manquantes
+
+[[APT-013]]
+*APT-013.* Une règle peut avoir besoin d’une valeur pour une date.
+Il arrive que ni le profil, ni le type de service, ni `core` ne la donne.
+Un exemple est une disponibilité au-delà de la fin du calendrier de son profil.
+Le service NE DOIT PAS alors ouvrir de plages horaires pour cette date.
+Il DOIT soumettre la lacune à une personne, avec un code qui nomme la valeur manquante, selon APP-013.
+Il NE DOIT PAS supposer une valeur.
+
+Un calendrier qui s’arrête est plus sûr qu’un calendrier qui devine.
+Une plage horaire un jour que personne n’a vérifié devient une promesse que l’organisme ne peut pas tenir.
+
+== Valeurs par défaut
+
+[[APT-014]]
+*APT-014.* Chaque service DOIT aussi suivre le profil `core`, qui fixe ces valeurs par défaut.
+
+* Un type de service ne retient aucune plage horaire pendant la réservation.
+Il la vérifie de nouveau à la confirmation, selon APT-031.
+* Un rappel part environ 48 heures avant le début, selon APT-071.
+* Une donnée de rendez-vous relève de la catégorie de conservation courte de trois mois après son résultat, selon APT-082.
+* Une liste d’attente envoie au plus trois offres, et au plus une par jour, selon APT-093.
+* Une ouverture planifiée tire un ordre aléatoire parmi les personnes présentes à l’ouverture, selon APT-061.
+* Une personne ou une clé a au plus un rendez-vous ouvert de chaque type de service, selon APT-038.
+* Une non-présentation n’a aucune conséquence, selon APT-043.
+
+Un type de service PEUT choisir une retenue, un rappel plus hâtif ou une limite plus haute de rendez-vous ouverts.
+Il indique chaque choix sous forme de données.
+Il NE DOIT PAS choisir une conséquence qu’aucune politique de non-présentation de ses profils ne permet.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1[Loi sur le temps légal], RLRQ, c. T-5.1, articles 1 et 2, LégisQuébec, à jour au 2026-10-15. link:https://web.archive.org/web/20250822041232/https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-5.1[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Règlement sur les frais exigibles en vertu du Code de la sécurité routière], RLRQ, c. C-24.2, r. 27, article 4, LégisQuébec, à jour au 2026-07-01. link:https://web.archive.org/web/20260419162253/https://www.legisquebec.gouv.qc.ca/fr/document/rc/C-24.2,%20r.%2027[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

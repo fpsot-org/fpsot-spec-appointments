@@ -1,0 +1,401 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-000000000007",
+      "code": "centre-exemple-examens",
+      "name": {
+        "en": "Example Testing Centre",
+        "fr": "Centre d’examens Exemple"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
+      "timeZone": "America/Toronto",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-000000000007",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "250",
+        "street": "rue Exemple",
+        "locality": "Québec",
+        "region": "QC",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -71.208,
+          46.8139
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-qc"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "019c7a00-0200-7000-8000-00000000000a",
+      "code": "examinateur",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000007",
+      "kind": "staff-role",
+      "label": {
+        "en": "Examiner",
+        "fr": "Examinateur ou examinatrice"
+      },
+      "capacity": 1
+    }
+  ],
+  "serviceTypes": [
+    {
+      "code": "examen-pratique-exemple",
+      "version": "1.0.0",
+      "title": {
+        "en": "Example road test",
+        "fr": "Examen pratique exemple"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
+      "profiles": [
+        "core",
+        "ca-qc"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-000000000007"
+      ],
+      "duration": "PT45M",
+      "bufferAfter": "PT15M",
+      "minimumNotice": "P2D",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 1,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT48H",
+      "selfChangeCutoff": "PT48H",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "rebook",
+      "outcomeWindow": "P2D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "person",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": false,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "access-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "booking-short",
+      "sensitive": true,
+      "checkInCode": true,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your current permit and an identity document with a photo.",
+        "fr": "Votre permis actuel et une pièce d’identité avec photo."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P20D",
+        "walkInWaitTarget": "PT30M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/declaration-de-services"
+      },
+      "manageDomains": [
+        "rendezvous.example.org"
+      ],
+      "waitingRoom": false,
+      "noShowPolicy": "road-test-no-show-fee"
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "019c7a00-0300-7000-8000-000000000028",
+      "resourceId": "019c7a00-0200-7000-8000-00000000000a",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000007",
+      "timeZone": "America/Toronto",
+      "serviceTypes": [
+        "examen-pratique-exemple"
+      ],
+      "validity": {
+        "start": "2026-11-01",
+        "end": "2027-01-01"
+      },
+      "planningHorizon": "P3M",
+      "rules": [
+        {
+          "weekdays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+          ],
+          "start": "09:00:00",
+          "end": "15:00:00"
+        }
+      ],
+      "exceptions": [
+        {
+          "date": "2026-12-25",
+          "kind": "holiday",
+          "reason": "christmas-day"
+        }
+      ],
+      "calendar": "ca-qc"
+    }
+  ],
+  "slots": [
+    {
+      "id": "019c7a00-0400-7000-8000-000000000028",
+      "availabilityId": "019c7a00-0300-7000-8000-000000000028",
+      "serviceType": "examen-pratique-exemple",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000007",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-00000000000a"
+      ],
+      "start": {
+        "localDateTime": "2026-11-17T09:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-17T09:45:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-17T14:00:00Z",
+      "endAt": "2026-11-17T14:45:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "busy"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "019c7a00-0500-7000-8000-00000000000a",
+      "reference": "W8C3-HZ10-B",
+      "serviceType": "examen-pratique-exemple",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000007",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000028"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-00000000000a"
+      ],
+      "start": {
+        "localDateTime": "2026-11-17T09:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-17T09:45:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-17T14:00:00Z",
+      "endAt": "2026-11-17T14:45:00Z",
+      "tzdbRelease": "2026f",
+      "state": "cancelled-by-person",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-10-29T14:30:00Z",
+          "actor": {
+            "actorId": "acct-000701",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "authorityCheckedAt": "2026-10-29T14:30:00Z"
+          },
+          "reason": "booked-online",
+          "channel": "digital"
+        },
+        {
+          "state": "no-show",
+          "at": "2026-11-17T15:05:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-17T15:05:00Z"
+          },
+          "reason": "did-not-arrive"
+        },
+        {
+          "state": "cancelled-by-person",
+          "at": "2026-11-21T15:00:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-21T15:00:00Z"
+          },
+          "reason": "reasonable-excuse"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+      "channel": "digital",
+      "language": "fr",
+      "languageBasis": "french-default",
+      "calendarUid": "4d2f8b1e-7a3c-4e6d-9b08-2c5e1f7a3d96",
+      "calendarSequence": 0,
+      "checkInCode": "1876",
+      "noShow": {
+        "recordedAt": "2026-11-17T15:05:00Z",
+        "actor": {
+          "actorId": "acct-0000a2",
+          "role": "staff",
+          "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+          "assurance": "verified",
+          "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+          "authorityCheckedAt": "2026-11-17T15:05:00Z"
+        },
+        "graceEndedAt": "2026-11-17T14:10:00Z",
+        "reason": "did-not-arrive",
+        "reversal": {
+          "at": "2026-11-21T15:00:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-21T15:00:00Z"
+          },
+          "reason": "reasonable-excuse",
+          "newState": "cancelled-by-person"
+        }
+      },
+      "consequences": [
+        {
+          "policy": "road-test-no-show-fee",
+          "policyVersion": "0.1.0",
+          "kind": "fee",
+          "decidedAt": "2026-11-17T16:00:00Z",
+          "actor": {
+            "actorId": "acct-0000a2",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000701",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a2",
+            "authorityCheckedAt": "2026-11-17T16:00:00Z"
+          },
+          "noticeId": "019c7a00-0d00-7000-8000-000000000012",
+          "excuseDeadline": "2026-12-17",
+          "feeOrderId": "019c7a00-00fe-7000-8000-000000000001",
+          "withdrawnAt": "2026-11-21T15:00:00Z",
+          "withdrawnReason": "reasonable-excuse"
+        }
+      ],
+      "manageLink": {
+        "uri": "https://rendezvous.example.org/manage/73ed49d6076ecc99c1c23742b7",
+        "expiresAt": "2026-11-19T14:45:00Z"
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-10-29T14:30:00Z",
+      "updatedAt": "2026-11-21T15:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000010",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000a",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "fr",
+      "template": "confirmation-rendez-vous",
+      "statesTime": {
+        "localDateTime": "2026-11-17T09:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://rendezvous.example.org/manage/73ed49d6076ecc99c1c23742b7"
+      ],
+      "sentAt": "2026-10-29T14:30:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000011",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000a",
+      "kind": "reminder",
+      "channel": "sms",
+      "language": "fr",
+      "template": "rappel-lieu-et-heure",
+      "statesTime": {
+        "localDateTime": "2026-11-17T09:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://rendezvous.example.org/manage/73ed49d6076ecc99c1c23742b7"
+      ],
+      "sentAt": "2026-11-15T14:00:00Z",
+      "deliveryStatus": "failed",
+      "failedAt": "2026-11-15T14:00:30Z"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000012",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000a",
+      "kind": "no-show-notice",
+      "channel": "post",
+      "language": "fr",
+      "template": "avis-frais-non-presentation",
+      "statesTime": {
+        "localDateTime": "2026-11-17T09:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "sentAt": "2026-11-17T16:00:00Z",
+      "deliveryStatus": "delivered"
+    }
+  ]
+}

@@ -1,0 +1,725 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-000000000006",
+      "code": "example-service-centre-maple",
+      "name": {
+        "en": "Example Service Centre, Maple Street",
+        "fr": "Centre de services Exemple, rue Maple"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "timeZone": "America/Toronto",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-000000000006",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "100",
+        "street": "Maple Example Street",
+        "locality": "Toronto",
+        "region": "ON",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -79.3832,
+          43.6532
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "019c7a00-0200-7000-8000-000000000009",
+      "code": "service-agent",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "kind": "staff-role",
+      "label": {
+        "en": "Service agent",
+        "fr": "Agent ou agente de services"
+      },
+      "capacity": 1
+    }
+  ],
+  "serviceTypes": [
+    {
+      "code": "benefit-information-session",
+      "version": "1.0.0",
+      "title": {
+        "en": "Benefit information session",
+        "fr": "Séance d’information sur une prestation"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-000000000006"
+      ],
+      "duration": "PT20M",
+      "bufferAfter": "PT5M",
+      "minimumNotice": "PT2H",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 1,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT2H",
+      "selfChangeCutoff": "P1D",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "serve-if-capacity",
+      "outcomeWindow": "P1D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "person",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": false,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "booking-short",
+      "sensitive": true,
+      "checkInCode": true,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your completed form, your photos and your proof of citizenship.",
+        "fr": "Votre formulaire rempli, vos photos et votre preuve de citoyenneté."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P10D",
+        "walkInWaitTarget": "PT90M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/service-standards"
+      },
+      "manageDomains": [
+        "booking.example.org"
+      ],
+      "waitingRoom": false
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "019c7a00-0300-7000-8000-00000000001e",
+      "resourceId": "019c7a00-0200-7000-8000-000000000009",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "timeZone": "America/Toronto",
+      "serviceTypes": [
+        "benefit-information-session"
+      ],
+      "validity": {
+        "start": "2026-11-01",
+        "end": "2027-01-01"
+      },
+      "planningHorizon": "P3M",
+      "rules": [
+        {
+          "weekdays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+          ],
+          "start": "08:30:00",
+          "end": "16:30:00"
+        }
+      ],
+      "exceptions": [
+        {
+          "date": "2026-11-11",
+          "kind": "holiday",
+          "reason": "remembrance-day"
+        },
+        {
+          "date": "2026-11-27",
+          "start": "13:00:00",
+          "end": "16:30:00",
+          "kind": "absence",
+          "reason": "staff-absence"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "holiday",
+          "reason": "christmas-day"
+        }
+      ],
+      "calendar": "ca-federal-national"
+    }
+  ],
+  "slots": [
+    {
+      "id": "019c7a00-0400-7000-8000-00000000001e",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000001e",
+      "serviceType": "benefit-information-session",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-27T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-27T13:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-27T18:30:00Z",
+      "endAt": "2026-11-27T18:50:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "removed",
+      "removedReason": "staff-absence"
+    },
+    {
+      "id": "019c7a00-0400-7000-8000-00000000001f",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000001e",
+      "serviceType": "benefit-information-session",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-27T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-27T14:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-27T19:30:00Z",
+      "endAt": "2026-11-27T19:50:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "removed",
+      "removedReason": "staff-absence"
+    },
+    {
+      "id": "019c7a00-0400-7000-8000-000000000020",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000001e",
+      "serviceType": "benefit-information-session",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-30T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-30T13:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-30T18:30:00Z",
+      "endAt": "2026-11-30T18:50:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "busy",
+      "reservedForOfferId": "019c7a00-0a00-7000-8000-000000000001"
+    },
+    {
+      "id": "019c7a00-0400-7000-8000-000000000021",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000001e",
+      "serviceType": "benefit-information-session",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-30T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-30T14:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-30T19:30:00Z",
+      "endAt": "2026-11-30T19:50:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "free",
+      "reservedForOfferId": "019c7a00-0a00-7000-8000-000000000002"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "019c7a00-0500-7000-8000-000000000007",
+      "reference": "D4KW-8N2Q-Q",
+      "serviceType": "benefit-information-session",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-00000000001e"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-27T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-27T13:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-27T18:30:00Z",
+      "endAt": "2026-11-27T18:50:00Z",
+      "tzdbRelease": "2026f",
+      "state": "cancelled-by-body",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-12T15:00:00Z",
+          "actor": {
+            "actorId": "acct-000601",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000601",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000601",
+            "authorityCheckedAt": "2026-11-12T15:00:00Z"
+          },
+          "reason": "booked-online",
+          "channel": "digital"
+        },
+        {
+          "state": "cancelled-by-body",
+          "at": "2026-11-26T15:00:00Z",
+          "actor": {
+            "actorId": "acct-0000a1",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000601",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+            "authorityCheckedAt": "2026-11-26T15:00:00Z"
+          },
+          "reason": "staff-absence"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000601",
+      "channel": "digital",
+      "language": "en",
+      "languageBasis": "official-languages-choice-en",
+      "calendarUid": "2b7d4e9a-6c1f-4e3b-8d5a-0f9c2e7b4a61",
+      "calendarSequence": 1,
+      "checkInCode": "3049",
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/7c097dfddc05d35bd0e8972aa6",
+        "expiresAt": "2026-11-26T15:00:00Z"
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-11-12T15:00:00Z",
+      "updatedAt": "2026-11-26T15:00:00Z"
+    },
+    {
+      "id": "019c7a00-0500-7000-8000-000000000008",
+      "reference": "V7F1-RJ6C-M",
+      "serviceType": "benefit-information-session",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-00000000001f"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-27T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-27T14:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-27T19:30:00Z",
+      "endAt": "2026-11-27T19:50:00Z",
+      "tzdbRelease": "2026f",
+      "state": "cancelled-by-body",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-13T17:30:00Z",
+          "actor": {
+            "actorId": "acct-000602",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000602",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000602",
+            "authorityCheckedAt": "2026-11-13T17:30:00Z"
+          },
+          "reason": "booked-by-phone",
+          "channel": "telephone"
+        },
+        {
+          "state": "cancelled-by-body",
+          "at": "2026-11-26T15:00:00Z",
+          "actor": {
+            "actorId": "acct-0000a1",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000602",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+            "authorityCheckedAt": "2026-11-26T15:00:00Z"
+          },
+          "reason": "staff-absence"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000602",
+      "channel": "telephone",
+      "language": "fr",
+      "languageBasis": "official-languages-choice-fr",
+      "calendarUid": "8f3a1c6e-2d9b-4a7f-b5e1-6c0d8a3f9e27",
+      "calendarSequence": 1,
+      "checkInCode": "6620",
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/f45613c3648b19abc0e1cd0ddb",
+        "expiresAt": "2026-11-26T15:00:00Z"
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-11-13T17:30:00Z",
+      "updatedAt": "2026-11-26T15:00:00Z"
+    },
+    {
+      "id": "019c7a00-0500-7000-8000-000000000009",
+      "reference": "D4KW-8N2Q-Q",
+      "serviceType": "benefit-information-session",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000006",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000020"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000009"
+      ],
+      "start": {
+        "localDateTime": "2026-11-30T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-30T13:50:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-30T18:30:00Z",
+      "endAt": "2026-11-30T18:50:00Z",
+      "tzdbRelease": "2026f",
+      "state": "booked",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-26T18:10:00Z",
+          "actor": {
+            "actorId": "acct-000601",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000601",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000601",
+            "authorityCheckedAt": "2026-11-26T18:10:00Z"
+          },
+          "reason": "priority-rebooking",
+          "channel": "digital"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000601",
+      "channel": "digital",
+      "language": "en",
+      "languageBasis": "official-languages-choice-en",
+      "priorityRebooking": true,
+      "rebookingOfferId": "019c7a00-0a00-7000-8000-000000000001",
+      "calendarUid": "2b7d4e9a-6c1f-4e3b-8d5a-0f9c2e7b4a61",
+      "calendarSequence": 2,
+      "checkInCode": "3049",
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/46dc9bec0eefa192703447209e",
+        "expiresAt": "2026-12-01T18:50:00Z"
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-11-26T18:10:00Z",
+      "updatedAt": "2026-11-26T18:10:00Z",
+      "replaces": "019c7a00-0500-7000-8000-000000000007"
+    }
+  ],
+  "rebookingOffers": [
+    {
+      "id": "019c7a00-0a00-7000-8000-000000000001",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000020"
+      ],
+      "offeredAt": "2026-11-26T15:00:20Z",
+      "reservedUntil": "2026-11-28T23:00:00Z",
+      "notificationId": "019c7a00-0d00-7000-8000-00000000000c",
+      "acceptedBookingId": "019c7a00-0500-7000-8000-000000000009"
+    },
+    {
+      "id": "019c7a00-0a00-7000-8000-000000000002",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000021"
+      ],
+      "offeredAt": "2026-11-26T15:00:20Z",
+      "reservedUntil": "2026-11-28T23:00:00Z",
+      "notificationId": "019c7a00-0d00-7000-8000-00000000000e"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000009",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "en",
+      "template": "booking-confirmation",
+      "statesTime": {
+        "localDateTime": "2026-11-27T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/7c097dfddc05d35bd0e8972aa6"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-00000000000a",
+      "sentAt": "2026-11-12T15:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000a",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "kind": "confirmation",
+      "channel": "post",
+      "language": "fr",
+      "template": "confirmation-rendez-vous",
+      "statesTime": {
+        "localDateTime": "2026-11-27T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "calendarExportId": "019c7a00-0e00-7000-8000-00000000000b",
+      "sentAt": "2026-11-13T17:30:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000b",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "kind": "cancellation",
+      "channel": "email",
+      "language": "en",
+      "template": "cancelled-by-body",
+      "statesTime": {
+        "localDateTime": "2026-11-27T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "calendarExportId": "019c7a00-0e00-7000-8000-00000000000c",
+      "sentAt": "2026-11-26T15:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000c",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "kind": "rebooking-offer",
+      "channel": "email",
+      "language": "en",
+      "template": "priority-rebooking-offer",
+      "statesTime": {
+        "localDateTime": "2026-11-30T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/rebook/2b7d4e9a"
+      ],
+      "sentAt": "2026-11-26T15:00:20Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000d",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "kind": "cancellation",
+      "channel": "sms",
+      "language": "fr",
+      "template": "annule-par-organisme",
+      "statesTime": {
+        "localDateTime": "2026-11-27T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "calendarExportId": "019c7a00-0e00-7000-8000-00000000000d",
+      "sentAt": "2026-11-26T15:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000e",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "kind": "rebooking-offer",
+      "channel": "sms",
+      "language": "fr",
+      "template": "offre-reprise-prioritaire",
+      "statesTime": {
+        "localDateTime": "2026-11-30T14:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/rebook/8f3a1c6e"
+      ],
+      "sentAt": "2026-11-26T15:00:20Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-00000000000f",
+      "bookingId": "019c7a00-0500-7000-8000-000000000009",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "en",
+      "template": "booking-confirmation",
+      "statesTime": {
+        "localDateTime": "2026-11-30T13:30:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/46dc9bec0eefa192703447209e"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-00000000000e",
+      "sentAt": "2026-11-26T18:10:10Z",
+      "deliveryStatus": "delivered"
+    }
+  ],
+  "calendarExports": [
+    {
+      "id": "019c7a00-0e00-7000-8000-00000000000a",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "file": "calendar/booking-d4kw-0.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ffb02636c61991a5a1da7311c584cc2b97c687037e9896eb9dad1dbe5b1fb727"
+      },
+      "uid": "2b7d4e9a-6c1f-4e3b-8d5a-0f9c2e7b4a61",
+      "sequence": 0,
+      "method": "publish",
+      "status": "confirmed",
+      "createdAt": "2026-11-12T15:00:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-00000000000b",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "file": "calendar/booking-v7f1-0.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d46bf878f01b4417f61f8bf5815b1ccdd4b9a0b63e8f025a692c7e69f7d284af"
+      },
+      "uid": "8f3a1c6e-2d9b-4a7f-b5e1-6c0d8a3f9e27",
+      "sequence": 0,
+      "method": "publish",
+      "status": "confirmed",
+      "createdAt": "2026-11-13T17:30:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-00000000000c",
+      "bookingId": "019c7a00-0500-7000-8000-000000000007",
+      "file": "calendar/booking-d4kw-1.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "34a49760d84433d4dbe7bd35d75bde18c9d6141816dae94b03f3c3ab06e569f4"
+      },
+      "uid": "2b7d4e9a-6c1f-4e3b-8d5a-0f9c2e7b4a61",
+      "sequence": 1,
+      "method": "cancel",
+      "status": "cancelled",
+      "createdAt": "2026-11-26T15:00:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-00000000000d",
+      "bookingId": "019c7a00-0500-7000-8000-000000000008",
+      "file": "calendar/booking-v7f1-1.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4a10aa6ab42042f533f16c6623c29c910071adf1757c32a68fd31e2c0f00964d"
+      },
+      "uid": "8f3a1c6e-2d9b-4a7f-b5e1-6c0d8a3f9e27",
+      "sequence": 1,
+      "method": "publish",
+      "status": "cancelled",
+      "createdAt": "2026-11-26T15:00:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-00000000000e",
+      "bookingId": "019c7a00-0500-7000-8000-000000000009",
+      "file": "calendar/booking-d4kw-2.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0695d731bca9be845c988e751f7fc9c1f969d450c779200cfe6142c04158f8f2"
+      },
+      "uid": "2b7d4e9a-6c1f-4e3b-8d5a-0f9c2e7b4a61",
+      "sequence": 2,
+      "method": "publish",
+      "status": "confirmed",
+      "createdAt": "2026-11-26T18:10:10Z"
+    }
+  ]
+}

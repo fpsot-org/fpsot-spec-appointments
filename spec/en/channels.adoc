@@ -1,0 +1,108 @@
+= Channels and alternatives
+include::_fpsot-terms.adoc[]
+
+In May 2026, the Conseil d'État of France ruled on online services for residence permits.
+When such a service is mandatory, it needs help for its users and a substitute route.
+An order of 2023 already asked French prefectures for at least two ways to book, one of them not digital.
+The driving test service of the United Kingdom closed 880 business accounts in 2025 for breaching its terms.
+From spring 2026, only learners may book their own test, and a learner may change it at most twice.
+This page sets the channels, the routes that are not digital, waitlists, hoarding and cancellations by the body.
+
+== One store for every channel
+
+[[APT-090]]
+*APT-090.* Online, telephone and counter bookings MUST create the same kind of booking, with the same lifecycle.
+They MUST share one store.
+Walk-in tickets MUST share the queue model of APT-050 with check-ins.
+Each booking MUST record its channel, under APP-091.
+A staff screen MUST NOT book what the online channel refuses, unless a rule of the service type allows it.
+
+The National Health Service used the same web application for its phone line as for the public.
+One store means one slot, never two promises for the same time.
+
+[[APT-091]]
+*APT-091.* Each service type MUST offer a route to book that is not digital, under APP-093.
+A service type MAY offer only digital routes when its profile cites a law that allows it.
+During an outage of a digital channel, APP-096 applies, and the body MUST honor each booking that it already confirmed.
+
+The disability policy of Québec asks that people reach staff by telephone, in person and electronically.
+France asks for a substitute route whenever an online service becomes mandatory.
+
+[[APT-092]]
+*APT-092.* "No slot available" MUST NOT be a dead end.
+The front end MUST offer at least one way forward.
+It can be a walk-in, a waitlist, the telephone, or the date and time when new slots open.
+
+A person who meets an empty calendar then calls, comes back at random hours, or pays a reseller.
+Service Canada sends people to a center without an appointment when no slot is free.
+
+[[APT-093]]
+*APT-093.* A waitlist MUST cap the number of offers that it sends, and how often.
+The `core` default is three offers, at most one a day.
+A waitlist MUST NOT move a booking without an act of the person.
+It MUST stop at a cut-off before the booking that it would improve.
+
+RDV Service Public sends at most three offers of an earlier slot, one a day, and stops seven days before.
+The person rebooks, and nothing moves on its own.
+
+[[APT-094]]
+*APT-094.* A booking front end MUST offer the next free slots as a plain list of choices.
+It MUST accept a typed date.
+It MUST NOT need a script or a drag to choose a slot, under ACC-001.
+
+The GOV.UK design system never makes a calendar control the only way to enter a date.
+The rescheduler of the federal citizenship test worked without scripts.
+
+== Cancellations by the body
+
+[[APT-095]]
+*APT-095.* When the body cancels or moves a booking, it MUST notify the person on each channel on record.
+The notice MUST carry a coded reason.
+The body MUST offer each person rebooking ahead of new demand, by withholding slots for them until a stated time.
+The new booking MUST replace the canceled one, under APT-037.
+A cancellation or a move by the body MUST NOT count as a no-show or as a change.
+
+A staff absence or a closure is the body's choice, not the person's.
+The person keeps their place, and their count of changes stays the same.
+
+== Hoarding and resale
+
+[[APT-096]]
+*APT-096.* A service type MUST be able to cap the open bookings per person or key.
+It MUST be able to cap the changes per booking.
+It MUST be able to mark its bookings non-transferable.
+Only the subject of a non-transferable booking, or a representative on record, MAY book or change it.
+Representation follows IAM-060 to IAM-065 and APP-070 to APP-074.
+A change by the body MUST NOT count against the cap.
+
+A booking tied to the person cannot be sold.
+A representative still acts for a person who needs one.
+
+[[APT-097]]
+*APT-097.* An operator MAY cancel bookings that breach its terms, such as those of bots or resellers.
+Each such cancellation MUST carry a recorded reason and a notice to the person.
+Its bot controls MUST follow APT-065, and it MUST monitor the real people that they block.
+
+Resale appeared wherever slots were scarce and free to take, from driving tests to residence permits.
+The research found no statute in Canada, Québec or France that makes the resale of a public appointment an offense.
+
+== References
+
+=== Informative
+
+* link:https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860[Conseil d'État, décision du 5 mai 2026, n° 502860], Conseil d'État, 2026-05-05. link:https://web.archive.org/web/20261103125221/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860[Archived copy]
+* link:https://eservices.canada.ca/en/reservation/[eServiceCanada appointment booking], Service Canada, read 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Archived copy]
+* link:https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Investigation into car driving test waiting times, summary], National Audit Office, 2025-12. link:https://web.archive.org/web/20251217015146/https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Archived copy]
+* link:https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Designing a national booking service for COVID-19 vaccination appointments], GDS Services blog, 2021-07-05. link:https://web.archive.org/web/20260613030045/https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/[Archived copy]
+* link:https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services[Mise en œuvre de la politique L'accès aux documents et aux services offerts au public pour les personnes handicapées], Office des personnes handicapées du Québec, updated 2026-10-26. link:https://web.archive.org/web/20251101184009/https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services[Archived copy]
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/models/file_attente.rb[RDV Service Public, file_attente.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://design-system.service.gov.uk/patterns/dates/[Dates], GOV.UK Design System, read 2026-11-28. link:https://web.archive.org/web/20261203182802/https://design-system.service.gov.uk/patterns/dates/[Archived copy]
+* link:https://raw.githubusercontent.com/cds-snc/ircc-rescheduler/5b948eaf0a3bb21db2a1fa0c8b927b6d312f4984/README.md[Reschedule a Citizenship Test, README], Canadian Digital Service, commit 5b948ea, archived repository.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

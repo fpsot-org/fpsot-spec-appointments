@@ -1,0 +1,67 @@
+= Interfaces, transmissions et conformité
+include::_fpsot-terms.adoc[]
+
+Un organisme peut changer son moteur, ses bornes ou sa salle d’attente, et garder ses rendez-vous.
+Cette page fixe l’interface d’un service de rendez-vous et la transmission aux autres spécifications.
+Elle fixe aussi les données d’essai qui prouvent les deux.
+
+== Interfaces
+
+[[APT-100]]
+*APT-100.* Une interface DOIT créer chaque retenue, rendez-vous, report, annulation, enregistrement et résultat avec `POST`.
+Elle DOIT accepter un `Idempotency-Key` sur chacun, selon API-060.
+Une modification d’un rendez-vous DOIT porter `If-Match`, selon API-009.
+Une annulation DOIT être un nouvel état du rendez-vous, jamais un `DELETE`.
+L’interface DOIT interroger le moteur d’autorisation à chaque requête, selon IAM-050.
+
+Une annulation sous forme d’état garde son instant, son auteur et son motif.
+Un `DELETE` effacerait cette trace.
+
+== Transmissions
+
+[[APT-101]]
+*APT-101.* Un rendez-vous qui exige un paiement DOIT amorcer une demande de paiement selon FEE-040.
+Le service de rendez-vous NE DOIT PAS fixer l’état du paiement de cette demande.
+Des frais de non-présentation DOIVENT être une demande de paiement.
+Leur remboursement ou leur remise DOIT suivre FEE-060 à FEE-066.
+Une conséquence qui est une décision DOIT être un enregistrement de décision selon DEC-040.
+Un rendez-vous qui sert une demande DOIT la lier par son numéro de référence et son dossier, selon APT-038.
+
+Le moteur de frais est responsable de l’argent, et le service de décision de la décision.
+Le service de rendez-vous consigne la visite et transmet chacun d’eux.
+
+== Données d’essai
+
+[[APT-102]]
+*APT-102.* Une suite de conformité DOIT contenir le point de service et le type de service.
+Elle DOIT contenir la plage horaire, le rendez-vous et le billet.
+Elle DOIT contenir des ouvertures de salle d’attente avec leurs jetons, et des fichiers de calendrier.
+Elle DOIT aussi contenir des scénarios en anglais et en français, selon TST-020 à TST-036.
+Chaque scénario DOIT indiquer ses dates, ses fuseaux horaires et ses états.
+Un producteur DEVRAIT mettre à l’essai chaque événement contre le schéma de son type, selon TST-043.
+
+Le dossier `examples/` contient les premières données d’essai de ce genre.
+Le script `examples/test-examples.sh` vérifie que la vérification rejette des copies altérées.
+
+[[APT-103]]
+*APT-103.* Les données d’essai, les exemples et les essais DOIVENT employer seulement des données synthétiques, selon TST-050.
+Les personnes, les comptes, les numéros de référence, les billets et les clés DOIVENT être fictifs.
+Les domaines DOIVENT être ceux que les normes réservent à la documentation, et les numéros de téléphone DOIVENT être fictifs.
+
+[[APT-104]]
+*APT-104.* Un service PEUT offrir un adaptateur au bloc fonctionnel Scheduler de GovStack.
+Un tel adaptateur DOIT faire correspondre chaque exigence qu’il déclare à une règle de cette spécification.
+
+[[APT-105]]
+*APT-105.* Un service, une interface utilisateur ou une salle d’attente qui en remplace un autre DOIT réussir la même suite.
+Cela suit TST-045.
+
+Un organisme peut alors changer de fournisseur sans changer ses rendez-vous.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

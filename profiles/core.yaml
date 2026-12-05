@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Core profile of the FPSOT appointments specification (APT-010, APT-014), in the form of the class
+# AppointmentProfile of model/appointments.yaml. Released apart from the core rules (APT-011).
+# It holds no value of a law. It sets the defaults that apply when no other profile or service
+# type sets a value: no slot hold, with a re-check at confirm; a reminder about 48 hours before;
+# the short retention class of three months after the outcome; at most three waitlist notices, one
+# a day at most; a random order at the opening of a scheduled release; one open booking per person
+# or key for each service type; and no consequence for a no-show.
+# The three months come from a decision of the Conseil d'État of France on vaccination bookings,
+# used as a benchmark only (see jurisdictions/fr.yaml).
+code: core
+version: 0.1.0
+title: {en: Core profile, fr: Profil de base}
+defaults:
+  holdPolicy: none
+  reminderLeadTime: PT48H
+  retentionClass: booking-short
+  waitlistMaxNotices: 3
+  waitlistMinInterval: P1D
+  scheduledReleaseMode: random-at-opening
+  maxOpenPerPerson: 1
+  noShowConsequence: none
+retentionClasses:
+  - code: booking-short
+    period: P3M
+    appliesWhen: {en: "A booking record that serves no administrative purpose and no file with its own schedule.", fr: "Un dossier de rendez-vous qui ne sert à aucune fin administrative ni à aucun dossier qui a son propre calendrier."}

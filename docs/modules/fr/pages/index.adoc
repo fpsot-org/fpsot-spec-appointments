@@ -1,15 +1,88 @@
-= Guide
-:page-type: explanation
+= Gérer des rendez-vous selon la spécification sur les rendez-vous
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-Cette page explique la spécification aux personnes qui l’adoptent.
-Chaque page de guide a un seul type.
-C’est un tutoriel, un guide pratique, une référence ou une explication.
+Ce guide mène un organisme public d’un service à des rendez-vous conformes.
+Chaque étape cite la règle qu’elle respecte.
+Il ne constitue pas un avis juridique.
+La page des questions pour les conseillers juridiques énumère les points à régler par un juriste.
+Les fichiers de `examples/` suivent sept cas synthétiques à chaque étape.
+
+== Nommer la loi
+
+Trouvez le profil dont la loi s’applique à chaque point de service, comme `ca-federal` ou `ca-qc`, selon APT-010.
+Si aucun ne convient, rédigez-en un.
+Citez une source pour chaque règle, chaque jour férié et chaque fuseau horaire légal, selon APT-011.
+Gardez chaque calendrier, chaque règle de langue et chaque politique de non-présentation dans le profil, selon APT-012.
+Ne les mettez jamais dans le code.
+
+== Décrire les lieux et les services
+
+Donnez à chaque point de service le fuseau horaire de son propre lieu, selon APT-020.
+Nommez chaque ressource par son rôle, jamais par un membre du personnel, selon APT-021.
+Décrivez chaque type de service en données, selon APT-022 et APT-023.
+Indiquez sa durée, ses heures limites, son délai de grâce et les données qu’il recueille.
+Publiez ses niveaux de service, selon APT-024.
+Le fichier `examples/quebec-no-dst/appointments.json` montre un point de service qui ne change jamais d’heure.
+
+== Ouvrir les plages horaires
+
+Décrivez les heures d’ouverture en heure locale, et fermez chaque jour férié du calendrier, selon APT-025.
+Ne créez aucune plage horaire dans un saut ou un chevauchement de l’heure avancée, selon APT-026.
+Gardez chaque plage horaire avec son heure locale, son fuseau et son instant, selon APT-027.
+Consignez aussi la version de la base de données des fuseaux horaires.
+Vérifiez chaque rendez-vous futur quand cette version change, selon APT-028.
+
+== Prendre les rendez-vous
+
+Ne retenez aucune plage horaire par défaut, et vérifiez-la de nouveau à la confirmation, selon APT-031 et APT-034.
+Prenez toutes les ressources d’un rendez-vous en une seule étape, selon APT-032.
+Rendez chaque requête idempotente, et protégez chaque modification par une étiquette d’entité, selon APT-033.
+Gardez le numéro et l’UID de calendrier lors d’un report, selon APT-037.
+Liez la demande que sert un rendez-vous, et comptez les rendez-vous ouverts selon son numéro, selon APT-038.
+
+== Consigner le résultat
+
+Consignez chaque enregistrement à l’arrivée, selon APT-040.
+Ne laissez une personne consigner une non-présentation qu’après la fin et le délai de grâce, selon APT-041 et APT-042.
+N’appliquez une conséquence que selon une politique du profil, selon APT-043.
+Envoyez un avis avec une voie pour donner une raison, selon APT-044.
+Le fichier `examples/no-show/appointments.json` montre des frais et leur annulation.
+
+== Servir les personnes sans rendez-vous
+
+Donnez à chaque personne sans rendez-vous un billet fait d’un code de file d’attente et de trois chiffres, selon APT-051.
+Le billet ne contient aucun renseignement personnel.
+Affichez et annoncez chaque appel avec son guichet, et n’appelez personne par son nom, selon APT-053.
+Déclarez les priorités de chaque file d’attente et consignez chaque appel hors de l’ordre d’arrivée, selon APT-054 et APT-055.
+
+== Ouvrir une période achalandée
+
+Publiez la règle d’équité avant l’ouverture de la préfile, selon APT-060.
+Tirez un ordre aléatoire à l’heure d’ouverture, et consignez son condensé, selon APT-061 et APT-066.
+Signez chaque jeton d’admission, liez-le à une seule session par personne, et n’y mettez aucun renseignement personnel, selon APT-063.
+
+== Informer les personnes
+
+Confirmez chaque rendez-vous et chaque modification, selon APT-070.
+Envoyez un rappel environ 48 heures avant, avec le lieu et l’heure, mais jamais un programme sensible, selon APT-071.
+Offrez un fichier iCalendar avec un UID stable et une séquence croissante, selon APT-074 et APT-075.
+
+== Garder les autres voies ouvertes
+
+Offrez une voie qui n’est pas numérique, selon APT-091.
+Ne laissez jamais une personne devant un calendrier vide, selon APT-092.
+Quand l’organisme annule, avisez chaque personne et offrez une nouvelle réservation avant la nouvelle demande, selon APT-095.
+
+== Tester
+
+Exécutez `bash examples/test-examples.sh` après `pip install --require-hashes -r examples/requirements.txt`.
+Rédigez les scénarios en anglais et en français, selon APT-102, avec des données synthétiques seulement, selon APT-103.
 
 == Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |2026-12-05 |Première version.
 |===

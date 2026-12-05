@@ -1,8 +1,173 @@
 = FPSOT appointments specification
 include::_fpsot-terms.adoc[]
 
-Replace this page with the normative text of the specification.
-Start with the scope, then the conformance classes, then the requirements.
+This specification sets what software must record and prove when a public body books people for a time and place.
+It also covers the walk-in visit at a counter, and the virtual waiting room in front of a busy release.
+The rules cover the service point, the resource and the service type.
+They cover availability, the slot, the booking and its outcome.
+They also cover the ticket and the queue, the waiting room, the notification and the calendar export.
+Personal data and channels complete the list.
+
+The rules leave to jurisdiction profiles every value and every rule that a law sets.
+
+The research compared booking in Canada, Québec and France.
+Québec has three behaviors of legal time, and one of its regions never moves its clocks.
+France asks for at least two ways to book a residence permit, one of them not digital.
+Québec allows a fee for a missed road test, and no federal or French text read sets one.
+Yet all three need the same records.
+They need to know who booked what, when and where, in which zone, and what happened at the time.
+
+The rules therefore rest on a few parts that work under any law.
+
+* The service point: a place or a channel, with its address, its accessibility and its own time zone.
+* The slot and the booking: a local time with its zone and the instant that it gives, taken atomically.
+* The outcome: a check-in, a fulfilled visit or a no-show, which a person records after a grace period.
+* The no-show policy: data that names a legal basis, a window, an excuse path and a notice.
+* The ticket: a queue code and a daily number, with no personal data, called on a screen and aloud.
+* The waiting room: a published fairness rule, a random order at a scheduled opening, and signed tokens.
+* The calendar export: one iCalendar file per booking, with a stable UID and a growing sequence.
+
+Money belongs to the fees specification, and decisions on eligibility or priority to the decisions specification.
+Intake forms belong to the applications specification, and accounts and representation to the identity specification.
+The rules reuse the other specifications of the {abbr-fpsot-first} and redefine none of their parts.
+
+== Scope
+
+[[APT-001]]
+*APT-001.* These rules apply to software that books, serves and records appointments with a public body, in any channel.
+They also apply to the walk-in visits of a queue, and to the waiting room of a release.
+A system MUST apply these rules to each booking, ticket and queue entry that it handles.
+Staff rostering, the server side of shared calendars and invitations that calendars negotiate by email are out of scope.
+So are clinical scheduling, alert dispatchers, and builders of screens or templates without code.
+
+The specification stops at the visit.
+It records who came and when, and hands any fee, decision or file to the specification that owns it.
+The rules say "booking" for the record of one appointment, and "person" for the one whom it serves.
+
+== Roles and conformance classes
+
+[[APT-002]]
+*APT-002.* Each party that claims conformance MUST state which of these five {term-conformance-class} names it claims.
+A party can claim more than one.
+
+[cols="1,2,3",options="header"]
+|===
+|Class |Who claims it |Rules
+|`service` |A booking or queue service, which keeps service types, availability, slots, bookings and tickets |The rules of every page, except those that bind only a front end, a waiting room, a profile or an operator
+|`front-end` |A booking page, an app, a kiosk, a display board or a staff screen |APT-034, APT-053, APT-064, APT-071, APT-073, APT-085, APT-092 and APT-094
+|`waiting-room` |A service in front of a release, such as a network service of a vendor |APT-060 to APT-066 and APT-084
+|`profile` |The author of a jurisdiction profile or of a service type |APT-010 to APT-014, APT-022 to APT-024 and APT-043
+|`operator` |A {term-deploying-body} that runs appointments for its programs |APT-003, APT-024, APT-041, APT-042, APT-044, APT-057, APT-060, APT-091, APT-095 and APT-097
+|===
+
+A buyer can then ask each supplier for the class it delivers.
+A vendor of waiting rooms can claim its class without the rest of the booking service.
+
+== Legal status
+
+[[APT-003]]
+*APT-003.* A conformance claim MUST NOT state or suggest that a booking, a queue or a policy meets a law.
+Conformance shows that the software keeps the records that several laws ask for.
+Only the body, with its counsel, can say what its law asks.
+
+This specification states the practice of {abbr-fpsot}, and it is not legal advice.
+Jurisdiction facts sit in the profile files and the comparison data, never in a rule.
+Legal questions sit on the page xref:questions-for-counsel.adoc[Questions for counsel].
+A legal text that the research did not read at its source carries the mark _to be verified_.
+The research read the federal and Québec texts at their sources, and some French texts in summaries only.
+
+== Owners of the parts
+
+[[APT-004]]
+*APT-004.* An implementation MUST take each part of this table from the specification that owns it.
+It MUST NOT define its own.
+
+[cols="2,3",options="header"]
+|===
+|Part |Owner and rules
+|Instants, local times, time zones, durations, identifiers, multilingual text |Data types: DAT-004 to DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 to DAT-023, DAT-030 to DAT-034, DAT-060 to DAT-063
+|Reference numbers, receipts, representation, notifications, channels and calendars of a profile |Applications: APP-012, APP-040 to APP-046, APP-055, APP-070 to APP-074, APP-084 to APP-088, APP-090 to APP-096
+|The person and the body as parties, and the postal address |Data models: DMO-040, DMO-045
+|Accounts, representation and the check of each request |Identity: IAM-050, IAM-060 to IAM-065
+|A fee order, a refund and a remission |Fees: FEE-040 to FEE-053, FEE-060 to FEE-066
+|Decision records and legal sources |Decisions: DEC-031, DEC-040
+|Concurrency, idempotency and events |RESTful API: API-008, API-009, API-060 to API-063, API-100 to API-104
+|Business events, metrics and personal information in records |Observability: OBS-062, OBS-070 to OBS-079, OBS-090 to OBS-096
+|Seals of records |Signed records: LOG-010
+|Time limits, status messages and sign-in steps |Accessibility: ACC-001, ACC-012, ACC-024, ACC-025
+|Languages, time display and messages |Internationalization: LOC-003, LOC-012, LOC-020
+|Scenarios, conformance suites and synthetic data |Testing: TST-020 to TST-036, TST-043 to TST-045, TST-050
+|===
+
+The model in `model/appointments.yaml` imports unchanged copies of the data types, decisions, party and applications models.
+It adds only what no other specification defines, such as the slot, the ticket and the no-show policy.
+
+== Versions and conformance testing
+
+[[APT-005]]
+*APT-005.* An implementation MUST follow the versions of the outside standards that this page lists under Standards.
+It MAY follow a later version of the same standard when the parts that it uses keep their meaning.
+A calendar export must stay readable after the booking ends, and its reader must know which text applied.
+
+[[APT-006]]
+*APT-006.* A conformance suite of this specification MUST check the output of an implementation, under TST-044.
+The output is the service types, the slots, the bookings, the tickets and the queue entries.
+It also holds the tokens, the notifications, the calendar exports and the events.
+The suite MUST NOT need the source code of the implementation.
+The folders `model/`, `profiles/`, `registry/` and `examples/` hold the first fixtures.
+The script `examples/check-examples.py` checks them.
+
+== Parts
+
+The rules come in ten parts, and two informative pages follow them.
+
+* xref:profiles.adoc[Jurisdiction profiles] sets the profile files with the sources, the legal times and the defaults of each.
+* xref:services-and-availability.adoc[Services and availability] sets the service point, the resource, the service type, availability and the time zone.
+* xref:slots-and-bookings.adoc[Slots and bookings] sets the states, holds, atomic booking, reschedules and duplicates.
+* xref:outcomes.adoc[Outcomes] sets check-in, the no-show and the data of a no-show policy.
+* xref:queues-and-tickets.adoc[Queues and tickets] sets the walk-in ticket, priority, the call and the estimated wait.
+* xref:waiting-room.adoc[Waiting room] sets the fairness rule, the draw at the opening and the admission token.
+* xref:notifications-and-export.adoc[Notifications and export] sets the confirmation, the reminder, the manage link and the calendar file.
+* xref:personal-data-and-language.adoc[Personal data and language] sets the notice, retention, profiling and language.
+* xref:channels.adoc[Channels and alternatives] sets the channels, the routes that are not digital, waitlists, hoarding and body cancellations.
+* xref:conformance.adoc[Interfaces, handoffs and conformance] sets the interfaces, the handoffs and the fixtures.
+* xref:alignment.adoc[Alignment with other standards] is informative.
+It maps the model to GovStack Scheduler, FHIR, the iCalendar family, schema.org and the services of France.
+* xref:questions-for-counsel.adoc[Questions for counsel] is informative, and lists the legal points that a lawyer must settle.
+
+== Related specifications
+
+This specification builds on other {abbr-fpsot} specifications, and cites their rules by number.
+
+* The applications specification sets the reference number under APP-045 and APP-046, and the calendar of a profile under APP-055.
+It also sets representation under APP-070 to APP-074, notifications under APP-084 to APP-088 and channels under APP-090 to APP-096.
+* The data types specification sets the local time with a zone under DAT-015.
+It sets the time zone database under DAT-030 to DAT-034.
+* The identity specification sets one account per person under IAM-060, and representation under IAM-061 to IAM-065.
+* The fees specification sets the fee order under FEE-040, and refunds and remissions under FEE-060 to FEE-066.
+* The RESTful API specification sets entity tags under API-008 and API-009.
+It sets idempotency under API-060 to API-063, and events under API-100 to API-104.
+* The observability specification sets the business events under OBS-070 to OBS-079, and personal information in records under OBS-090 to OBS-096.
+* The accessibility specification sets the baseline under ACC-001, and time limits and status messages under ACC-025.
+* The decisions specification sets the decision record under DEC-040, for a decision that a booking or a no-show starts.
+* The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
+
+== Examples
+
+The folder `examples/` holds seven synthetic examples under the profiles `ca-federal` and `ca-qc`.
+Every person, number, body and program in it is fictional, except the texts of law that the profiles cite.
+
+* `passport-booking/` holds a booking tied to an application reference, its calendar files, a reschedule and a reminder.
+* `quebec-no-dst/` holds a service point east of the 63rd meridian, where clocks never move.
+It also holds the check of its bookings after a new release of the time zone database.
+* `multi-resource/` holds one booking that takes an agent, a step-free room and an interpreter of a sign language at once.
+* `walk-in-tickets/` holds the tickets of one day, through call, recall, priority, transfer and service.
+* `waiting-room/` holds a scheduled release, its fairness rule, its random draw and its signed admission tokens.
+* `body-cancellation/` holds two bookings that the body cancels, and the offer of rebooking ahead of new demand.
+* `no-show/` holds a no-show under the road-test policy of the Québec profile, and its reversal for a reasonable excuse.
+* `features/` holds the scenarios in English and in French.
+
+The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.
 
 == Conformance
 
@@ -11,35 +176,40 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-The keywords follow requirement WRT-010 of the {abbr-fpsot-first} writing specification.
+The keywords follow requirement WRT-010 of the {abbr-fpsot} writing specification.
 The French version uses the French keywords of WRT-011.
 
-== Requirements
+== Standards
 
-Give each requirement an anchor line with its ID, directly above its paragraph.
-The anchor looks like `+[[XYZ-001]]+`.
-The example below shows the form. Replace it with the first requirement.
+The rules summarize outside standards in their own words and take no text from them.
+They cite these versions.
 
-[[TPL-001]]
-*TPL-001.* A normative statement MUST use one of the {abbr-bcp-first} 14 keywords in capitals.
-The keyword gives the rule its strength.
+* Calendar files: link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], 2009-09, with link:https://www.rfc-editor.org/info/rfc7986[RFC 7986], 2016-10.
+* Cancellation and methods: link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], 2009-12, and link:https://www.rfc-editor.org/info/rfc6047[RFC 6047, iMIP], 2010-12.
+* Time zones: the link:https://www.iana.org/time-zones[time zone database], release 2026f of 2026-10-27, through DAT-030 to DAT-034.
+* Admission tokens: link:https://www.rfc-editor.org/info/rfc7515[RFC 7515, JSON Web Signature], 2015-05, and link:https://www.rfc-editor.org/info/rfc7519[RFC 7519, JSON Web Token], 2015-05.
+* Accessibility of pages: link:https://www.w3.org/TR/WCAG22/[WCAG 2.2], the W3C Recommendation dated 2024-12-12, through the accessibility specification.
+* Reference numbers, events, records and scenarios: the versions that the applications, API, signed records and testing specifications pin.
 
 == References
-
-List here each outside source that this page cites, with the same address as its link in the text.
-Each entry gives the title, publisher, version, date and an archived copy.
 
 === Normative
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, Internet Calendaring and Scheduling Core Object Specification (iCalendar)], IETF, 2009-09. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc7986[RFC 7986, New Properties for iCalendar], IETF, 2016-10. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc7986/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iCalendar Transport-Independent Interoperability Protocol (iTIP)], IETF, 2009-12. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc6047[RFC 6047, iCalendar Message-Based Interoperability Protocol (iMIP)], IETF, 2010-12. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc6047/[Archived copy]
+* link:https://www.iana.org/time-zones[Time Zone Database], IANA, release 2026f, 2026-10-27. link:https://web.archive.org/web/20261102142415/https://www.iana.org/time-zones[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc7515[RFC 7515, JSON Web Signature (JWS)], IETF, 2015-05. link:https://web.archive.org/web/20261104094906/https://www.rfc-editor.org/info/rfc7515/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc7519[RFC 7519, JSON Web Token (JWT)], IETF, 2015-05. link:https://web.archive.org/web/20261203232120/https://www.rfc-editor.org/info/rfc7519/[Archived copy]
+* link:https://www.w3.org/TR/WCAG22/[Web Content Accessibility Guidelines (WCAG) 2.2], W3C Recommendation, 2024-12-12. link:https://web.archive.org/web/20261124112015/https://www.w3.org/TR/WCAG22/[Archived copy]
 
 == Document history
-
-Add one row for each version that changes this page.
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |2026-12-05 |First version.
 |===

@@ -1,0 +1,164 @@
+= Plages horaires et rendez-vous
+include::_fpsot-terms.adoc[]
+
+Le service des visites des prisons d’Angleterre et du pays de Galles retient une plage horaire dix minutes.
+Il le fait pendant la réservation.
+RDV Service Public ne retient rien, et vérifie de nouveau la plage horaire quand la personne confirme.
+L’Ontario a compté en 2021 plus de 227 000 rendez-vous de vaccination manqués.
+Les personnes avaient réservé dans deux systèmes.
+
+Cette page fixe les états d’une plage horaire et d’un rendez-vous, et les retenues.
+Elle fixe aussi la réservation atomique, les reports et les doublons.
+
+image::../../diagrams/booking-lifecycle-fr.svg["Diagramme d’états d’un rendez-vous : une retenue devient une réservation ou prend fin; un rendez-vous peut être confirmé, enregistré, en service puis réalisé; il peut devenir une non-présentation après sa fin, que le personnel peut annuler; la personne ou l’organisme peut l’annuler; un report y met fin et un nouveau rendez-vous le remplace."]
+
+== Plages horaires
+
+[[APT-030]]
+*APT-030.* Le `state` d’une plage horaire DOIT être une de ces cinq valeurs.
+
+[cols="1,3",options="header"]
+|===
+|État |Sens
+|`free` |Personne ne la retient ni ne la réserve.
+|`held` |Une personne la retient pendant la réservation, jusqu’à la fin de sa retenue, selon APT-031.
+|`busy` |Des rendez-vous occupent sa capacité.
+|`blocked` |L’organisme la met de côté, par exemple pour une offre de nouvelle réservation prioritaire, avec un code de motif.
+|`removed` |L’organisme l’a retirée, avec un code de motif. Elle ne revient jamais.
+|===
+
+Les états correspondent aux cinq états d’un Slot de FHIR R5, comme le montre la page xref:alignment.adoc[Correspondance].
+
+[[APT-031]]
+*APT-031.* Chaque type de service DOIT déclarer s’il retient une plage horaire pendant qu’une personne réserve, selon APT-022.
+Par défaut, il n’en retient aucune, et vérifie de nouveau la plage horaire à la confirmation, selon APT-034.
+Une retenue DOIT avoir une durée déclarée.
+Elle DOIT prendre fin à son échéance, quand la personne annule ou quand la personne quitte.
+
+Une retenue est une limite de temps selon ACC-025.
+L’interface utilisateur DOIT avertir la personne avant la fin de la retenue.
+Elle DOIT permettre à la personne de prolonger la retenue.
+Cela ne vaut pas si le type de service déclare la limite essentielle et dit pourquoi.
+
+Le critère 2.2.1 des WCAG 2.2 exige un avertissement avec au moins 20 secondes pour prolonger une limite de temps.
+Une retenue qui prend fin sans un mot renvoie au début la personne qui tape lentement.
+
+[[APT-032]]
+*APT-032.* Un rendez-vous DOIT prendre en une seule étape atomique chaque ressource dont il a besoin.
+Ces ressources comprennent le personnel, la salle, l’interprète et l’équipement.
+Deux rendez-vous NE DOIVENT PAS dépasser la capacité d’une ressource sur un intervalle qui se chevauche, marges comprises.
+Un rendez-vous DOIT prendre les ressources dont ont besoin les accommodements codés de la personne, selon APT-081.
+
+Un rendez-vous qui obtient la salle et non l’interprète a échoué, même si la salle est libre.
+Une contrainte de base de données sur chaque ressource et chaque intervalle rend l’étape sûre.
+Une étape atomique qui réduit la capacité restante aussi.
+
+[[APT-033]]
+*APT-033.* Une requête pour retenir, réserver, reporter ou annuler DOIT être idempotente, selon API-060 à API-063.
+Une répétition avec la même clé DOIT rendre le même rendez-vous.
+Une modification d’un rendez-vous DOIT porter `If-Match` avec sa dernière étiquette d’entité, selon API-008 et API-009.
+
+Un double clic ou un délai expiré ne réserve alors jamais deux fois.
+Une modification du personnel et une de la personne au même moment ne peuvent pas l’emporter toutes deux.
+
+[[APT-034]]
+*APT-034.* À la confirmation, le service DOIT vérifier que chaque plage horaire et chaque ressource sont encore libres.
+Si l’une a disparu, l’interface utilisateur DOIT le dire en termes simples.
+Elle DOIT offrir les plages horaires restantes les plus proches.
+
+RDV Service Public dit que la plage horaire n’est plus disponible.
+Une erreur générique fait recommencer la personne, et engorge les lignes téléphoniques.
+
+== Rendez-vous
+
+[[APT-035]]
+*APT-035.* Chaque rendez-vous DOIT être un `Booking`, et son `state` DOIT être une de ces onze valeurs.
+
+[cols="1,3",options="header"]
+|===
+|État |Sens
+|`held` |La personne retient des plages horaires pendant la réservation, selon APT-031.
+|`booked` |Le service a réservé les plages horaires.
+|`confirmed` |La personne a confirmé, quand le type de service le demande.
+|`checked-in` |La personne est arrivée, selon APT-040.
+|`in-service` |Le personnel sert la personne.
+|`fulfilled` |La visite a eu lieu.
+|`no-show` |Le personnel, ou une règle d’enregistrement déclarée, a consigné que la personne n’est pas venue, selon APT-042.
+|`cancelled-by-person` |La personne, ou une personne qui la représente, a annulé.
+|`cancelled-by-body` |L’organisme a annulé, selon APT-095.
+|`rescheduled` |Un nouveau rendez-vous a remplacé celui-ci, selon APT-037.
+|`entered-in-error` |Le personnel l’a créé par erreur.
+|===
+
+`fulfilled`, `cancelled-by-person`, `cancelled-by-body`, `rescheduled` et `entered-in-error` sont finaux.
+`no-show` est final, sauf si une annulation de la non-présentation le change, selon APT-042.
+
+[[APT-036]]
+*APT-036.* Un rendez-vous DOIT changer d’état seulement selon les passages de ce tableau.
+Chaque passage DOIT ajouter une entrée à `stateHistory`.
+L’entrée contient l’instant, la partie qui agit selon APP-071 et un code de motif.
+Chaque annulation et chaque non-présentation DOIT porter un motif codé.
+
+[cols="1,3",options="header"]
+|===
+|De |Vers
+|Aucun |`held`, `booked`
+|`held` |`booked`, `cancelled-by-person` quand la personne quitte ou que la retenue prend fin, `entered-in-error`
+|`booked`, `confirmed` |`confirmed` depuis `booked` seulement, `checked-in`, `fulfilled`, `no-show`, `cancelled-by-person`, `cancelled-by-body`, `rescheduled`, `entered-in-error`
+|`checked-in` |`in-service`, `fulfilled`, `cancelled-by-body`, `entered-in-error`
+|`in-service` |`fulfilled`, `entered-in-error`
+|`no-show` |`fulfilled`, `cancelled-by-person`, `cancelled-by-body`, `entered-in-error`, chacun selon APT-042
+|===
+
+Des états distincts pour chaque genre d’annulation gardent les statistiques justes.
+Une annulation par l’organisme ne compte jamais contre la personne.
+
+[[APT-037]]
+*APT-037.* Un report DOIT être une seule opération explicite.
+Il fait passer l’ancien rendez-vous à `rescheduled` et crée un nouveau rendez-vous qui le nomme dans `replaces`.
+Le nouveau rendez-vous DOIT garder le numéro de référence et l’UID de calendrier de l’ancien, selon APT-039 et APT-075.
+La personne NE DOIT PAS avoir à annuler puis réserver de nouveau.
+
+La personne garde un seul numéro et une seule entrée dans son calendrier.
+Pour modifier un rendez-vous, Service Canada demande de l’annuler puis de réserver de nouveau.
+
+[[APT-038]]
+*APT-038.* Chaque type de service DOIT déclarer sa règle sur les doublons.
+Elle dit combien de rendez-vous ouverts une personne ou une clé peut avoir.
+Par défaut, une personne ou une clé a au plus un rendez-vous ouvert de chaque type de service.
+Un rendez-vous qui sert une demande DOIT porter son numéro de référence comme lien.
+Il DOIT employer ce numéro comme clé.
+Il NE DOIT PAS remplacer ce numéro par le sien.
+
+Le but d’un rendez-vous peut prendre fin ailleurs, par exemple quand sa demande est fermée.
+Le service DEVRAIT alors annuler le rendez-vous et en informer la personne.
+
+Le service français des passeports permet un seul rendez-vous actif par numéro de prédemande, dans toutes les mairies.
+Une interface de coordination entre systèmes reste informative dans cette version, à la page xref:alignment.adoc[Correspondance].
+
+[[APT-039]]
+*APT-039.* Chaque rendez-vous DOIT avoir un numéro de référence selon APP-045 et APP-046, sans préfixe.
+La page ou le message qui l’affiche DOIT dire qu’il s’agit du numéro de rendez-vous.
+Le numéro NE DOIT PAS être le billet qu’appelle un guichet, selon APT-051.
+
+Un seul format dans toute la {abbr-fpsot-first} signifie un seul analyseur et une seule série de règles de saisie.
+Un préfixe ajouterait un second format sans gain, car le contexte dit déjà ce qu’est le numéro.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/ministryofjustice/visit-scheduler/7a999b72570689efe5affd77443bad89da4ef487/src/main/resources/application.yml[Visit scheduler, application.yml], ministère de la Justice du Royaume-Uni, commit 7a999b7, 2026-11-25.
+* link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/controllers/users/rdvs_controller.rb[RDV Service Public, rdvs_controller.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
+* link:https://www.auditor.on.ca/en/content/annualreports/arreports/en22/AR_COVIDVaccination_en22.pdf[COVID-19 Vaccination Program, audit d’optimisation des ressources], Bureau de la vérificatrice générale de l’Ontario, 2022-11, section 4.2. link:https://web.archive.org/web/20260919101417/https://www.auditor.on.ca/en/content/annualreports/arreports/en22/AR_COVIDVaccination_en22.pdf[Copie archivée]
+* link:https://www.w3.org/TR/WCAG22/[Règles pour l’accessibilité des contenus Web (WCAG) 2.2], recommandation du W3C, 2024-12-12, critère 2.2.1. link:https://web.archive.org/web/20261124112015/https://www.w3.org/TR/WCAG22/[Copie archivée]
+* link:https://eservices.canada.ca/en/reservation/[Prise de rendez-vous de eServiceCanada], Service Canada, lu le 2026-11-28. link:https://web.archive.org/web/20261022172929/https://eservices.canada.ca/en/reservation/[Copie archivée]
+* link:https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Optimisation des rendez-vous en mairies, API], Agence nationale des titres sécurisés, version 8.1.0, 2026-10-29. link:https://web.archive.org/web/20260806175542/https://api-coordination.rendezvouspasseport.ants.gouv.fr/docs[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===
