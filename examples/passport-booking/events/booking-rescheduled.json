@@ -1,0 +1,17 @@
+{
+  "specversion": "1.0",
+  "id": "019c7a00-00e0-7000-8000-000000000002",
+  "source": "/v1/appointments",
+  "type": "org.fpsot.appointments.booking.changed",
+  "time": "2026-11-18T16:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019c7a00-0500-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.booking.changed.schema.json",
+  "data": {
+    "bookingId": "019c7a00-0500-7000-8000-000000000001",
+    "from": "booked",
+    "to": "rescheduled",
+    "reason": "person-asked",
+    "changedAt": "2026-11-18T16:00:00Z"
+  }
+}

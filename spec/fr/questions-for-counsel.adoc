@@ -1,0 +1,99 @@
+= Questions pour les conseillers juridiques
+include::_fpsot-terms.adoc[]
+
+Cette page est informative.
+Elle ne fixe aucune règle, et elle ne constitue pas un avis juridique.
+Elle énumère les questions juridiques que soulève cette spécification sans pouvoir y répondre.
+Un avocat doit répondre à chacune avant que la {abbr-fpsot-first} ou un organisme qui donne des rendez-vous s’y fie.
+
+La recherche a lu les textes fédéraux sur le site Web de la législation (Justice), à jour au 2026-11-12.
+Elle a lu les textes québécois sur LégisQuébec, à jour au 2026-10-15.
+Elle a lu les décisions françaises du Conseil d’État à leur source.
+Elle n’a lu la plupart des codes et arrêtés français qu’en résumé.
+Un point marqué _à vérifier_ repose sur une source secondaire, un résultat de recherche ou un résumé.
+
+== Canada, fédéral
+
+. *Fin administrative.* Prenons une simple donnée de rendez-vous.
+Sert-elle à des fins administratives selon la Loi sur la protection des renseignements personnels?
+Si oui, la durée minimale de deux ans de l’article 4 du Règlement sur la protection des renseignements personnels s’applique.
+Un ministère peut-il la détruire peu après le rendez-vous?
+La réponse change-t-elle quand une non-présentation entraîne une conséquence selon un programme?
+
+. *Un nouvel usage.* Un ministère peut-il employer l’historique des présences pour baisser une priorité ou bloquer une nouvelle réservation?
+L’article 7 de la Loi sur la protection des renseignements personnels limite l’usage aux fins de la collecte.
+Une telle règle exigerait-elle aussi l’autorité d’un programme?
+L’article 5 de la Loi canadienne sur les droits de la personne pose la question.
+
+. *Frais ou pénalité.* Des frais pour une non-présentation ou une annulation tardive ne donnent rien en retour.
+Un ministère peut-il les fixer comme frais selon la Loi sur les frais de service?
+Peut-il les fixer selon l’article 19 de la Loi sur la gestion des finances publiques?
+Ou lui faut-il un pouvoir exprès d’imposer une pénalité?
+
+. *En ligne seulement.* Une étape de réservation peut se faire en ligne seulement, avec un recours sans rendez-vous.
+Respecte-t-elle l’article 5 de la Loi canadienne sur les droits de la personne et la Loi canadienne sur l’accessibilité?
+Ou une voie téléphonique est-elle un accommodement requis, sauf contrainte excessive?
+
+. *Langue.* Prenons l’écran, le distributeur de billets ou le rappel d’un bureau qui n’est pas désigné bilingue.
+Les articles 27 et 28 de la Loi sur les langues officielles s’y appliquent-ils?
+L’article 11 de son règlement sur les communications s’y applique-t-il?
+La directive de 2012 sur les langues officielles reste-t-elle l’instrument en vigueur après les modifications de 2023?
+
+== Québec
+
+[start=6]
+. *Pouvoir de fixer des frais.* Un organisme peut-il fixer des frais de non-présentation par règlement seulement?
+L’article 83.8 de la Loi sur l’administration financière donne un pouvoir général.
+Ou lui faut-il une disposition sectorielle, comme l’article 624 du Code de la sécurité routière?
+Des frais pour une modification tardive, sans texte réglementaire, sont-ils légaux?
+
+. *Profilage.* Prenons un compte des non-présentations, ou un indicateur de fiabilité.
+Est-ce du profilage selon l’article 65.0.1 de la loi sur l’accès?
+Si oui, il doit rester désactivé par défaut, et la personne l’active.
+
+. *Langue orale.* Prenons l’accueil à l’enregistrement, ou un appel par haut-parleur.
+Est-ce une communication orale selon l’article 13.2 de la Charte de la langue française?
+Le personnel peut-il passer à l’anglais sur demande avant de vérifier l’admissibilité selon l’article 22.2?
+
+. *Affichage.* Les écrans de file et les écrans de borne sont-ils de l’affichage selon l’article 22 de la Charte?
+Le règlement sur la langue de l’Administration les régit-il?
+Ou sont-ils des écrits selon l’article 13.2?
+
+. *Hébergement.* Une salle d’attente virtuelle fonctionne sur un réseau hors du Québec, et ne traite qu’une adresse et un jeton.
+Exige-t-elle une évaluation et une entente écrite selon l’article 70.1 de la loi sur l’accès?
+
+. *Visites sans rendez-vous.* L’article 2 de la loi sur son ministère protège le choix du mode de livraison.
+Il vise Services Québec.
+Cet article crée-t-il un droit de réserver en personne ou de se présenter sans rendez-vous?
+La politique de 2006 sur l’accès pour les personnes handicapées en crée-t-elle un?
+Lie-t-elle un autre organisme?
+
+== Les deux
+
+[start=12]
+. *Quelle heure lie.* Une confirmation affiche une heure locale.
+L’appareil de la personne peut se trouver dans un autre fuseau.
+Quelle heure lie l’organisme et la personne?
+L’article 29 de la Loi d’interprétation fédérale lit les heures comme l’heure normale.
+Touche-t-il l’heure d’un rendez-vous, ou seulement les échéances fixées par la loi?
+
+. *Excuse raisonnable.* Quel avis et quelle voie d’excuse une règle de non-présentation doit-elle prévoir pour respecter l’équité procédurale?
+L’article 13.2 de la Loi sur la citoyenneté offre un modèle.
+L’article 6 de la Loi sur la justice administrative du Québec en offre un autre.
+
+== France, à titre de comparaison
+
+[start=14]
+. *Revente et arrêté de 2023.* Un texte de 2025 ou de 2026 a-t-il créé une infraction de revente de rendez-vous?
+L’article R431-2 du code sur les étrangers fixe comment réserver pour un titre de séjour.
+Un arrêté du 1er août 2023 le fait aussi.
+Quel est leur statut après la décision n° 502860 du Conseil d’État?
+Les deux textes sont _à vérifier_.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

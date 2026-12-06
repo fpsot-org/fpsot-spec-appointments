@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.ticket.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT appointments event data (APT-077). The data holds identifiers, codes and instants only, never a party id, a reference number, a ticket code, a name, an address or a contact. A consumer reads the record by its id. The CloudEvents attributes follow API-101, and the subject is the id of the ticket.",
+  "title": "org.fpsot.appointments.ticket.changed",
+  "description": "A ticket moved to another state (APT-050, APT-056, APT-077).",
+  "type": "object",
+  "required": [
+    "ticketId",
+    "servicePointId",
+    "queueCode",
+    "from",
+    "to",
+    "changedAt"
+  ],
+  "properties": {
+    "ticketId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The ticket (APT-050)."
+    },
+    "servicePointId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The service point (APT-020)."
+    },
+    "queueCode": {
+      "type": "string",
+      "pattern": "^[A-HJ-NP-Z]{1,2}$",
+      "description": "The queue (APT-052)."
+    },
+    "from": {
+      "type": "string",
+      "enum": [
+        "issued",
+        "waiting",
+        "called",
+        "serving",
+        "on-hold",
+        "served",
+        "no-show",
+        "cancelled",
+        "transferred",
+        "expired"
+      ],
+      "description": "The previous state (APT-050)."
+    },
+    "to": {
+      "type": "string",
+      "enum": [
+        "issued",
+        "waiting",
+        "called",
+        "serving",
+        "on-hold",
+        "served",
+        "no-show",
+        "cancelled",
+        "transferred",
+        "expired"
+      ],
+      "description": "The new state (APT-050)."
+    },
+    "ruleApplied": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The rule that served the ticket out of arrival order (APT-055)."
+    },
+    "changedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When the ticket moved (APT-050)."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# Légifrance refuses automated readers. The research read decisions of the Conseil d'État and
+# parliamentary answers at their sources; the codes and orders they cite are to be verified.
+# France has no normative profile in this release. This file is informational and not legal advice.
+code: FR
+name: {en: France, fr: France}
+rows:
+  - id: APT-091
+    text: {en: "A mandatory online service needs help for its users and a substitute route. For residence permits, an order of 2023, to be verified, asks for at least two ways to book, one of them not digital.", fr: "Un téléservice obligatoire exige un accompagnement et une solution de substitution. Pour les titres de séjour, un arrêté de 2023, à vérifier, exige au moins deux modes de prise de rendez-vous, dont un non numérique."}
+    status: stricter
+    source: {title: "Conseil d'État, décision du 5 mai 2026, n° 502860", date: "2026-05-05", url: "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860", archive: "https://web.archive.org/web/20261103125221/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-05/502860"}
+    last_checked: "2026-11-28"
+  - id: APT-082
+    text: {en: "The Conseil d'État declined to stop vaccination bookings on a private platform that deleted booking data three months after the appointment at the latest.", fr: "Le Conseil d’État a refusé de suspendre la prise de rendez-vous de vaccination sur une plateforme privée qui supprimait les données au plus tard trois mois après le rendez-vous."}
+    status: same
+    source: {title: "Conseil d'État, ordonnance du 12 mars 2021, n° 450163", date: "2021-03-12", url: "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163", archive: "https://web.archive.org/web/20260514162555/https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-03-12/450163"}
+    last_checked: "2026-11-28"
+  - id: APT-043
+    text: {en: "No no-show fee or deposit was found. The appointment service of the prefectures sends a text reminder 48 hours before, to reduce missed appointments.", fr: "Aucuns frais de non-présentation ni dépôt n’ont été trouvés. Le service de rendez-vous des préfectures envoie un rappel par texto 48 heures avant, pour réduire les rendez-vous non honorés."}
+    status: same
+    source: {title: "Assemblée nationale, question écrite n° 10195, réponse du ministère de l'Intérieur", date: "2026", url: "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10195", archive: "https://web.archive.org/web/20260220115447/https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10195"}
+    last_checked: "2026-11-28"

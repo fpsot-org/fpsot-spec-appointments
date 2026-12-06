@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.time-zone.revalidated.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT appointments event data (APT-077). The data holds identifiers, codes and instants only, never a party id, a reference number, a ticket code, a name, an address or a contact. A consumer reads the record by its id. The CloudEvents attributes follow API-101, and the subject is the id of the re-validation.",
+  "title": "org.fpsot.appointments.time-zone.revalidated",
+  "description": "A service checked its future bookings after a new release of the time zone database (APT-028, APT-077).",
+  "type": "object",
+  "required": [
+    "revalidationId",
+    "fromRelease",
+    "toRelease",
+    "checked",
+    "changed",
+    "revalidatedAt"
+  ],
+  "properties": {
+    "revalidationId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The re-validation (APT-028)."
+    },
+    "fromRelease": {
+      "type": "string",
+      "pattern": "^[0-9]{4}[a-z]$",
+      "description": "APT-028."
+    },
+    "toRelease": {
+      "type": "string",
+      "pattern": "^[0-9]{4}[a-z]$",
+      "description": "APT-028."
+    },
+    "checked": {
+      "type": "integer",
+      "description": "How many future bookings it checked (APT-028)."
+    },
+    "changed": {
+      "type": "integer",
+      "description": "How many changed instant (APT-028)."
+    },
+    "revalidatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "APT-028."
+    }
+  },
+  "additionalProperties": false
+}

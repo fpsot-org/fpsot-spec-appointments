@@ -1,15 +1,92 @@
-= Guide
-:page-type: explanation
+= Run appointments under the appointments specification
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-This page explains the specification for the people who adopt it.
-Each guide page has one type.
-It is a tutorial, a how-to guide, a reference or an explanation.
+This guide takes a public body from one service to conforming appointments.
+Each step cites the rule that it meets.
+It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
+The files in `examples/` follow eight synthetic cases through every step.
+
+== Name the law
+
+Find the profile whose law applies to each service point, such as `ca-federal` or `ca-qc`, under APT-010.
+If none fits, write one.
+Cite a source for each rule, each holiday and each legal time zone, under APT-011.
+Keep every calendar, language rule and no-show policy in the profile, never in code, under APT-012.
+
+== Describe the places and the services
+
+Give each service point the time zone of its own place, under APT-020.
+Give it a public name that names no program.
+
+Name each resource by its role, never by a staff member, under APT-021.
+Write each service type as data, under APT-022 and APT-023.
+State its duration, its cut-offs, its grace period and the data that it collects.
+Publish its service levels, under APT-024.
+The file `examples/quebec-no-dst/appointments.json` shows a service point that never moves its clocks.
+
+== Open the slots
+
+Write the opening hours in local time, and close on every holiday of the calendar, under APT-025.
+List the closure days of the body as exceptions when its profile marks the calendar incomplete.
+Create no slot in a gap or an overlap of daylight time, under APT-026.
+Store each slot with its local time, its zone and its instant, under APT-027.
+Record the release of the time zone database too.
+Check every future booking when that release changes, under APT-028.
+
+== Take bookings
+
+Hold no slot by default, and check it again at confirm, under APT-031 and APT-034.
+Take every resource of a booking in one step, under APT-032.
+Make each request idempotent, and guard each change with an entity tag, under APT-033.
+Keep the reference and the calendar UID across a reschedule, under APT-037.
+Link the application that a booking serves, and count open bookings by its reference, under APT-038.
+
+== Record the outcome
+
+Record each check-in, under APT-040.
+Let a person record a no-show only after the end and the grace period, under APT-041 and APT-042.
+Apply a consequence only under a policy of the profile, under APT-043.
+Write the excuse terms of the program in the service type.
+
+Let a person decide each consequence, and send a notice with a path to give a reason, under APT-044.
+Wait for the excuse deadline before a block or an abandonment, under APT-045.
+The file `examples/no-show/appointments.json` shows a fee and its reversal.
+
+== Serve walk-ins
+
+Give each walk-in a ticket of a queue code and three digits, with no personal data, under APT-051.
+Show and announce each call with its counter, and call nobody by name, under APT-053.
+Declare the priorities of each queue and record each call out of order, under APT-054 and APT-055.
+
+== Open a busy release
+
+Publish the fairness rule before the pre-queue opens, under APT-060.
+Draw a random order at the opening, and record its digest, under APT-061 and APT-066.
+Sign each admission token, bind it to one session per person, and keep personal data out of it, under APT-063.
+
+== Tell people
+
+Confirm each booking and each change, under APT-070.
+Remind about 48 hours before, with the public name of the place and the time, under APT-071.
+Never name a sensitive program.
+Offer an iCalendar file with a stable UID and a growing sequence, under APT-074 and APT-075.
+Link it to the manage page, never to the secret manage link, under APT-073.
+
+== Keep other routes open
+
+Offer a route that is not digital, and never leave a person at an empty calendar, under APT-091 and APT-092.
+When the body cancels, notify each person and offer rebooking ahead of new demand, under APT-095.
+
+== Test
+
+Run `bash examples/test-examples.sh` after `pip install --require-hashes -r examples/requirements.txt`.
+Write scenarios in English and in French, under APT-102, with synthetic data only, under APT-103.
 
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |2026-12-05 |First version.
 |===

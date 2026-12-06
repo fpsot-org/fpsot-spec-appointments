@@ -1,0 +1,63 @@
+= Interfaces, handoffs and conformance
+include::_fpsot-terms.adoc[]
+
+A body may change its engine, its kiosks or its waiting room, and keep its bookings.
+This page sets the interface of a booking service and the handoff to other specifications.
+It also sets the fixtures that prove both.
+
+== Interfaces
+
+[[APT-100]]
+*APT-100.* An interface MUST create each hold, booking, reschedule, cancellation, check-in and outcome with `POST`.
+It MUST accept an `Idempotency-Key` on each, under API-060.
+A change to a booking MUST carry `If-Match`, under API-009 as APT-033 extends it to these `POST` operations.
+A cancellation MUST be a new state of the booking, never a `DELETE`.
+The interface MUST ask the authorization engine on every request, under IAM-050.
+
+A cancellation as a state keeps its instant, its actor and its reason.
+A `DELETE` would erase that trace.
+
+== Handoffs
+
+[[APT-101]]
+*APT-101.* A booking that needs a payment MUST start a fee order under FEE-040.
+The booking service MUST NOT set the payment status of that order.
+A fee of a no-show MUST be a fee order, and its refund or remission MUST follow FEE-060 to FEE-066.
+A consequence that is a decision MUST be a decision record under DEC-040.
+A booking that serves an application MUST link it by its reference and its file, under APT-038.
+
+The fee engine owns the money, and the decision service owns the decision.
+The booking service records the visit and hands each of them over.
+
+== Fixtures
+
+[[APT-102]]
+*APT-102.* A conformance suite MUST hold the service point, the service type, the slot, the booking and the ticket.
+It MUST hold waiting-room releases with their tokens, and calendar files.
+It MUST also hold scenarios in English and in French, under TST-020 to TST-036.
+Each scenario MUST state its dates, its zones and its states.
+A producer SHOULD test each event against the schema of its type, under TST-043.
+
+The folder `examples/` holds the first such fixtures, and `examples/test-examples.sh` checks that the check rejects broken copies.
+
+[[APT-103]]
+*APT-103.* Fixtures, examples and tests MUST use synthetic data only, under TST-050.
+Persons, accounts, references, tickets and keys MUST be fictional.
+Domains MUST be those that standards reserve for documentation, and telephone numbers MUST be fictional.
+
+[[APT-104]]
+*APT-104.* A service MAY offer an adapter to the Scheduler building block of GovStack.
+Such an adapter MUST map each requirement that it claims to a rule of this specification.
+
+[[APT-105]]
+*APT-105.* A service, a front end or a waiting room that replaces another MUST pass the same suite, under TST-045.
+
+A body can then change its supplier without a change to its bookings.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

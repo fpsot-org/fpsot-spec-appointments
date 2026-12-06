@@ -1,12 +1,41 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
-# This example row compares requirement TPL-001. Replace it with the rows of this specification.
-# Add one file per jurisdiction, such as ca.yaml or ca/qc.yaml, only when a source exists.
+# The international column draws on HL7 FHIR, the GovStack Scheduler, the booking service of the
+# National Health Service of England, RDV Service Public and the waiting rooms of vendors, which bind
+# no Canadian body. This file is informational and not legal advice.
 topics:
-  keywords: {en: Requirement keywords, fr: Mots clés des exigences}
+  time: {en: Time zones, fr: Fuseaux horaires}
+  no-show: {en: No-shows, fr: Non-présentations}
+  channels: {en: Channels, fr: Canaux}
+  personal-data: {en: Personal data, fr: Renseignements personnels}
+  waiting-room: {en: Waiting rooms, fr: Salles d’attente virtuelles}
 rows:
-  - id: TPL-001
-    topic: keywords
-    requirement: {en: Use the BCP 14 keywords., fr: Utiliser les mots clés du BCP 14.}
-    international: {en: "BCP 14 defines MUST, SHOULD and MAY. Only the capital forms carry that meaning.", fr: "Le BCP 14 définit MUST, SHOULD et MAY. Seules les majuscules ont ce sens."}
-    international_source: {title: "RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (BCP 14)", version: "BCP 14", date: "2017-05", url: "https://www.rfc-editor.org/info/rfc8174", archive: "https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/"}
-    fpsot: {en: "Keywords in capitals, with a fixed French mapping.", fr: "Mots clés en majuscules, avec une correspondance française fixe."}
+  - id: APT-020
+    topic: time
+    requirement: {en: "Give each service point the IANA time zone of its own place, never one zone for a whole jurisdiction.", fr: "Donner à chaque point de service le fuseau horaire IANA de son propre lieu, jamais un seul fuseau pour toute une administration."}
+    international: {en: "FHIR R5 gives a recurring appointment an IANA time zone, since an offset cannot express a weekly time across daylight time.", fr: "FHIR R5 donne à un rendez-vous récurrent un fuseau horaire IANA, car un décalage ne peut exprimer une heure hebdomadaire au fil de l’heure avancée."}
+    international_source: {title: "Appointment, HL7 FHIR R5", version: "5.0.0", date: "2023-03-26", url: "https://hl7.org/fhir/R5/appointment.html", archive: "https://web.archive.org/web/20261204043839/https://hl7.org/fhir/R5/appointment.html"}
+    fpsot: {en: "One zone per service point; slots and bookings keep the local time, the zone and the instant, with the release of the time zone database.", fr: "Un fuseau par point de service; les plages horaires et les rendez-vous gardent l’heure locale, le fuseau et l’instant, avec la version de la base de données des fuseaux horaires."}
+  - id: APT-043
+    topic: no-show
+    requirement: {en: "Rest any consequence of a no-show on a policy with a legal basis, a cancellation window, an excuse path and a notice.", fr: "Fonder toute conséquence d’une non-présentation sur une politique qui a un fondement juridique, un délai d’annulation, une voie d’excuse et un avis."}
+    international: {en: "The GovStack Scheduler marks a participant as a no-show when no attendance arrives by a deadline, and models no consequence.", fr: "Le GovStack Scheduler marque un participant comme absent quand aucune présence n’arrive avant une échéance, et ne modélise aucune conséquence."}
+    international_source: {title: "GovStack Scheduler Building Block, functional requirements, repository commit 8bec9e9", version: "1.0.1", date: "2023-09-12", url: "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/6-functional-requirements.md", archive: "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-scheduler/8bec9e911a22b882dbb2f51e2caacead74918457/spec/6-functional-requirements.md"}
+    fpsot: {en: "No consequence by default; a no-show is an event that a person records after the grace period, and any consequence follows a policy of the profile.", fr: "Aucune conséquence par défaut; une non-présentation est un événement qu’une personne consigne après le délai de grâce, et toute conséquence suit une politique du profil."}
+  - id: APT-091
+    topic: channels
+    requirement: {en: "Offer a route to book that is not digital, into the same store of bookings.", fr: "Offrir une voie de réservation qui n’est pas numérique, dans le même registre de rendez-vous."}
+    international: {en: "The national booking service for COVID-19 vaccination in England served its telephone line with the same web application as the public.", fr: "Le service national de réservation de la vaccination contre la COVID-19 en Angleterre servait sa ligne téléphonique avec la même application Web que le public."}
+    international_source: {title: "Designing a national booking service for COVID-19 vaccination appointments, GDS Services blog", date: "2021-07-05", url: "https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/", archive: "https://web.archive.org/web/20260613030045/https://services.blog.gov.uk/2021/07/05/designing-a-national-booking-service-for-covid-19-vaccination-appointments/"}
+    fpsot: {en: "Every service type offers a route that is not digital, unless its profile cites a law that allows digital only.", fr: "Chaque type de service offre une voie qui n’est pas numérique, sauf si son profil cite une loi qui permet le seul numérique."}
+  - id: APT-082
+    topic: personal-data
+    requirement: {en: "Keep booking records in a short retention class by default, and in a longer one only for an administrative purpose or a file with its own schedule.", fr: "Garder les dossiers de rendez-vous dans une catégorie de conservation courte par défaut, et dans une plus longue seulement pour une fin administrative ou un dossier qui a son propre calendrier."}
+    international: {en: "RDV Service Public destroys each appointment two years after its start.", fr: "RDV Service Public détruit chaque rendez-vous deux ans après son début."}
+    international_source: {title: "RDV Service Public, cron_job.rb, commit 1a37a5f", date: "2026-11-22", url: "https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/jobs/cron_job.rb", archive: "https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/jobs/cron_job.rb"}
+    fpsot: {en: "Three months after the outcome by default, with longer classes from the profile.", fr: "Trois mois après le résultat par défaut, avec des catégories plus longues tirées du profil."}
+  - id: APT-061
+    topic: waiting-room
+    requirement: {en: "At a scheduled release, give a random position to each person who waits at the opening, and publish the rule before.", fr: "Lors d’une ouverture planifiée, donner une position aléatoire à chaque personne qui attend à l’heure d’ouverture, et publier la règle avant."}
+    international: {en: "Vendors of waiting rooms offer a pre-queue that they randomize at the start of a scheduled event, and first come, first served for surges.", fr: "Les fournisseurs de salles d’attente virtuelles offrent une préfile qu’ils rendent aléatoire au début d’un événement planifié, et le premier arrivé, premier servi pour les pointes."}
+    international_source: {title: "Queueing methods, Cloudflare Waiting Room", date: "2026-04-16", url: "https://developers.cloudflare.com/waiting-room/reference/queueing-methods/", archive: "https://web.archive.org/web/20261007042052/https://developers.cloudflare.com/waiting-room/reference/queueing-methods/"}
+    fpsot: {en: "A random order at a scheduled opening, a published fairness rule, admission by rate, and signed tokens without personal data.", fr: "Un ordre aléatoire à une ouverture planifiée, une règle d’équité publiée, une admission selon un débit et des jetons signés sans renseignement personnel."}

@@ -1,0 +1,120 @@
+= Waiting room
+include::_fpsot-terms.adoc[]
+
+When Parks Canada opens its busiest reservation launches, everyone who waits at the opening time gets a random place.
+Queue-it argues that first come, first served at a set time turns into a race of milliseconds that bots win.
+
+The archived waiting room of a cloud vendor signs a token for each visitor that it admits.
+The token lives one hour by default.
+In the United Kingdom, resellers ran bots to book driving tests.
+They sold them for up to £500 against a fee of £62.
+This page sets the waiting room in front of a scheduled release of slots.
+
+== Fairness rule
+
+[[APT-060]]
+*APT-060.* A service type MUST declare whether its scheduled releases go through a waiting room.
+Each such release MUST be a `WaitingRoomRelease`, with its opening, its pre-queue and its fairness rule.
+The operator MUST publish the fairness rule before the pre-queue opens.
+The rule MUST state the opening time and when the pre-queue opens.
+It MUST state how the waiting room draws the order, its admission rate and each lifetime.
+
+People who know the rule in advance can plan their morning.
+Nobody can claim later that the rule changed for them.
+
+== Order at the opening
+
+[[APT-061]]
+*APT-061.* For a scheduled release, the waiting room MUST open a pre-queue before the opening.
+At the opening, it MUST give each person in the pre-queue a random position.
+People who arrive after the opening MUST follow, in arrival order.
+
+The waiting room MUST bind each entry to a keyed pseudonym when the entry joins.
+It MUST derive the pseudonym from the account or the key under APT-038 of the booking session.
+The draw MUST hold at most one entry for each pseudonym.
+Before the draw, the waiting room MUST refuse a later entry with the same pseudonym, or merge it.
+
+The waiting room MUST NOT admit a scheduled release first come, first served.
+It MAY admit steady traffic outside a scheduled release first come, first served.
+
+A random order at the opening removes the speed advantage of bots and fast connections.
+One entry for each pseudonym removes the advantage of many entries.
+A bot that opens a thousand of them still gets one draw.
+APT-063 then limits the sessions.
+
+[[APT-062]]
+*APT-062.* The waiting room MUST admit people at a declared rate per minute, in the order of their positions.
+It MUST also cap the number of active sessions, as a guard.
+
+A steady rate gives an honest estimate of the wait.
+A cap alone stalls when people leave a session open.
+
+== Admission token
+
+[[APT-063]]
+*APT-063.* Each admission MUST be a signed token that expires, such as a JSON Web Token.
+The token MUST bind its release, its queue entry and its own id.
+It MUST NOT hold personal data.
+The booking service MUST verify each token, not only the front page.
+A token MUST open at most one booking session for one person or key while the release is open.
+The waiting room MUST keep that person or key as a keyed pseudonym only, under OBS-093.
+
+A token that opens any number of sessions lets one bot fill a release.
+A pseudonym can count sessions without telling the waiting room who the person is.
+
+== Queue page
+
+[[APT-064]]
+*APT-064.* The queue page MUST show the position or the estimated wait as a status message, under ACC-025.
+It MUST NOT move the focus when it updates.
+It MUST keep the place of the person while the tab is out of focus or the device sleeps.
+The place lasts until the position lifetime ends.
+It MUST state the lifetime of a position and of a token before the person joins.
+It MUST show a proof that the person joined, such as the time of arrival.
+
+In 2022, the Defender of Rights of France reported that booking modules of prefectures gave no proof of a connection.
+People who could not get an appointment then had nothing to show a judge.
+
+== Bot checks
+
+[[APT-065]]
+*APT-065.* A waiting room MUST NOT rely on a puzzle alone to keep bots out.
+A challenge that a person must solve MUST offer an alternative that needs no puzzle.
+The operator MUST monitor how many real people its bot controls block.
+
+A bot check before booking is not a sign-in step, yet it follows the same idea as ACC-024.
+A person never has to solve a puzzle to get through.
+
+The anti-bot measures of the driving test service of the United Kingdom sometimes blocked real people.
+Its national audit office found that anti-bot software worked at first, then lost ground.
+
+== Record of the draw
+
+[[APT-066]]
+*APT-066.* At the opening, the waiting room MUST draw the order of the pre-queue from a cryptographic random source.
+It MUST record the drawn order of the queue entries, and its SHA-256 digest.
+It SHOULD seal that record under LOG-010.
+
+An auditor can then check that the order did not change after the draw.
+
+== References
+
+=== Informative
+
+* link:https://parks.canada.ca/voyage-travel/reserve/instructions[Reservation instructions], Parks Canada, modified 2026-11-25. link:https://web.archive.org/web/20260720000408/https://parks.canada.ca/voyage-travel/reserve/instructions[Archived copy]
+* link:https://queue-it.com/blog/first-in-first-out-randomization/[First-in-first-out versus randomization], Queue-it, updated 2025-11-10. link:https://web.archive.org/web/20260614013942/https://queue-it.com/blog/first-in-first-out-randomization/[Archived copy]
+* link:https://queue-it.com/blog/rate-based-queuing/[Rate-based queuing], Queue-it, updated 2025-11-10. link:https://web.archive.org/web/20260718001454/https://queue-it.com/blog/rate-based-queuing/[Archived copy]
+* link:https://raw.githubusercontent.com/aws-solutions/virtual-waiting-room-on-aws/e43fb92d5d7d58248161c5c69ea7381e5bb3c727/docs/software-architecture.md[Virtual Waiting Room on AWS, software architecture], Amazon Web Services, commit e43fb92, archived repository.
+* link:https://developers.cloudflare.com/waiting-room/reference/queueing-methods/[Queueing methods], Cloudflare Waiting Room, updated 2026-04-16. link:https://web.archive.org/web/20261007042052/https://developers.cloudflare.com/waiting-room/reference/queueing-methods/[Archived copy]
+* link:https://www.vie-publique.fr/files/rapport/pdf/283832.pdf[Dématérialisation des services publics : trois ans après], Défenseur des droits, 2022-02, section 8.1. link:https://web.archive.org/web/20240617074119/https://www.vie-publique.fr/files/rapport/pdf/283832.pdf[Archived copy]
+* link:https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Investigation into car driving test waiting times, summary], National Audit Office, 2025-12. link:https://web.archive.org/web/20251217015146/https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Archived copy]
+* link:https://despatch.blog.gov.uk/2023/06/29/how-were-dealing-with-bots-and-the-reselling-of-driving-tests[How we're dealing with bots and the reselling of driving tests], Driver and Vehicle Standards Agency, 2023-06-29. link:https://web.archive.org/web/20261031091713/https://despatch.blog.gov.uk/2023/06/29/how-were-dealing-with-bots-and-the-reselling-of-driving-tests/[Archived copy]
+* link:https://www.rfc-editor.org/info/rfc7519[RFC 7519, JSON Web Token (JWT)], IETF, 2015-05. link:https://web.archive.org/web/20261203232120/https://www.rfc-editor.org/info/rfc7519/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

@@ -1,8 +1,199 @@
 = Spécification FPSOT sur les rendez-vous
 include::_fpsot-terms.adoc[]
 
-Remplacez cette page par le texte normatif de la spécification.
-Commencez par la portée, puis les classes de conformité, puis les exigences.
+Cette spécification fixe ce qu’un logiciel doit consigner et prouver quand un organisme public donne des rendez-vous.
+Elle vise aussi la visite sans rendez-vous à un guichet, et la salle d’attente virtuelle devant une ouverture très demandée.
+Les règles visent le point de service, la ressource et le type de service.
+Elles visent la disponibilité, la plage horaire, le rendez-vous et son résultat.
+Elles visent aussi le billet et la file d’attente, la salle d’attente, l’avis et l’exportation de calendrier.
+Les renseignements personnels et les canaux complètent la liste.
+
+Les règles laissent aux profils juridictionnels chaque valeur et chaque règle qu’une loi fixe.
+
+La recherche a comparé la prise de rendez-vous au Canada, au Québec et en France.
+Le Québec a trois régimes d’heure légale, et une de ses régions ne change jamais l’heure.
+La France exige au moins deux façons de prendre rendez-vous pour un titre de séjour, dont une non numérique.
+L’arrêté qui les exige est _à vérifier_.
+
+Le Québec permet des frais pour un examen pratique manqué, et aucun texte fédéral ou français lu n’en fixe.
+Les trois ont pourtant besoin des mêmes données.
+Ils veulent savoir qui a réservé quoi, quand, où, dans quel fuseau, et ce qui s’est passé.
+
+Les règles reposent donc sur quelques éléments qui fonctionnent sous toute loi.
+
+* Le point de service : un lieu ou un canal, avec son adresse, son accessibilité et son propre fuseau horaire.
+* La plage horaire et le rendez-vous : une heure locale avec son fuseau et l’instant qu’elle donne, pris de façon atomique.
+* Le résultat : un enregistrement, une visite faite ou une non-présentation, que consigne une personne après un délai de grâce.
+* La politique de non-présentation : des données qui nomment une base légale, un délai, une voie d’excuse et un avis.
+* Le billet : un code de file et un numéro quotidien, sans renseignement personnel, appelé à l’écran et à voix haute.
+* La salle d’attente : une règle d’équité publiée, un ordre aléatoire à une ouverture planifiée, et des jetons signés.
+* L’exportation de calendrier : un fichier iCalendar par rendez-vous, avec un UID stable et une séquence qui croît.
+
+L’argent relève de la spécification sur les frais.
+Les décisions sur l’admissibilité ou la priorité relèvent de la spécification sur les décisions.
+Les formulaires de demande relèvent de la spécification sur les demandes.
+Les comptes et la représentation relèvent de la spécification sur l’identité.
+Les règles réutilisent les autres spécifications de la {abbr-fpsot-first} et n’en redéfinissent aucun élément.
+
+== Portée
+
+[[APT-001]]
+*APT-001.* Ces règles visent les logiciels qui réservent, servent et consignent les rendez-vous avec un organisme public, par tout canal.
+Elles visent aussi les visites sans rendez-vous d’une file d’attente, et la salle d’attente d’une ouverture.
+Un système DOIT appliquer ces règles à chaque rendez-vous, billet et entrée de file qu’il traite.
+La gestion des horaires du personnel est hors de portée.
+Le côté serveur des calendriers partagés et les invitations que les calendriers négocient par courriel le sont aussi.
+La planification clinique, les répartiteurs d’alertes et les générateurs d’écrans sans code le sont aussi.
+
+La spécification s’arrête à la visite.
+Elle consigne qui est venu et quand.
+Elle remet tous frais, toute décision ou tout dossier à la spécification qui en est responsable.
+Les règles disent « rendez-vous » pour la donnée d’un rendez-vous, et « personne » pour celle qu’il sert.
+
+== Rôles et classes de conformité
+
+[[APT-002]]
+*APT-002.* Chaque partie qui déclare sa conformité DOIT indiquer chaque {term-conformance-class} qu’elle déclare, parmi les cinq de ce tableau.
+Une partie peut en déclarer plus d’une.
+
+[cols="1,2,3",options="header"]
+|===
+|Classe |Qui la déclare |Règles
+|`service` |Un service de rendez-vous ou de file d’attente, qui garde les types de service, les disponibilités, les plages horaires, les rendez-vous et les billets |Les règles de chaque page, sauf celles qui ne visent qu’une interface utilisateur, une salle d’attente, un profil ou un exploitant
+|`front-end` |Une page de réservation, une application, une borne, un tableau d’affichage ou un écran du personnel |APT-031, APT-034, APT-053, APT-064, APT-071, APT-073, APT-080, APT-081, APT-084, APT-085, APT-090, APT-092 et APT-094
+|`waiting-room` |Un service placé devant une ouverture, comme un service réseau d’un fournisseur |APT-060 à APT-066 et APT-084
+|`profile` |L’auteur d’un profil juridictionnel ou d’un type de service |APT-010 à APT-014, APT-022 à APT-024 et APT-043
+|`operator` |Un {term-deploying-body} qui gère les rendez-vous de ses programmes |APT-003, APT-024, APT-041, APT-042, APT-044, APT-045, APT-057, APT-060, APT-065, APT-091, APT-095 et APT-097
+|===
+
+Une règle de plusieurs classes lie chaque classe pour les phrases qui nomment ce que fait cette classe.
+Une règle énumérée pour une autre classe lie quand même la classe `service` pour ses phrases sur le service.
+
+Un acheteur peut alors demander à chaque fournisseur la classe qu’il livre.
+Un fournisseur de salles d’attente peut déclarer sa classe sans le reste du service de rendez-vous.
+
+== Statut juridique
+
+[[APT-003]]
+*APT-003.* Une déclaration de conformité NE DOIT PAS affirmer qu’un rendez-vous, une file ou une politique respecte une loi.
+Elle NE DOIT PAS non plus le laisser entendre.
+La conformité montre que le logiciel garde les données que plusieurs lois exigent.
+Seul l’organisme, avec ses conseillers juridiques, peut dire ce que sa loi exige.
+
+Cette spécification énonce la pratique de la {abbr-fpsot}, et elle ne constitue pas un avis juridique.
+Les faits propres à chaque administration figurent dans les fichiers de profil et les données comparatives, jamais dans une règle.
+Les questions juridiques figurent à la page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques].
+Un texte juridique que la recherche n’a pas lu à sa source porte la mention _à vérifier_.
+La recherche a lu les textes fédéraux et québécois à leur source, et certains textes français en résumé seulement.
+
+== Responsables des éléments
+
+[[APT-004]]
+*APT-004.* Une mise en œuvre DOIT prendre chaque élément de ce tableau de la spécification qui en est responsable.
+Elle NE DOIT PAS définir le sien.
+
+[cols="2,3",options="header"]
+|===
+|Élément |Responsable et règles
+|Instants, heures locales, fuseaux horaires, durées, identifiants, texte multilingue |Types de données : DAT-004 à DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 à DAT-023, DAT-030 à DAT-034, DAT-060 à DAT-063
+|Numéros de référence, constats de réception, représentation, avis, canaux et calendriers d’un profil |Demandes : APP-012, APP-040 à APP-046, APP-055, APP-070 à APP-074, APP-084 à APP-088, APP-090 à APP-096
+|La personne et l’organisme comme parties, et l’adresse postale |Modèles de données : DMO-040, DMO-045
+|Comptes, représentation et vérification de chaque requête |Identité : IAM-050, IAM-060 à IAM-065
+|Une demande de paiement, un remboursement et une remise |Frais : FEE-040 à FEE-053, FEE-060 à FEE-066
+|Enregistrements de décision et sources juridiques |Décisions : DEC-031, DEC-040
+|Concurrence, idempotence et événements |API REST : API-008, API-009, API-060 à API-063, API-100 à API-104
+|Événements d’affaires, mesures et renseignements personnels dans les journaux |Observabilité : OBS-062, OBS-070 à OBS-079, OBS-090 à OBS-096
+|Cachets des données |Données signées : LOG-010
+|Limites de temps, messages d’état et étapes de connexion |Accessibilité : ACC-001, ACC-012, ACC-024, ACC-025
+|Langues, affichage de l’heure et messages |Internationalisation : LOC-003, LOC-012, LOC-020
+|Scénarios, suites de conformité et données synthétiques |Essais : TST-020 à TST-036, TST-043 à TST-045, TST-050
+|===
+
+Le modèle de `model/appointments.yaml` importe des copies inchangées de quatre modèles.
+Ce sont ceux des types de données, des décisions, des parties et des demandes.
+Il n’ajoute que ce qu’aucune autre spécification ne définit, comme la plage horaire, le billet et la politique de non-présentation.
+
+== Versions et essais de conformité
+
+[[APT-005]]
+*APT-005.* Une mise en œuvre DOIT suivre les versions des normes externes que cette page énumère sous Normes.
+Elle PEUT suivre une version ultérieure de la même norme quand les éléments qu’elle emploie gardent leur sens.
+Une exportation de calendrier doit rester lisible après la fin du rendez-vous, et son lecteur doit savoir quel texte s’appliquait.
+
+[[APT-006]]
+*APT-006.* Une suite de conformité de cette spécification DOIT vérifier la sortie d’une mise en œuvre, selon TST-044.
+La sortie comprend les types de service, les plages horaires, les rendez-vous, les billets et les entrées de file.
+Elle comprend aussi les jetons, les avis, les exportations de calendrier et les événements.
+La suite NE DOIT PAS avoir besoin du code source de la mise en œuvre.
+Les dossiers `model/`, `profiles/`, `registry/` et `examples/` contiennent les premières données d’essai.
+Le script `examples/check-examples.py` les vérifie.
+
+== Parties
+
+Les règles forment dix parties, suivies de deux pages informatives.
+
+* xref:profiles.adoc[Profils juridictionnels] fixe les fichiers de profil, avec les sources, les heures légales et les valeurs par défaut de chacun.
+* xref:services-and-availability.adoc[Services et disponibilités] fixe le point de service, la ressource, le type de service, la disponibilité et le fuseau horaire.
+* xref:slots-and-bookings.adoc[Plages horaires et rendez-vous] fixe les états, les retenues, la réservation atomique, les reports et les doublons.
+* xref:outcomes.adoc[Résultats] fixe l’enregistrement, la non-présentation et les données d’une politique de non-présentation.
+* xref:queues-and-tickets.adoc[Files d’attente et billets] fixe le billet sans rendez-vous, la priorité, l’appel et l’attente estimée.
+* xref:waiting-room.adoc[Salle d’attente] fixe la règle d’équité, le tirage à l’ouverture et le jeton d’admission.
+* xref:notifications-and-export.adoc[Avis et exportation] fixe la confirmation, le rappel, le lien de gestion et le fichier de calendrier.
+* xref:personal-data-and-language.adoc[Renseignements personnels et langue] fixe l’avis, la conservation, le profilage et la langue.
+* xref:channels.adoc[Canaux et solutions de rechange] fixe les canaux, les voies non numériques, les listes d’attente et l’accaparement.
+Elle fixe aussi les annulations par l’organisme.
+* xref:conformance.adoc[Interfaces, transmissions et conformité] fixe les interfaces, les transmissions et les données d’essai.
+* xref:alignment.adoc[Correspondance avec d’autres normes] est informative.
+Elle établit la correspondance avec GovStack Scheduler, FHIR, la famille iCalendar, schema.org et les services de la France.
+* xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] est informative, et énumère les points juridiques qu’un avocat doit régler.
+
+== Spécifications liées
+
+Cette spécification s’appuie sur d’autres spécifications de la {abbr-fpsot}, et cite leurs règles par numéro.
+
+* La spécification sur les demandes fixe le numéro de référence selon APP-045 et APP-046.
+Elle fixe le calendrier d’un profil selon APP-055, et la représentation selon APP-070 à APP-074.
+Elle fixe aussi les avis selon APP-084 à APP-088 et les canaux selon APP-090 à APP-096.
+* La spécification sur les types de données fixe l’heure locale avec un fuseau selon DAT-015.
+Elle fixe la base de données des fuseaux horaires selon DAT-030 à DAT-034.
+* La spécification sur l’identité fixe un compte par personne selon IAM-060, et la représentation selon IAM-061 à IAM-065.
+* La spécification sur les frais fixe la demande de paiement selon FEE-040.
+Elle fixe les remboursements et remises selon FEE-060 à FEE-066.
+* La spécification sur les API REST fixe les étiquettes d’entité selon API-008 et API-009.
+Elle fixe l’idempotence selon API-060 à API-063, et les événements selon API-100 à API-104.
+* La spécification sur l’observabilité fixe les événements d’affaires selon OBS-070 à OBS-079.
+Elle fixe les renseignements personnels dans les journaux selon OBS-090 à OBS-096.
+* La spécification sur l’accessibilité fixe la base selon ACC-001, et les limites de temps et messages d’état selon ACC-025.
+* La spécification sur les décisions fixe l’enregistrement de décision selon DEC-040.
+Il sert à une décision que déclenche un rendez-vous ou une non-présentation.
+* La spécification sur le nommage fixe les noms des champs, des événements et des codes, selon NAM-010, NAM-050 et NAM-060.
+
+Cette version cite ces versions des autres spécifications.
+
+* Demandes v0.1.1, types de données v0.1.2, décisions v0.2.0 et modèles de données v0.1.1.
+Elle importe leurs modèles.
+* Rédaction v0.2.12, nommage v0.5.2 et documentation v0.3.1.
+Elle suit leurs règles.
+
+== Exemples
+
+Le dossier `examples/` contient huit exemples synthétiques sous les profils `ca-federal` et `ca-qc`.
+Chaque personne, numéro, organisme et programme qu’il contient est fictif, sauf les textes de loi que citent les profils.
+
+* `passport-booking/` contient un rendez-vous lié au numéro d’une demande, ses fichiers de calendrier, un report et un rappel.
+* `quebec-no-dst/` contient un point de service à l’est du 63e méridien, où l’heure ne change jamais.
+Il contient aussi la vérification de ses rendez-vous après une nouvelle version de la base de données des fuseaux horaires.
+* `multi-resource/` contient un rendez-vous qui prend à la fois un agent, une salle sans marche et un interprète.
+L’interprète traduit en langue des signes.
+Il contient aussi une séance de groupe, dont l’unique plage horaire prend un agent et une salle pour deux rendez-vous.
+* `walk-in-tickets/` contient les billets d’une journée, à travers l’appel, le rappel, la priorité, le transfert et le service.
+* `waiting-room/` contient une ouverture planifiée, sa règle d’équité, son tirage aléatoire et ses jetons d’admission signés.
+* `body-cancellation/` contient deux rendez-vous que l’organisme annule, et l’offre d’une nouvelle réservation avant la nouvelle demande.
+* `no-show/` contient une non-présentation selon la politique d’examen pratique du profil québécois.
+Il contient aussi sa levée pour une excuse raisonnable.
+* `features/` contient les scénarios en anglais et en français.
+
+Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.
 
 == Conformité
 
@@ -11,35 +202,41 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-Les mots clés suivent l'exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot-first}.
-La version française emploie les mots clés français de l'exigence WRT-011.
+Les mots clés suivent l’exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot}.
+La version française emploie les mots clés français de l’exigence WRT-011.
 
-== Exigences
+== Normes
 
-Donnez à chaque exigence une ancre avec son identifiant, juste au-dessus de son paragraphe.
-L'ancre ressemble à `+[[XYZ-001]]+`.
-L'exemple ci-dessous montre la forme. Remplacez-le par la première exigence.
+Les règles résument les normes externes dans leurs propres mots et n’en reprennent aucun texte.
+Elles citent ces versions.
 
-[[TPL-001]]
-*TPL-001.* Un énoncé normatif DOIT employer un des mots clés du {abbr-bcp-first} 14, en majuscules.
-Le mot clé donne sa force à la règle.
+* Fichiers de calendrier : link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, iCalendar], 2009-09, avec link:https://www.rfc-editor.org/info/rfc7986[RFC 7986], 2016-10.
+* Annulation et méthodes : link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iTIP], 2009-12, et link:https://www.rfc-editor.org/info/rfc6047[RFC 6047, iMIP], 2010-12.
+* Fuseaux horaires : la link:https://www.iana.org/time-zones[base de données des fuseaux horaires], version 2026f du 2026-10-27, selon DAT-030 à DAT-034.
+* Jetons d’admission : link:https://www.rfc-editor.org/info/rfc7515[RFC 7515, JSON Web Signature], 2015-05, et link:https://www.rfc-editor.org/info/rfc7519[RFC 7519, JSON Web Token], 2015-05.
+* Accessibilité des pages : les link:https://www.w3.org/TR/WCAG22/[WCAG 2.2], recommandation du W3C du 2024-12-12, selon la spécification sur l’accessibilité.
+* Numéros de référence, événements, données et scénarios : les versions que fixent d’autres spécifications.
+Ce sont celles sur les demandes, les API, les données signées et les essais.
 
 == Références
-
-Donnez ici chaque source externe que cite cette page, avec la même adresse que son lien dans le texte.
-Chaque entrée donne le titre, l'éditeur, la version, la date et une copie archivée.
 
 === Références normatives
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5545[RFC 5545, Internet Calendaring and Scheduling Core Object Specification (iCalendar)], IETF, 2009-09. link:https://web.archive.org/web/20261205013001/https://www.rfc-editor.org/info/rfc5545/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc7986[RFC 7986, New Properties for iCalendar], IETF, 2016-10. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc7986/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc5546[RFC 5546, iCalendar Transport-Independent Interoperability Protocol (iTIP)], IETF, 2009-12. link:https://web.archive.org/web/20261112232933/https://www.rfc-editor.org/info/rfc5546/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc6047[RFC 6047, iCalendar Message-Based Interoperability Protocol (iMIP)], IETF, 2010-12. link:https://web.archive.org/web/20261112232931/https://www.rfc-editor.org/info/rfc6047/[Copie archivée]
+* link:https://www.iana.org/time-zones[Time Zone Database], IANA, version 2026f, 2026-10-27. link:https://web.archive.org/web/20261102142415/https://www.iana.org/time-zones[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc7515[RFC 7515, JSON Web Signature (JWS)], IETF, 2015-05. link:https://web.archive.org/web/20261104094906/https://www.rfc-editor.org/info/rfc7515/[Copie archivée]
+* link:https://www.rfc-editor.org/info/rfc7519[RFC 7519, JSON Web Token (JWT)], IETF, 2015-05. link:https://web.archive.org/web/20261203232120/https://www.rfc-editor.org/info/rfc7519/[Copie archivée]
+* link:https://www.w3.org/TR/WCAG22/[Règles pour l’accessibilité des contenus Web (WCAG) 2.2], recommandation du W3C, 2024-12-12. link:https://web.archive.org/web/20261124112015/https://www.w3.org/TR/WCAG22/[Copie archivée]
 
 == Historique du document
-
-Ajoutez une ligne pour chaque version qui modifie cette page.
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |2026-12-05 |Première version.
 |===

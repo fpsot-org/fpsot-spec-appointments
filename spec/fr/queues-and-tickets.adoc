@@ -1,0 +1,132 @@
+= Files d’attente et billets
+include::_fpsot-terms.adoc[]
+
+Service BC numérote chaque billet avec une lettre et un compte depuis minuit, heure locale.
+NovoSGA, un système de file d’attente libre du Brésil, complète ce compte à trois chiffres.
+Il appelle chaque billet à l’écran et à voix haute.
+Après quelques appels prioritaires de suite, il appelle l’attente la plus longue, pour que personne ne soit oublié.
+Service BC peut appeler les personnes par leur nom sur ses écrans d’affichage.
+Il échange ainsi la confidentialité contre la reconnaissance.
+
+Cette page fixe le billet sans rendez-vous, la file d’attente, l’appel et l’attente publiée.
+
+image::../../diagrams/ticket-lifecycle-fr.svg["Diagramme d’états d’un billet : il est émis et attend; il est appelé, et peut l’être de nouveau; il est servi à un guichet, mis en attente ou transféré à une autre file; il finit servi, annulé, expiré ou en non-présentation après son dernier appel. Le diagramme est simplifié, et le tableau d’APT-050 énumère chaque passage."]
+
+== Billets
+
+[[APT-050]]
+*APT-050.* Chaque visite sans rendez-vous et chaque enregistrement qui entre dans une file DOIT être un `Ticket`.
+Son `state` DOIT être un de `issued`, `waiting`, `called`, `serving`, `on-hold`, `served`, `no-show`, `cancelled`, `transferred` ou `expired`.
+Un billet DOIT changer d’état seulement selon les passages de ce tableau, et garder chaque passage dans son historique.
+
+[cols="1,3",options="header"]
+|===
+|De |Vers
+|Aucun |`issued`
+|`issued` |`waiting`, `cancelled`
+|`waiting` |`called`, `cancelled`, `expired`, `transferred`
+|`called` |`called` de nouveau, `serving`, `waiting`, `on-hold`, `no-show`, `cancelled`
+|`serving` |`on-hold`, `served`, `transferred`
+|`on-hold` |`called`, `waiting`, `serving`, `cancelled`, `expired`
+|`no-show` |`waiting`, quand la personne revient
+|===
+
+Chaque file DOIT déclarer combien de fois elle rappelle un billet avant une non-présentation.
+La non-présentation d’un billet NE DOIT PAS mener à une conséquence au-delà de la fin de cette visite.
+
+[[APT-051]]
+*APT-051.* Un billet DOIT porter le code de sa file et trois chiffres, comme `B041`.
+Son numéro DOIT être unique pour un point de service, une file et un jour local.
+Le compte DOIT recommencer à minuit, heure locale, dans le fuseau du point de service.
+Un billet NE DOIT PAS contenir de renseignement personnel ni ouvrir quoi que ce soit en ligne.
+Le billet NE DOIT PAS être le numéro de référence d’un rendez-vous, selon APT-039.
+Son code est un code d’affichage, et non un identifiant, et son `id` reste un identifiant selon DAT-061 à DAT-063.
+
+Un numéro sur un billet remplace le nom d’une personne dans une salle publique.
+Sa portée est une salle pour une journée, et il n’a donc pas besoin de caractère de contrôle.
+
+[[APT-052]]
+*APT-052.* Chaque file DOIT être une `Queue` de son point de service.
+Elle DOIT avoir un code tiré d’un ensemble publié, et un nom dans chaque langue.
+Un code de file DOIT être une ou deux lettres majuscules, sans I ni O.
+Un profil PEUT restreindre les codes que les annonces disent à voix haute.
+Un appel DOIT dire par défaut le nom de la file et le numéro, comme « Passeports, 41 ».
+
+Chaque file DOIT déclarer si elle sert un type de service sensible selon APT-023.
+Un appel d’une telle file NE DOIT PAS dire le nom de la file.
+Il dit seulement le guichet et le numéro, comme « Guichet 3, numéro 41 ».
+
+B, D, E, G, P, T et V se confondent à l’oral en anglais.
+Certaines lettres se confondent aussi en français.
+Un nom et un numéro entendus ensemble se confondent moins.
+Pourtant, « Services en dépendances, 41 », dit à voix haute, apprend à toute la salle pourquoi la personne est venue.
+
+== Appels
+
+[[APT-053]]
+*APT-053.* Un appel DOIT afficher le billet et le guichet à l’écran.
+Il DOIT les annoncer à voix haute au même moment.
+L’écran NE DOIT PAS montrer l’état par la couleur seulement, selon ACC-012.
+Un écran qui montre les appels à une personne DOIT annoncer chaque appel par un message d’état, selon ACC-025.
+Le personnel NE DOIT PAS appeler une personne par son nom à voix haute, sauf si elle le demande.
+
+Une personne sourde lit l’appel et une personne aveugle l’entend.
+Un nom dit à voix haute dans une salle publique révèle aux autres qui est là.
+
+== Priorité et ordre
+
+[[APT-054]]
+*APT-054.* Chaque file DOIT déclarer ses catégories prioritaires, tirées des catégories prioritaires de ses profils.
+Elle DOIT déclarer comment elle alterne les arrivées avec rendez-vous et sans rendez-vous.
+Elle peut servir d’abord les arrivées avec rendez-vous dans un délai de grâce, ou suivre une proportion fixe.
+Elle peut aussi employer des guichets distincts, ou suivre l’ordre d’arrivée.
+Elle DOIT déclarer une règle contre l’attente indéfinie.
+Après un nombre déclaré d’appels hors de l’ordre d’arrivée, l’appel suivant prend l’attente la plus longue.
+
+Le handicap, la grossesse, l’âge et l’urgence sont des exemples de catégories prioritaires qu’une loi ou une politique peut fixer.
+La recherche n’a trouvé aucune règle publiée sur le partage d’une file entre visiteurs avec et sans rendez-vous.
+Chaque file indique donc la sienne.
+
+[[APT-055]]
+*APT-055.* Un appel hors de l’ordre d’arrivée DOIT consigner la règle qu’il a appliquée.
+Un transfert à une autre file DOIT créer un nouveau billet qui nomme l’ancien.
+Il DOIT garder l’historique des deux.
+Un nouvel appel du même billet DOIT compter comme un appel.
+
+La trace de chaque règle appliquée montre que les priorités de l’organisme fonctionnent.
+Elle montre aussi qu’elles ne laissent personne attendre indéfiniment.
+
+[[APT-056]]
+*APT-056.* Chaque passage d’un billet DOIT être un événement d’affaires selon OBS-070.
+Son objet principal est le billet, selon OBS-079.
+Les temps d’attente et de service DOIVENT venir de ces événements, jamais de champs que le personnel saisit en plus.
+Une mesure des attentes NE DOIT PAS contenir l’identifiant d’un billet, d’un rendez-vous ou d’une personne, selon OBS-062.
+Une exportation pour l’exploration de processus DOIT employer des pseudonymes à clé, selon OBS-093.
+
+L’historique des passages contient déjà quand une personne est arrivée, a attendu, a été appelée et est partie.
+
+[[APT-057]]
+*APT-057.* Un service qui publie une attente estimée DOIT indiquer comment il la calcule.
+Il DOIT indiquer quand il l’a mise à jour.
+
+Le bureau national de vérification du Royaume-Uni a examiné l’attente publiée pour les examens de conduite.
+Il a constaté que le chiffre mesurait la première semaine qui avait des plages horaires libres.
+Ce chiffre ne disait pas combien de temps les personnes attendaient.
+Service Canada publie depuis janvier 2025 les attentes estimées en personne de tous ses centres.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/bcgov/queue-management/ce51cc6606124e4ec6d040adfc97c3a9031170b0/api/app/resources/theq/service_requests_list.py[The Q, service_requests_list.py], gouvernement de la Colombie-Britannique, commit ce51cc6, 2026-11-04.
+* link:https://raw.githubusercontent.com/novosga/novosga/ac8c911cb696f8285ee65558be02e2faf0ce3fce/src/Service/TicketPrioritySwapService.php[NovoSGA, TicketPrioritySwapService.php], NovoSGA, commit ac8c911, 2026-10-23.
+* link:https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Investigation into car driving test waiting times, résumé], National Audit Office, 2025-12. link:https://web.archive.org/web/20251217015146/https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Copie archivée]
+* link:https://www.canada.ca/en/employment-social-development/news/2025/03/backgrounder-latest-improvements-to-the-passport-program.html[Document d’information : dernières améliorations au Programme de passeport], Emploi et Développement social Canada, 2025-03-07. link:https://web.archive.org/web/20250421154850/https://www.canada.ca/en/employment-social-development/news/2025/03/backgrounder-latest-improvements-to-the-passport-program.html[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-05 |Première version.
+|===

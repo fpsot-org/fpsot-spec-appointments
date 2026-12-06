@@ -1,0 +1,259 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-000000000004",
+      "code": "example-service-centre-maple",
+      "name": {
+        "en": "Example Service Centre, Maple Street",
+        "fr": "Centre de services Exemple, rue Maple"
+      },
+      "publicName": {
+        "en": "Example Service Centre",
+        "fr": "Centre de services Exemple"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "timeZone": "America/Toronto",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-000000000004",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "100",
+        "street": "Maple Example Street",
+        "locality": "Toronto",
+        "region": "ON",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -79.3832,
+          43.6532
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "counter",
+        "telephone",
+        "digital"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "queues": [
+    {
+      "code": "B",
+      "version": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "name": {
+        "en": "General services",
+        "fr": "Services généraux"
+      },
+      "sensitive": false,
+      "announcesQueueName": true,
+      "priorityClasses": [
+        "accommodation"
+      ],
+      "interleaveRule": "booked-first-within-grace",
+      "bookedGraceWindow": "PT10M",
+      "antiStarvationAfter": 3,
+      "recallLimit": 2,
+      "estimatedWait": {
+        "minutes": 25,
+        "method": "people-ahead-times-mean-service-time",
+        "updatedAt": "2026-11-20T14:00:00Z",
+        "publishedUri": "https://services.example.org/wait-times"
+      }
+    },
+    {
+      "code": "P",
+      "version": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "name": {
+        "en": "Passport pick-up",
+        "fr": "Remise de passeports"
+      },
+      "sensitive": true,
+      "announcesQueueName": false,
+      "interleaveRule": "arrival-order",
+      "antiStarvationAfter": 3,
+      "recallLimit": 1
+    }
+  ],
+  "tickets": [
+    {
+      "id": "019c7a00-0600-7000-8000-000000000001",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "queueCode": "B",
+      "number": 41,
+      "code": "B041",
+      "serviceDay": "2026-11-20",
+      "issuedAt": "2026-11-20T14:02:00Z",
+      "issuedBy": "kiosk",
+      "transferredTo": "019c7a00-0600-7000-8000-000000000002",
+      "language": "en",
+      "state": "transferred",
+      "history": [
+        {
+          "state": "issued",
+          "at": "2026-11-20T14:02:00Z"
+        },
+        {
+          "state": "waiting",
+          "at": "2026-11-20T14:02:00Z"
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:10:00Z",
+          "counter": "3",
+          "announced": true
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:12:00Z",
+          "counter": "3",
+          "announced": true
+        },
+        {
+          "state": "serving",
+          "at": "2026-11-20T14:13:00Z",
+          "counter": "3"
+        },
+        {
+          "state": "transferred",
+          "at": "2026-11-20T14:25:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019c7a00-0600-7000-8000-000000000002",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "queueCode": "P",
+      "number": 12,
+      "code": "P012",
+      "serviceDay": "2026-11-20",
+      "issuedAt": "2026-11-20T14:25:00Z",
+      "issuedBy": "staff",
+      "transferredFrom": "019c7a00-0600-7000-8000-000000000001",
+      "language": "en",
+      "state": "served",
+      "history": [
+        {
+          "state": "issued",
+          "at": "2026-11-20T14:25:00Z"
+        },
+        {
+          "state": "waiting",
+          "at": "2026-11-20T14:25:00Z"
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:31:00Z",
+          "counter": "5",
+          "announced": true
+        },
+        {
+          "state": "serving",
+          "at": "2026-11-20T14:32:00Z",
+          "counter": "5"
+        },
+        {
+          "state": "served",
+          "at": "2026-11-20T14:40:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019c7a00-0600-7000-8000-000000000003",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "queueCode": "B",
+      "number": 42,
+      "code": "B042",
+      "serviceDay": "2026-11-20",
+      "issuedAt": "2026-11-20T14:05:00Z",
+      "issuedBy": "kiosk",
+      "priorityClass": "accommodation",
+      "language": "fr",
+      "state": "served",
+      "history": [
+        {
+          "state": "issued",
+          "at": "2026-11-20T14:05:00Z"
+        },
+        {
+          "state": "waiting",
+          "at": "2026-11-20T14:05:00Z"
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:08:00Z",
+          "counter": "2",
+          "announced": true,
+          "ruleApplied": "priority-accommodation"
+        },
+        {
+          "state": "serving",
+          "at": "2026-11-20T14:09:00Z",
+          "counter": "2"
+        },
+        {
+          "state": "served",
+          "at": "2026-11-20T14:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019c7a00-0600-7000-8000-000000000004",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000004",
+      "queueCode": "B",
+      "number": 43,
+      "code": "B043",
+      "serviceDay": "2026-11-20",
+      "issuedAt": "2026-11-20T14:06:00Z",
+      "issuedBy": "kiosk",
+      "language": "en",
+      "state": "no-show",
+      "history": [
+        {
+          "state": "issued",
+          "at": "2026-11-20T14:06:00Z"
+        },
+        {
+          "state": "waiting",
+          "at": "2026-11-20T14:06:00Z"
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:15:00Z",
+          "counter": "4",
+          "announced": true
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:17:00Z",
+          "counter": "4",
+          "announced": true
+        },
+        {
+          "state": "called",
+          "at": "2026-11-20T14:19:00Z",
+          "counter": "4",
+          "announced": true
+        },
+        {
+          "state": "no-show",
+          "at": "2026-11-20T14:21:00Z"
+        }
+      ]
+    }
+  ]
+}

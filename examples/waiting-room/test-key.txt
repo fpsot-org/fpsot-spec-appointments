@@ -1,0 +1,3 @@
+# Synthetic test key of the waiting-room example (APT-063). It signs the example tokens only.
+# Never use it, or any key published in a repository, in production.
+43920b86029339ffeb3564e5d4a20d017a7f05e9174a9226d199865386bca690

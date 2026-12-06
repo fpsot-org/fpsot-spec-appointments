@@ -1,33 +1,41 @@
-= FPSOT specification template
+= FPSOT appointments specification
 
-This repository is the starting point for an FPSOT specification.
-Create a new repository from it, then replace this text.
-
-== Start a specification
-
-. Set `SPEC_PREFIX` in `.github/workflows/ci.yml` to the three-letter prefix of the requirement IDs.
-. Replace the titles in `spec/`, `docs/antora.yml`, `publiccode.yml`, `AGENTS.md`, `NOTICE` and `skill/SKILL.md`.
-. Replace the example requirement TPL-001 and the example row in `jurisdictions/baseline.yaml`.
-. List each spec page in `spec/<lang>/book.adoc`. The glossary stays the last include.
-
-Each page ends with a document history.
-Each guide page sets `:page-type:` to tutorial, how-to, reference or explanation.
-Write abbreviations and defined terms as `{abbr-…}` and `{term-…}` from the term base of `fpsot-spec-writing`.
-Write English in US spelling.
-Each page that cites outside sources ends with a References section, right before its document history.
-Each code block names its language, such as `[source,text]` or `[source,plantuml]`.
-The continuous integration writes `_fpsot-terms.adoc`, the glossaries and the comparison pages. Git ignores them.
+Rules for software that books people with a public body for a time and a place, in any channel, and that serves walk-in visits and virtual waiting rooms.
+Each service point has the time zone of its own place, and each slot and booking keeps its local time, its zone and its instant.
+A booking takes every resource it needs in one step, and a reschedule keeps its reference and its calendar entry.
+A person records a no-show after a grace period, and any consequence follows a no-show policy of a jurisdiction profile.
+A walk-in ticket is a queue code and three digits, with no personal data, shown and announced with its counter.
+A scheduled release through a waiting room draws a random order at the opening, under a fairness rule published before.
+Reminders name a place and a time, never a sensitive program, and each booking exports as an iCalendar file.
+Money belongs to the fees specification, decisions to the decisions specification, and every legal value to a jurisdiction profile.
+Version 0.1 is a draft.
 
 == Implement this spec
 
 Read the normative text in `spec/en/` or `spec/fr/`.
-Each requirement has an ID, such as `XYZ-001`.
-Check your implementation against every requirement.
+Each requirement has an ID from `APT-001` to `APT-105`.
+
+* State your conformance classes, and never claim that a booking, a queue or a policy meets a law (APT-001 to APT-006).
+* Take every calendar, legal time zone, language rule and no-show policy from a jurisdiction profile (APT-010 to APT-014). The profiles are data files in `profiles/`.
+* Describe service points, resources, service types and availability as data, and store each time with its zone and its instant (APT-020 to APT-029).
+* Keep the slot and booking states, take resources atomically, re-check at confirm, and reschedule in one operation (APT-030 to APT-039).
+* Record check-ins and outcomes, let a person record a no-show, and apply consequences only under a policy (APT-040 to APT-044).
+* Issue and call walk-in tickets without personal data, with declared priorities and published waits (APT-050 to APT-057).
+* Run waiting rooms with a published fairness rule, a random draw at the opening and signed tokens (APT-060 to APT-066).
+* Send confirmations and reminders, give manage links that open one booking, and export iCalendar files (APT-070 to APT-077).
+* Limit personal data, keep it for its class, leave profiling off, and carry the chosen language (APT-080 to APT-085).
+* Feed every channel into one store, keep a route that is not digital, and offer priority rebooking after a cancellation by the body (APT-090 to APT-097).
+* Offer interfaces that never delete a booking, hand off to fees and decisions, and test on synthetic fixtures (APT-100 to APT-105).
+* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.
 
 == Adopt this spec
 
-Read the guides in `docs/modules/en/pages/` or `docs/modules/fr/pages/`.
-They explain what the spec gives your organization and how to require it.
+Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
+It takes one service through every step, with eight synthetic cases as examples.
+A request for proposals can require a service, a front end, a waiting room, a profile or an operator to meet the conformance classes of APT-002.
+The comparison data in `jurisdictions/` shows how Canada, Québec and France handle the same topics.
+The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.
+This specification is not legal advice.
 
 == Layout
 
@@ -36,10 +44,22 @@ They explain what the spec gives your organization and how to require it.
 | Folder | Content
 
 | `spec/`
-| Normative text, in English and French. `book.adoc` joins the pages into one book.
+| Normative text, in English and French. `book.adoc` joins the pages into one book, published as PDF with each release.
 
 | `docs/`
 | Guides, in the Antora folder layout.
+
+| `model/`
+| The LinkML model of appointments, and unchanged copies of the data types, decisions, party and applications models.
+
+| `profiles/`
+| The jurisdiction profiles, each released apart from the core rules.
+
+| `registry/`
+| The JSON Schemas of the data of each event type.
+
+| `examples/`
+| Synthetic service points, service types, slots, bookings, tickets, waiting-room releases, tokens, notifications, calendar files and events, with their check, its test and scenarios in English and French.
 
 | `skill/`
 | The agent skill: a short summary that cites requirement IDs.
@@ -48,10 +68,10 @@ They explain what the spec gives your organization and how to require it.
 | Machine-checkable rules.
 
 | `diagrams/`
-| PlantUML sources and their rendered SVG files.
+| PlantUML sources and their rendered SVG files, such as the lifecycle of a booking and of a ticket.
 
 | `jurisdictions/`
-| Comparison data per jurisdiction. `baseline.yaml` lists the compared requirements.
+| Comparison data: how each government handles the same topics.
 |===
 
 == License

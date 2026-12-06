@@ -1,0 +1,127 @@
+= Queues and tickets
+include::_fpsot-terms.adoc[]
+
+The queue system of Service BC numbers each ticket with a letter and a count since local midnight.
+NovoSGA, an open source queue system of Brazil, pads that count to three digits.
+It calls each ticket on a screen and aloud.
+After a few priority calls in a row, it calls the longest wait next, so that nobody starves.
+Service BC can call people by name on its display boards, which trades privacy for recognition.
+This page sets the walk-in ticket, the queue, the call and the published wait.
+
+image::../../diagrams/ticket-lifecycle-en.svg["State diagram of a ticket: it is issued and waits; it is called, and can be called again; it is served at a counter, put on hold, or transferred to another queue; it ends served, canceled, expired or as a no-show after its last call. The diagram is simplified, and the table of APT-050 lists every move."]
+
+== Tickets
+
+[[APT-050]]
+*APT-050.* Each walk-in visit and each check-in that joins a queue MUST be a record of the class `Ticket`.
+Its `state` MUST be one of `issued`, `waiting`, `called`, `serving`, `on-hold`, `served`, `no-show`, `cancelled`, `transferred` or `expired`.
+A ticket MUST move only along the moves of this table, and keep each move in its history.
+
+[cols="1,3",options="header"]
+|===
+|From |To
+|None |`issued`
+|`issued` |`waiting`, `cancelled`
+|`waiting` |`called`, `cancelled`, `expired`, `transferred`
+|`called` |`called` again, `serving`, `waiting`, `on-hold`, `no-show`, `cancelled`
+|`serving` |`on-hold`, `served`, `transferred`
+|`on-hold` |`called`, `waiting`, `serving`, `cancelled`, `expired`
+|`no-show` |`waiting`, when the person comes back
+|===
+
+Each queue MUST declare how many times it calls a ticket again before a no-show.
+A no-show of a ticket MUST NOT lead to any consequence beyond the end of that visit.
+
+[[APT-051]]
+*APT-051.* A ticket MUST carry the code of its queue and three digits, such as `B041`.
+Its number MUST be unique within one service point, one queue and one local day.
+The count MUST start again at local midnight in the zone of the service point.
+A ticket MUST NOT hold personal data, and MUST NOT open the booking or anything else online.
+The ticket MUST NOT be the reference of a booking, under APT-039.
+Its code is a display code, not an identifier, and its `id` stays an identifier under DAT-061 to DAT-063.
+
+A number on a slip replaces the name of a person in a public room.
+Its scope is one room for one day, so it needs no check character.
+
+[[APT-052]]
+*APT-052.* Each queue MUST be a `Queue` of its service point.
+It MUST have a code from a published set, and a name in each language.
+A queue code MUST be one or two capital letters, without I and O.
+A profile MAY restrict the codes that announcements say aloud.
+A call MUST say the name of the queue and the number by default, such as "Passports, 41".
+
+Each queue MUST declare whether it serves a sensitive service type under APT-023.
+A call of such a queue MUST NOT say the name of the queue.
+It says the counter and the number only, such as "Counter 3, number 41".
+
+B, D, E, G, P, T and V sound alike in English, and some letters sound alike in French too.
+A name and a number heard together are harder to mistake.
+Yet "Addiction services, 41" said aloud in a shared waiting room tells everyone why the person came.
+
+== Calls
+
+[[APT-053]]
+*APT-053.* A call MUST show the ticket and the counter on a display.
+It MUST announce them aloud at the same time.
+The display MUST NOT show the state by color alone, under ACC-012.
+A screen that shows the calls to one person MUST announce each call as a status message, under ACC-025.
+Staff MUST NOT call a person aloud by name unless the person asks for it.
+
+A deaf person reads the call and a blind person hears it.
+A name said aloud in a public room tells others who is there.
+
+== Priority and order
+
+[[APT-054]]
+*APT-054.* Each queue MUST declare its priority classes, from the priority classes of its profiles.
+It MUST declare how it interleaves booked arrivals and walk-ins.
+It can serve booked arrivals first within a grace window, or follow a fixed ratio.
+It can also use separate counters, or follow arrival order.
+It MUST declare an anti-starvation rule.
+After a stated count of calls out of arrival order, the next call takes the longest wait.
+
+Disability, pregnancy, age and urgency are examples of priority classes that a law or a policy can set.
+The research found no published rule on how booked and walk-in visitors share a queue.
+Each queue therefore says its own.
+
+[[APT-055]]
+*APT-055.* A call out of arrival order MUST record the rule that it applied.
+A transfer to another queue MUST create a new ticket that names the old one.
+It MUST keep the history of both.
+A call again of the same ticket MUST count as a call.
+
+A record of each rule applied lets a body show that its priorities work without starving others.
+
+[[APT-056]]
+*APT-056.* Each move of a ticket MUST be a business event under OBS-070.
+Its main object is the ticket, under OBS-079.
+Wait times and service times MUST come from those events, never from extra fields that staff type.
+A metric of waits MUST NOT hold the id of a ticket, a booking or a person, under OBS-062.
+An export for process mining MUST use keyed pseudonyms, under OBS-093.
+
+The history of moves already holds when a person arrived, waited, was called and left.
+
+[[APT-057]]
+*APT-057.* A service that publishes an estimated wait MUST state how it computes it and when it last updated it.
+
+The national audit office of the United Kingdom looked at the published wait for driving tests.
+It found that the figure measured the first week with free slots.
+That figure was not how long people waited.
+Service Canada has published estimated in-person waits for all its centers since January 2025.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/bcgov/queue-management/ce51cc6606124e4ec6d040adfc97c3a9031170b0/api/app/resources/theq/service_requests_list.py[The Q, service_requests_list.py], Government of British Columbia, commit ce51cc6, 2026-11-04.
+* link:https://raw.githubusercontent.com/novosga/novosga/ac8c911cb696f8285ee65558be02e2faf0ce3fce/src/Service/TicketPrioritySwapService.php[NovoSGA, TicketPrioritySwapService.php], NovoSGA, commit ac8c911, 2026-10-23.
+* link:https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Investigation into car driving test waiting times, summary], National Audit Office, 2025-12. link:https://web.archive.org/web/20251217015146/https://www.nao.org.uk/wp-content/uploads/2025/12/investigation-into-car-driving-test-waiting-times-summary.pdf[Archived copy]
+* link:https://www.canada.ca/en/employment-social-development/news/2025/03/backgrounder-latest-improvements-to-the-passport-program.html[Backgrounder: latest improvements to the Passport Program], Employment and Social Development Canada, 2025-03-07. link:https://web.archive.org/web/20250421154850/https://www.canada.ca/en/employment-social-development/news/2025/03/backgrounder-latest-improvements-to-the-passport-program.html[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-05 |First version.
+|===

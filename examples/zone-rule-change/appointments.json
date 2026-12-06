@@ -1,0 +1,380 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-00000000000b",
+      "code": "example-service-centre-winnipeg",
+      "name": {
+        "en": "Example Service Centre, Portage Example Avenue",
+        "fr": "Centre de services Exemple, avenue Portage Example"
+      },
+      "publicName": {
+        "en": "Example Service Centre, Winnipeg",
+        "fr": "Centre de services Exemple, Winnipeg"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "timeZone": "America/Winnipeg",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-00000000000b",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "300",
+        "street": "Portage Example Avenue",
+        "locality": "Winnipeg",
+        "region": "MB",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -97.1384,
+          49.8951
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "019c7a00-0200-7000-8000-00000000000c",
+      "code": "service-agent",
+      "servicePointId": "019c7a00-0100-7000-8000-00000000000b",
+      "kind": "staff-role",
+      "label": {
+        "en": "Service agent",
+        "fr": "Agent ou agente de services"
+      },
+      "capacity": 1
+    }
+  ],
+  "serviceTypes": [
+    {
+      "code": "benefit-interview",
+      "version": "1.0.0",
+      "title": {
+        "en": "Example benefit interview",
+        "fr": "Entrevue exemple sur une prestation"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-00000000000b"
+      ],
+      "duration": "PT20M",
+      "bufferAfter": "PT5M",
+      "minimumNotice": "PT2H",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 1,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT2H",
+      "selfChangeCutoff": "P1D",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "serve-if-capacity",
+      "outcomeWindow": "P1D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "person",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": false,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "booking-short",
+      "sensitive": true,
+      "checkInCode": true,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your letter of invitation and an identity document with a photo.",
+        "fr": "Votre lettre d’invitation et une pièce d’identité avec photo."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P10D",
+        "walkInWaitTarget": "PT90M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/service-standards"
+      },
+      "manageDomains": [
+        "booking.example.org"
+      ],
+      "managePageUri": "https://booking.example.org/manage",
+      "waitingRoom": false
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "019c7a00-0300-7000-8000-00000000002a",
+      "resourceId": "019c7a00-0200-7000-8000-00000000000c",
+      "servicePointId": "019c7a00-0100-7000-8000-00000000000b",
+      "timeZone": "America/Winnipeg",
+      "serviceTypes": [
+        "benefit-interview"
+      ],
+      "validity": {
+        "start": "2026-11-01",
+        "end": "2027-01-01"
+      },
+      "planningHorizon": "P3M",
+      "rules": [
+        {
+          "weekdays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+          ],
+          "start": "09:00:00",
+          "end": "16:00:00"
+        }
+      ],
+      "exceptions": [
+        {
+          "date": "2026-11-11",
+          "kind": "holiday",
+          "reason": "remembrance-day"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "holiday",
+          "reason": "christmas-day"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "holiday",
+          "reason": "boxing-day-observed"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "019c7a00-0400-7000-8000-00000000002a",
+      "availabilityId": "019c7a00-0300-7000-8000-00000000002a",
+      "serviceType": "benefit-interview",
+      "servicePointId": "019c7a00-0100-7000-8000-00000000000b",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-00000000000c"
+      ],
+      "start": {
+        "localDateTime": "2026-11-20T10:00:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "end": {
+        "localDateTime": "2026-11-20T10:20:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "startAt": "2026-11-20T15:00:00Z",
+      "endAt": "2026-11-20T15:20:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "busy"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "019c7a00-0500-7000-8000-00000000000c",
+      "reference": "N3HQ-6W2T-H",
+      "serviceType": "benefit-interview",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-00000000000b",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-00000000002a"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-00000000000c"
+      ],
+      "start": {
+        "localDateTime": "2026-11-20T10:00:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "end": {
+        "localDateTime": "2026-11-20T10:20:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "startAt": "2026-11-20T15:00:00Z",
+      "endAt": "2026-11-20T15:20:00Z",
+      "tzdbRelease": "2026f",
+      "state": "booked",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-09-01T15:00:00Z",
+          "actor": {
+            "actorId": "acct-000801",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000801",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000801",
+            "authorityCheckedAt": "2026-09-01T15:00:00Z"
+          },
+          "reason": "booked-online",
+          "channel": "digital"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000801",
+      "channel": "digital",
+      "language": "en",
+      "languageBasis": "official-languages-choice-en",
+      "calendarUid": "5e8c2a71-3f4d-4b9e-a6c0-7d1f2e3b4c95",
+      "calendarSequence": 1,
+      "checkInCode": "5182",
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/b51e0c94d27a6f3e81c5d0a947",
+        "expiresAt": "2026-11-21T15:20:00Z",
+        "secondFactor": true
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "booking-short",
+      "createdAt": "2026-09-01T15:00:00Z",
+      "updatedAt": "2026-10-28T14:00:05Z"
+    }
+  ],
+  "tzRevalidations": [
+    {
+      "id": "019c7a00-0f00-7000-8000-000000000002",
+      "fromRelease": "2026d",
+      "toRelease": "2026f",
+      "at": "2026-10-28T14:00:00Z",
+      "results": [
+        {
+          "bookingId": "019c7a00-0500-7000-8000-00000000000c",
+          "start": {
+            "localDateTime": "2026-11-20T10:00:00",
+            "timeZone": "America/Winnipeg"
+          },
+          "instantBefore": "2026-11-20T16:00:00Z",
+          "instantAfter": "2026-11-20T15:00:00Z",
+          "outcome": "instant-changed",
+          "notificationId": "019c7a00-0d00-7000-8000-000000000031",
+          "resourcesRecheckedAt": "2026-10-28T14:00:05Z"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000030",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000c",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "en",
+      "template": "booking-confirmation",
+      "statesTime": {
+        "localDateTime": "2026-11-20T10:00:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/b51e0c94d27a6f3e81c5d0a947"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-000000000030",
+      "sentAt": "2026-09-01T15:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000031",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000c",
+      "kind": "time-change",
+      "channel": "email",
+      "language": "en",
+      "template": "time-rules-changed",
+      "statesTime": {
+        "localDateTime": "2026-11-20T10:00:00",
+        "timeZone": "America/Winnipeg"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/b51e0c94d27a6f3e81c5d0a947"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-000000000031",
+      "sentAt": "2026-10-28T14:00:10Z",
+      "deliveryStatus": "delivered"
+    }
+  ],
+  "calendarExports": [
+    {
+      "id": "019c7a00-0e00-7000-8000-000000000030",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000c",
+      "file": "calendar/booking-n3hq-0.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "931c8ecec68a667388aa89234e36cca1ee7b9390e396feeecf2691370df4fd72"
+      },
+      "uid": "5e8c2a71-3f4d-4b9e-a6c0-7d1f2e3b4c95",
+      "sequence": 0,
+      "method": "publish",
+      "status": "confirmed",
+      "tzdbRelease": "2026d",
+      "createdAt": "2026-09-01T15:00:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-000000000031",
+      "bookingId": "019c7a00-0500-7000-8000-00000000000c",
+      "file": "calendar/booking-n3hq-1.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "52aa83983b58de3bfd17bf18a0c433c3061f4ed5cdc45540f96953b1ee61560e"
+      },
+      "uid": "5e8c2a71-3f4d-4b9e-a6c0-7d1f2e3b4c95",
+      "sequence": 1,
+      "method": "publish",
+      "status": "confirmed",
+      "tzdbRelease": "2026f",
+      "createdAt": "2026-10-28T14:00:10Z"
+    }
+  ]
+}

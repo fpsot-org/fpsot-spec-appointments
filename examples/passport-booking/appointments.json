@@ -1,0 +1,549 @@
+{
+  "servicePoints": [
+    {
+      "id": "019c7a00-0100-7000-8000-000000000001",
+      "code": "example-service-centre-maple",
+      "name": {
+        "en": "Example Service Centre, Maple Street",
+        "fr": "Centre de services Exemple, rue Maple"
+      },
+      "publicName": {
+        "en": "Example Service Centre",
+        "fr": "Centre de services Exemple"
+      },
+      "kind": "place",
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "timeZone": "America/Toronto",
+      "address": {
+        "id": "019c7a00-0101-7000-8000-000000000001",
+        "contactMechanismType": "postal-address",
+        "civicNumber": "100",
+        "street": "Maple Example Street",
+        "locality": "Toronto",
+        "region": "ON",
+        "postalCode": "X0X 0X0",
+        "country": "CA"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -79.3832,
+          43.6532
+        ]
+      },
+      "accessibility": {
+        "en": "Step-free entrance on the main street, an accessible washroom, and seats in the waiting area. Staff can come to the entrance on request.",
+        "fr": "Entrée sans marche sur la rue principale, toilette accessible et sièges dans l’aire d’attente. Le personnel peut venir à l’entrée sur demande."
+      },
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "nonDigitalContact": "tel:+1-613-555-0100",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "019c7a00-0200-7000-8000-000000000001",
+      "code": "passport-agent",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "kind": "staff-role",
+      "label": {
+        "en": "Passport agent",
+        "fr": "Agent ou agente de passeport"
+      },
+      "capacity": 1
+    }
+  ],
+  "serviceTypes": [
+    {
+      "code": "passport-in-person",
+      "version": "1.0.0",
+      "title": {
+        "en": "Passport application in person",
+        "fr": "Demande de passeport en personne"
+      },
+      "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000001",
+      "profiles": [
+        "core",
+        "ca-federal"
+      ],
+      "servicePoints": [
+        "019c7a00-0100-7000-8000-000000000001"
+      ],
+      "duration": "PT20M",
+      "bufferAfter": "PT5M",
+      "minimumNotice": "PT2H",
+      "bookingHorizon": "P3M",
+      "capacityPerSlot": 1,
+      "requiredResources": [
+        {
+          "kind": "staff-role",
+          "count": 1
+        }
+      ],
+      "holdPolicy": "none",
+      "selfCancelCutoff": "PT2H",
+      "selfChangeCutoff": "P1D",
+      "gracePeriod": "PT10M",
+      "lateArrivalRule": "serve-if-capacity",
+      "outcomeWindow": "P1D",
+      "bookableBy": "public",
+      "channels": [
+        "digital",
+        "telephone",
+        "counter"
+      ],
+      "duplicateRule": {
+        "scope": "deduplication-key",
+        "keyKind": "application-reference",
+        "maxOpen": 1
+      },
+      "maxChangesPerBooking": 2,
+      "nonTransferable": true,
+      "linkedToApplication": true,
+      "dataCollected": [
+        {
+          "field": "email",
+          "category": "contact",
+          "purpose": "send-confirmation-and-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "mobile-number",
+          "category": "contact",
+          "purpose": "send-reminder",
+          "mandatory": false,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        },
+        {
+          "field": "application-reference",
+          "category": "deduplication-key",
+          "purpose": "link-to-application",
+          "mandatory": true,
+          "authority": "privacy-act",
+          "hosting": "CA",
+          "retentionClass": "booking-short"
+        }
+      ],
+      "retentionClass": "linked-file",
+      "sensitive": true,
+      "checkInCode": true,
+      "reminderLeadTime": "PT48H",
+      "whatToBring": {
+        "en": "Your completed form, your photos and your proof of citizenship.",
+        "fr": "Votre formulaire rempli, vos photos et votre preuve de citoyenneté."
+      },
+      "serviceLevels": {
+        "leadTimeTarget": "P10D",
+        "walkInWaitTarget": "PT90M",
+        "targetShare": 80,
+        "publishedUri": "https://services.example.org/service-standards"
+      },
+      "manageDomains": [
+        "booking.example.org"
+      ],
+      "managePageUri": "https://booking.example.org/manage",
+      "waitingRoom": false
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "019c7a00-0300-7000-8000-000000000001",
+      "resourceId": "019c7a00-0200-7000-8000-000000000001",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "timeZone": "America/Toronto",
+      "serviceTypes": [
+        "passport-in-person"
+      ],
+      "validity": {
+        "start": "2026-11-01",
+        "end": "2027-01-01"
+      },
+      "planningHorizon": "P3M",
+      "rules": [
+        {
+          "weekdays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday"
+          ],
+          "start": "08:30:00",
+          "end": "16:30:00"
+        }
+      ],
+      "exceptions": [
+        {
+          "date": "2026-11-11",
+          "kind": "holiday",
+          "reason": "remembrance-day"
+        },
+        {
+          "date": "2026-12-25",
+          "kind": "holiday",
+          "reason": "christmas-day"
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "holiday",
+          "reason": "boxing-day-observed"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "019c7a00-0400-7000-8000-000000000001",
+      "availabilityId": "019c7a00-0300-7000-8000-000000000001",
+      "serviceType": "passport-in-person",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000001"
+      ],
+      "start": {
+        "localDateTime": "2026-11-24T10:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-24T10:20:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-24T15:00:00Z",
+      "endAt": "2026-11-24T15:20:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "free"
+    },
+    {
+      "id": "019c7a00-0400-7000-8000-000000000002",
+      "availabilityId": "019c7a00-0300-7000-8000-000000000001",
+      "serviceType": "passport-in-person",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000001"
+      ],
+      "start": {
+        "localDateTime": "2026-11-26T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-26T14:20:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-26T19:00:00Z",
+      "endAt": "2026-11-26T19:20:00Z",
+      "tzdbRelease": "2026f",
+      "capacity": 1,
+      "state": "busy"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "019c7a00-0500-7000-8000-000000000001",
+      "reference": "K7WD-3NP0-R",
+      "serviceType": "passport-in-person",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000001"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000001"
+      ],
+      "start": {
+        "localDateTime": "2026-11-24T10:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-24T10:20:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-24T15:00:00Z",
+      "endAt": "2026-11-24T15:20:00Z",
+      "tzdbRelease": "2026f",
+      "state": "rescheduled",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-16T14:05:00Z",
+          "actor": {
+            "actorId": "acct-000101",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "authorityCheckedAt": "2026-11-16T14:05:00Z"
+          },
+          "reason": "booked-online",
+          "channel": "digital"
+        },
+        {
+          "state": "rescheduled",
+          "at": "2026-11-18T16:00:00Z",
+          "actor": {
+            "actorId": "acct-000101",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "authorityCheckedAt": "2026-11-18T16:00:00Z"
+          },
+          "reason": "person-asked",
+          "channel": "digital"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+      "channel": "digital",
+      "language": "en",
+      "languageBasis": "official-languages-choice-en",
+      "deduplicationKey": {
+        "kind": "application-reference",
+        "value": "4TQ8-RM2X-B"
+      },
+      "applicationReference": "4TQ8-RM2X-B",
+      "applicationFileId": "019c5a00-0001-7000-8000-0000000000aa",
+      "calendarUid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
+      "calendarSequence": 0,
+      "checkInCode": "4821",
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/7ec06da6af9acca830bf21ace2",
+        "expiresAt": "2026-11-18T16:00:00Z",
+        "secondFactor": true
+      },
+      "changeCount": 0,
+      "nonTransferable": true,
+      "retentionClass": "linked-file",
+      "createdAt": "2026-11-16T14:05:00Z",
+      "updatedAt": "2026-11-18T16:00:00Z"
+    },
+    {
+      "id": "019c7a00-0500-7000-8000-000000000002",
+      "reference": "K7WD-3NP0-R",
+      "serviceType": "passport-in-person",
+      "serviceTypeVersion": "1.0.0",
+      "servicePointId": "019c7a00-0100-7000-8000-000000000001",
+      "slotIds": [
+        "019c7a00-0400-7000-8000-000000000002"
+      ],
+      "resourceIds": [
+        "019c7a00-0200-7000-8000-000000000001"
+      ],
+      "start": {
+        "localDateTime": "2026-11-26T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "localDateTime": "2026-11-26T14:20:00",
+        "timeZone": "America/Toronto"
+      },
+      "startAt": "2026-11-26T19:00:00Z",
+      "endAt": "2026-11-26T19:20:00Z",
+      "tzdbRelease": "2026f",
+      "state": "fulfilled",
+      "stateHistory": [
+        {
+          "state": "booked",
+          "at": "2026-11-18T16:00:00Z",
+          "actor": {
+            "actorId": "acct-000101",
+            "role": "applicant",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "authorityCheckedAt": "2026-11-18T16:00:00Z"
+          },
+          "reason": "rescheduled-by-person",
+          "channel": "digital"
+        },
+        {
+          "state": "checked-in",
+          "at": "2026-11-26T18:52:00Z",
+          "actor": {
+            "actorId": "acct-0000a1",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+            "authorityCheckedAt": "2026-11-26T18:52:00Z"
+          },
+          "reason": "arrived",
+          "channel": "counter"
+        },
+        {
+          "state": "in-service",
+          "at": "2026-11-26T19:01:00Z",
+          "actor": {
+            "actorId": "acct-0000a1",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+            "authorityCheckedAt": "2026-11-26T19:01:00Z"
+          },
+          "reason": "called"
+        },
+        {
+          "state": "fulfilled",
+          "at": "2026-11-26T19:18:00Z",
+          "actor": {
+            "actorId": "acct-0000a1",
+            "role": "staff",
+            "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+            "assurance": "verified",
+            "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+            "authorityCheckedAt": "2026-11-26T19:18:00Z"
+          },
+          "reason": "served"
+        }
+      ],
+      "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+      "channel": "digital",
+      "language": "en",
+      "languageBasis": "official-languages-choice-en",
+      "deduplicationKey": {
+        "kind": "application-reference",
+        "value": "4TQ8-RM2X-B"
+      },
+      "applicationReference": "4TQ8-RM2X-B",
+      "applicationFileId": "019c5a00-0001-7000-8000-0000000000aa",
+      "replaces": "019c7a00-0500-7000-8000-000000000001",
+      "calendarUid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
+      "calendarSequence": 1,
+      "checkInCode": "4821",
+      "checkIn": {
+        "at": "2026-11-26T18:52:00Z",
+        "method": "counter",
+        "actor": {
+          "actorId": "acct-0000a1",
+          "role": "staff",
+          "subjectPartyId": "019c7a00-0003-7000-8000-000000000101",
+          "assurance": "verified",
+          "actingPartyId": "019c7a00-0002-7000-8000-0000000000a1",
+          "authorityCheckedAt": "2026-11-26T18:52:00Z"
+        },
+        "codeVerified": true
+      },
+      "manageLink": {
+        "uri": "https://booking.example.org/manage/2077a77a32e93f8ce6dec6871f",
+        "expiresAt": "2026-11-27T19:20:00Z",
+        "secondFactor": true
+      },
+      "changeCount": 1,
+      "nonTransferable": true,
+      "retentionClass": "linked-file",
+      "createdAt": "2026-11-18T16:00:00Z",
+      "updatedAt": "2026-11-26T19:18:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000001",
+      "bookingId": "019c7a00-0500-7000-8000-000000000001",
+      "kind": "confirmation",
+      "channel": "email",
+      "language": "en",
+      "template": "booking-confirmation",
+      "statesTime": {
+        "localDateTime": "2026-11-24T10:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/7ec06da6af9acca830bf21ace2"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-000000000001",
+      "sentAt": "2026-11-16T14:05:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000002",
+      "bookingId": "019c7a00-0500-7000-8000-000000000002",
+      "kind": "change",
+      "channel": "email",
+      "language": "en",
+      "template": "booking-changed",
+      "statesTime": {
+        "localDateTime": "2026-11-26T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/2077a77a32e93f8ce6dec6871f"
+      ],
+      "calendarExportId": "019c7a00-0e00-7000-8000-000000000002",
+      "sentAt": "2026-11-18T16:00:10Z",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "019c7a00-0d00-7000-8000-000000000003",
+      "bookingId": "019c7a00-0500-7000-8000-000000000002",
+      "kind": "reminder",
+      "channel": "sms",
+      "language": "en",
+      "template": "reminder-place-and-time",
+      "text": "Reminder: you have an appointment at Example Service Centre on Thursday 26 November 2026 at 2:00 p.m., Eastern time. If you no longer need it, please cancel it so that someone else can take it.",
+      "statesTime": {
+        "localDateTime": "2026-11-26T14:00:00",
+        "timeZone": "America/Toronto"
+      },
+      "namesServicePoint": true,
+      "namesProgram": false,
+      "asksForPaymentOrData": false,
+      "links": [
+        "https://booking.example.org/manage/2077a77a32e93f8ce6dec6871f"
+      ],
+      "sentAt": "2026-11-24T19:00:00Z",
+      "deliveryStatus": "delivered"
+    }
+  ],
+  "calendarExports": [
+    {
+      "id": "019c7a00-0e00-7000-8000-000000000001",
+      "bookingId": "019c7a00-0500-7000-8000-000000000001",
+      "file": "calendar/booking-k7wd-0.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c0695a8c33fab7b04738429c0ece0a558ba47a361c57192b01b85fa26680b9c0"
+      },
+      "uid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
+      "sequence": 0,
+      "method": "publish",
+      "status": "confirmed",
+      "tzdbRelease": "2026f",
+      "createdAt": "2026-11-16T14:05:10Z"
+    },
+    {
+      "id": "019c7a00-0e00-7000-8000-000000000002",
+      "bookingId": "019c7a00-0500-7000-8000-000000000002",
+      "file": "calendar/booking-k7wd-1.ics",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "06a26531aced60e534ca7b35f11c6e3348e87a677fd1b2e0115179881112c615"
+      },
+      "uid": "7c1e5a2f-9b4d-4e8a-b3f6-2d9c0a7e5b14",
+      "sequence": 1,
+      "method": "publish",
+      "status": "confirmed",
+      "tzdbRelease": "2026f",
+      "createdAt": "2026-11-18T16:00:10Z"
+    }
+  ]
+}

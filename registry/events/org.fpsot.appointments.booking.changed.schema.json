@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/appointments/events/org.fpsot.appointments.booking.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT appointments event data (APT-077). The data holds identifiers, codes and instants only, never a party id, a reference number, a ticket code, a name, an address or a contact. A consumer reads the record by its id. The CloudEvents attributes follow API-101, and the subject is the id of the booking.",
+  "title": "org.fpsot.appointments.booking.changed",
+  "description": "A booking moved to another state (APT-036, APT-077).",
+  "type": "object",
+  "required": [
+    "bookingId",
+    "to",
+    "reason",
+    "changedAt"
+  ],
+  "properties": {
+    "bookingId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The booking (APT-035)."
+    },
+    "from": {
+      "type": "string",
+      "enum": [
+        "held",
+        "booked",
+        "confirmed",
+        "checked-in",
+        "in-service",
+        "fulfilled",
+        "no-show",
+        "cancelled-by-person",
+        "cancelled-by-body",
+        "rescheduled",
+        "entered-in-error"
+      ],
+      "description": "The previous state; absent for a new booking (APT-035)."
+    },
+    "to": {
+      "type": "string",
+      "enum": [
+        "held",
+        "booked",
+        "confirmed",
+        "checked-in",
+        "in-service",
+        "fulfilled",
+        "no-show",
+        "cancelled-by-person",
+        "cancelled-by-body",
+        "rescheduled",
+        "entered-in-error"
+      ],
+      "description": "The new state (APT-035)."
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The reason code of the move (APT-036)."
+    },
+    "replaces": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The booking that this one replaces (APT-037)."
+    },
+    "changedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When the booking moved (APT-036)."
+    }
+  },
+  "additionalProperties": false
+}

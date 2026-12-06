@@ -1,0 +1,36 @@
+@startuml booking-lifecycle-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Diagramme d'états d'un rendez-vous (spec/fr/slots-and-bookings.adoc, APT-035 à APT-037, APT-041, APT-042, APT-095).
+title Diagramme d’états d’un rendez-vous
+hide empty description
+skinparam monochrome true
+[*] --> held : retenue
+[*] --> booked : réservation
+held --> booked : réservation
+held --> cancelled_by_person : abandon ou fin de la retenue
+booked --> confirmed : la personne confirme
+booked --> checked_in : enregistrement
+confirmed --> checked_in : enregistrement
+checked_in --> in_service : service
+in_service --> fulfilled : terminé
+checked_in --> fulfilled : terminé
+booked --> fulfilled : résultat consigné
+booked --> no_show : après la fin et le délai de grâce, par le personnel ou une règle déclarée
+confirmed --> no_show : après la fin et le délai de grâce, par le personnel ou une règle déclarée
+no_show --> fulfilled : annulation motivée
+no_show --> cancelled_by_person : annulation motivée
+no_show --> cancelled_by_body : annulation motivée
+booked --> cancelled_by_person : la personne annule
+booked --> cancelled_by_body : l’organisme annule et offre une nouvelle réservation
+booked --> rescheduled : report, un nouveau rendez-vous le remplace
+confirmed --> rescheduled : report
+state "checked-in" as checked_in
+state "in-service" as in_service
+state "no-show" as no_show
+state "cancelled-by-person" as cancelled_by_person
+state "cancelled-by-body" as cancelled_by_body
+fulfilled --> [*]
+cancelled_by_person --> [*]
+cancelled_by_body --> [*]
+rescheduled --> [*]
+@enduml

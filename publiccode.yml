@@ -9,22 +9,51 @@ developmentStatus: concept
 softwareType: "standalone/other"
 description:
   en:
-    shortDescription: Template for FPSOT specification repositories.
+    shortDescription: Rules that record who booked which public service, when and where, and what happened.
     longDescription: >
-      Starting point for an FPSOT specification repository. It holds the
-      layout, the Community Specification License files, and the CI that
-      checks requirement IDs, links, languages and prose.
+      Rules for software that books people with a public body for a time and
+      a place, in any channel, and that serves walk-in visits and virtual
+      waiting rooms. Each service point has the time zone of its own place,
+      and each slot and booking keeps its local time, its zone and its
+      instant. A booking takes every resource it needs in one step. A person
+      records a no-show after a grace period, and any consequence follows a
+      no-show policy of a jurisdiction profile. Walk-in tickets carry no
+      personal data. A scheduled release through a waiting room draws a
+      random order at the opening. Each booking exports as an iCalendar file.
     features:
-      - Specification repository layout
+      - Service points with the time zone of their own place
+      - Slots and bookings with local time, zone and instant
+      - Atomic, idempotent booking and explicit reschedules
+      - No-shows recorded by a person, consequences only under a policy
+      - Walk-in tickets without personal data
+      - Waiting rooms with a random draw and signed tokens
+      - iCalendar export with a stable UID and a growing sequence
+      - Jurisdiction profiles for Canada and Québec
   fr:
-    shortDescription: Gabarit des dépôts de spécification de FPSOT.
+    shortDescription: Règles qui consignent qui a réservé quel service public, quand et où, et ce qui s’est passé.
     longDescription: >
-      Point de départ d'un dépôt de spécification de FPSOT. Il contient la
-      structure, les fichiers de la Community Specification License, et
-      l'intégration continue qui vérifie les identifiants, les liens, les
-      langues et la rédaction.
+      Règles pour les logiciels qui donnent rendez-vous aux personnes avec un
+      organisme public, à une heure et en un lieu, par tout canal, et qui
+      servent les visites sans rendez-vous et les salles d’attente
+      virtuelles. Chaque point de service a le fuseau horaire de son propre
+      lieu, et chaque plage horaire et chaque rendez-vous gardent leur heure
+      locale, leur fuseau et leur instant. Un rendez-vous prend toutes ses
+      ressources en une seule étape. Une personne consigne une
+      non-présentation après un délai de grâce, et toute conséquence suit une
+      politique de non-présentation d’un profil juridictionnel. Les billets
+      sans rendez-vous ne contiennent aucun renseignement personnel. Une
+      ouverture planifiée par une salle d’attente virtuelle tire un ordre
+      aléatoire à l’heure d’ouverture. Chaque rendez-vous s’exporte en
+      fichier iCalendar.
     features:
-      - Structure d'un dépôt de spécification
+      - Points de service avec le fuseau horaire de leur propre lieu
+      - Plages horaires et rendez-vous avec heure locale, fuseau et instant
+      - Réservation atomique et idempotente, et reports explicites
+      - Non-présentations consignées par une personne, conséquences selon une politique
+      - Billets sans rendez-vous sans renseignement personnel
+      - Salles d’attente virtuelles avec tirage aléatoire et jetons signés
+      - Exportation iCalendar avec un UID stable et une séquence croissante
+      - Profils juridictionnels pour le Canada et le Québec
 legal:
   license: Community-Spec-1.0
 maintenance:

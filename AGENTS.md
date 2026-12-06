@@ -1,11 +1,17 @@
 # Instructions for agents
 
-This repository holds an FPSOT specification.
-Replace this line with what the specification covers.
+This repository holds the FPSOT appointments specification: what software must record and prove when a public body books people for a time and place, serves walk-in visits in a queue, or runs a virtual waiting room in front of a release of slots. It covers service points with their own time zone; resources, service types and availability as data; slots and bookings that store the local time, the zone and the instant; atomic, idempotent booking with optional holds; reschedules that keep the reference and the calendar UID; outcomes, with no-shows that a person records and any consequence under a no-show policy of a profile; walk-in tickets of a queue code and three digits; waiting rooms with a published fairness rule, a random draw at the opening and signed tokens; confirmations, reminders that never name a sensitive program, manage links and iCalendar exports; personal data, language and channels. Money belongs to the fees specification, and decisions to the decisions specification.
 
-- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `XYZ-001`.
-- Follow `skill/SKILL.md` when you work on this specification. The spec text wins on any difference.
+- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `APT-001`.
+- Follow `skill/SKILL.md` when you write or review code that books, reschedules, cancels or serves appointments, records check-ins or no-shows, issues or calls tickets, runs a waiting room, sends booking notifications or exports calendar files. The spec text wins on any difference.
 - Every page exists in English and in French, with the same file name and the same IDs.
-- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first.
-- Do not copy text from outside standards. Summarize them in your own words and cite the exact version.
+- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first; `TERMS-NEEDED.md` lists the ones this spec waits for.
+- This is a layer 2 specification. It may cite every published layer 0, layer 1 and layer 2 specification by rule ID.
+- Other specifications own local times, zones and the time zone database (data types), reference numbers, representation, notifications, channels and calendars (applications), parties and addresses (data models), accounts (identity), fee orders and refunds (fees), decision records (decisions), entity tags, idempotency and events (api-restful), business events (observability), seals (log), accessibility, languages and scenarios. Cite their rules; never redefine them.
+- MD5 and SHA-1 appear nowhere. The only digest is SHA-256, recorded as an algorithm and a value.
+- `model/appointments.yaml` is the source of the record forms. `model/imports/` holds unchanged copies of the data types, decisions, party and applications models at their released versions. When you change the model, a profile or a fixture, run `bash examples/test-examples.sh`.
+- Jurisdiction values live in `profiles/` and in service types, never in the model or the check script. A calendar holds dated holidays; never compute a holiday in code.
+- Examples hold synthetic data only: fictional people, bodies, programs, references and keys, domains reserved for documentation, numbers in 555-01XX. `examples/waiting-room/test-key.txt` is a published test key for the example tokens only.
+- Do not copy text from statutes, regulations or standards. Summarize in your own words and cite the exact version, with an archived copy.
+- Do not state a legal point as a rule. Points that need a lawyer go in an informative note or in `questions-for-counsel.adoc`, and a text that nobody read at the source is marked "to be verified". France has comparison data only, no profile.
 - Commits follow Conventional Commits and are signed. Pull requests are squash-merged.
