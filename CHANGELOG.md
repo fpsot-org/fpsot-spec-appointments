@@ -6,7 +6,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
-The first version, 0.1.0, will take the date of its release.
+## [0.1.0] - 2026-12-05
 
 ### Added
 
@@ -39,4 +39,5 @@ The first version, 0.1.0, will take the date of its release.
 - A coordination interface across booking systems, keyed on the reference of an application, is informative only.
 - The generated forms of the model under DMO-014 and DMO-015, and the `model/examples/` folder of DMO-017, are deferred to the conformance suite.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-appointments/commits/main
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-appointments/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fpsot-org/fpsot-spec-appointments/releases/tag/v0.1.0
