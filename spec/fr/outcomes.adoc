@@ -155,6 +155,6 @@ Aucun profil de cette version ne fixe de réception présumée, faute d’une te
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Considère l’avis d’un déplacement qui est `sent` mais non `delivered` comme un avis qui n’a pas joint la personne (APT-045), sauf si un profil en présume la réception (APT-046).
+|0.2.0 |2026-12-16 |Considère l’avis d’un déplacement qui est `sent` mais non `delivered` comme un avis qui n’a pas joint la personne (APT-045), sauf si un profil en présume la réception (APT-046).
 |0.1.0 |2026-12-05 |Première version.
 |===

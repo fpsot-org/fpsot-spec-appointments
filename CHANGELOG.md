@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - APT-051: a ticket number below 100 is padded with zeros to three digits, and only a number past 999 takes four digits. `TicketCode` now refuses a padded four-digit number such as `B0041`, which the pattern of release 0.1.0 accepted.
@@ -63,5 +65,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - A coordination interface across booking systems, keyed on the reference of an application, is informative only.
 - The generated forms of the model under DMO-014 and DMO-015, and the `model/examples/` folder of DMO-017, are deferred to the conformance suite.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-appointments/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-appointments/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-appointments/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-appointments/releases/tag/v0.1.0

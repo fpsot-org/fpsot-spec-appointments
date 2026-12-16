@@ -90,6 +90,6 @@ Write scenarios in English and in French, under APT-102, with synthetic data onl
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Goes on with four digits past 999 tickets in one day (APT-051).
+|0.2.0 |2026-12-16 |Goes on with four digits past 999 tickets in one day (APT-051).
 |0.1.0 |2026-12-05 |First version.
 |===

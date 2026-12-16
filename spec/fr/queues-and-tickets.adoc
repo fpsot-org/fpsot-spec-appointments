@@ -133,6 +133,6 @@ Service Canada publie depuis janvier 2025 les attentes estimées en personne de 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Continue sur quatre chiffres au-delà de 999 billets dans une journée, complète un numéro jusqu’à trois chiffres, et permet la langue de la personne sur un billet (APT-051).
+|0.2.0 |2026-12-16 |Continue sur quatre chiffres au-delà de 999 billets dans une journée, complète un numéro jusqu’à trois chiffres, et permet la langue de la personne sur un billet (APT-051).
 |0.1.0 |2026-12-05 |Première version.
 |===

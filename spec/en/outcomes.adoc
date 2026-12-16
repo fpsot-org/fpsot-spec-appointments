@@ -149,6 +149,6 @@ No profile of this release sets a presumed receipt, since the research read no s
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Counts a notice of a move that is `sent` but not `delivered` as one that did not reach the person (APT-045), unless a profile presumes its receipt (APT-046).
+|0.2.0 |2026-12-16 |Counts a notice of a move that is `sent` but not `delivered` as one that did not reach the person (APT-045), unless a profile presumes its receipt (APT-046).
 |0.1.0 |2026-12-05 |First version.
 |===

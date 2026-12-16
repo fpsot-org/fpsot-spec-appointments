@@ -238,6 +238,6 @@ Ce sont celles sur les demandes, les API, les données signées et les essais.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
+|0.2.0 |2026-12-16 |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-05 |Première version.
 |===

@@ -128,6 +128,6 @@ Service Canada has published estimated in-person waits for all its centers since
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Goes on with four digits past 999 tickets in one day, pads a number to three digits, and allows the language of the person on a ticket (APT-051).
+|0.2.0 |2026-12-16 |Goes on with four digits past 999 tickets in one day, pads a number to three digits, and allows the language of the person on a ticket (APT-051).
 |0.1.0 |2026-12-05 |First version.
 |===

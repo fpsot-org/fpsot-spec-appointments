@@ -174,6 +174,6 @@ Une plage horaire calculée à chaque lecture ne peut pas montrer qui l’a pris
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Compte un nom de lien de la base de données des fuseaux horaires comme son fuseau, et écrit le fuseau de Blanc-Sablon sous son nom canonique (APT-020).
+|0.2.0 |2026-12-16 |Compte un nom de lien de la base de données des fuseaux horaires comme son fuseau, et écrit le fuseau de Blanc-Sablon sous son nom canonique (APT-020).
 |0.1.0 |2026-12-05 |Première version.
 |===
