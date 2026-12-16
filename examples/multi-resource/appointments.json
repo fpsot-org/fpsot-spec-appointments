@@ -834,7 +834,7 @@
       "namesProgram": false,
       "asksForPaymentOrData": false,
       "sentAt": "2026-11-10T13:05:10Z",
-      "deliveryStatus": "delivered"
+      "deliveryStatus": "sent"
     },
     {
       "id": "019c7a00-0d00-7000-8000-000000000032",
@@ -851,7 +851,7 @@
       "namesProgram": false,
       "asksForPaymentOrData": false,
       "sentAt": "2026-11-12T14:00:10Z",
-      "deliveryStatus": "delivered"
+      "deliveryStatus": "sent"
     },
     {
       "id": "019c7a00-0d00-7000-8000-000000000033",
@@ -868,7 +868,7 @@
       "namesProgram": false,
       "asksForPaymentOrData": false,
       "sentAt": "2026-11-12T14:01:10Z",
-      "deliveryStatus": "delivered"
+      "deliveryStatus": "sent"
     }
   ]
 }

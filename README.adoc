@@ -4,7 +4,7 @@ Rules for software that books people with a public body for a time and a place, 
 Each service point has the time zone of its own place, and each slot and booking keeps its local time, its zone and its instant.
 A booking takes every resource it needs in one step, and a reschedule keeps its reference and its calendar entry.
 A person records a no-show after a grace period, and any consequence follows a no-show policy of a jurisdiction profile.
-A walk-in ticket is a queue code and three digits, with no personal data, shown and announced with its counter.
+A walk-in ticket is a queue code and three digits, with no personal data beyond the language, shown and announced with its counter.
 A scheduled release through a waiting room draws a random order at the opening, under a fairness rule published before.
 Reminders name a place and a time, never a sensitive program, and each booking exports as an iCalendar file.
 Money belongs to the fees specification, decisions to the decisions specification, and every legal value to a jurisdiction profile.

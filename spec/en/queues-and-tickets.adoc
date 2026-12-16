@@ -33,10 +33,15 @@ Each queue MUST declare how many times it calls a ticket again before a no-show.
 A no-show of a ticket MUST NOT lead to any consequence beyond the end of that visit.
 
 [[APT-051]]
-*APT-051.* A ticket MUST carry the code of its queue and three digits, such as `B041`.
+*APT-051.* A ticket MUST carry the code of its queue and at least three digits, such as `B041`.
 Its number MUST be unique within one service point, one queue and one local day.
 The count MUST start again at local midnight in the zone of the service point.
-A ticket MUST NOT hold personal data, and MUST NOT open the booking or anything else online.
+Zeros MUST pad a number below 100 to three digits.
+Past 999 tickets in one local day, the number MUST go on with four digits, such as `B1000`.
+It MUST NOT start again at `000` before that midnight.
+
+A ticket MUST NOT hold personal data other than the language of the person.
+It MUST NOT open the booking or anything else online.
 The ticket MUST NOT be the reference of a booking, under APT-039.
 Its code is a display code, not an identifier, and its `id` stays an identifier under DAT-061 to DAT-063.
 
@@ -123,5 +128,6 @@ Service Canada has published estimated in-person waits for all its centers since
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Goes on with four digits past 999 tickets in one day, pads a number to three digits, and allows the language of the person on a ticket (APT-051).
 |0.1.0 |2026-12-05 |First version.
 |===

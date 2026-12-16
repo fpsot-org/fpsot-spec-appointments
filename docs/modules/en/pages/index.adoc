@@ -55,7 +55,9 @@ The file `examples/no-show/appointments.json` shows a fee and its reversal.
 
 == Serve walk-ins
 
-Give each walk-in a ticket of a queue code and three digits, with no personal data, under APT-051.
+Give each walk-in a ticket of a queue code and three digits, under APT-051.
+It holds no personal data but the language.
+Past 999 in one day, go on with four digits.
 Show and announce each call with its counter, and call nobody by name, under APT-053.
 Declare the priorities of each queue and record each call out of order, under APT-054 and APT-055.
 
@@ -88,5 +90,6 @@ Write scenarios in English and in French, under APT-102, with synthetic data onl
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Goes on with four digits past 999 tickets in one day (APT-051).
 |0.1.0 |2026-12-05 |First version.
 |===

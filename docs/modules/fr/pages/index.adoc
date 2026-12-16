@@ -58,6 +58,8 @@ Le fichier `examples/no-show/appointments.json` montre des frais et leur annulat
 == Servir les personnes sans rendez-vous
 
 Donnez à chaque personne sans rendez-vous un billet fait d’un code de file d’attente et de trois chiffres, selon APT-051.
+Il ne contient aucun renseignement personnel sauf la langue.
+Au-delà de 999 dans une journée, continuez sur quatre chiffres.
 Le billet ne contient aucun renseignement personnel.
 Affichez et annoncez chaque appel avec son guichet, et n’appelez personne par son nom, selon APT-053.
 Déclarez les priorités de chaque file d’attente et consignez chaque appel hors de l’ordre d’arrivée, selon APT-054 et APT-055.
@@ -92,5 +94,6 @@ Rédigez les scénarios en anglais et en français, selon APT-102, avec des donn
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Continue sur quatre chiffres au-delà de 999 billets dans une journée (APT-051).
 |0.1.0 |2026-12-05 |Première version.
 |===

@@ -1,6 +1,7 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
 # Légifrance refuses automated readers. The research read decisions of the Conseil d'État and
-# parliamentary answers at their sources; the codes and orders they cite are to be verified.
+# parliamentary answers at their sources; the codes and orders they cite are to be verified. The
+# row APT-096 reads the published interface description of the ANTS coordination service.
 # France has no normative profile in this release. This file is informational and not legal advice.
 code: FR
 name: {en: France, fr: France}
@@ -20,3 +21,13 @@ rows:
     status: same
     source: {title: "Assemblée nationale, question écrite n° 10195, réponse du ministère de l'Intérieur", date: "2026", url: "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10195", archive: "https://web.archive.org/web/20260220115447/https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10195"}
     last_checked: "2026-11-28"
+  - id: APT-096
+    text: {en: "Town halls connected to the ANTS coordination service check a pre-application number before they book: a number that already has an appointment, or whose file was processed or expired, gets no new one.", fr: "Les mairies reliées au service de coordination de l’ANTS vérifient le numéro de pré-demande avant la prise de rendez-vous : un numéro qui a déjà un rendez-vous, ou dont le dossier a été traité ou a expiré, n’en obtient pas d’autre."}
+    status: same
+    source: {title: "Optimisation des rendez-vous en mairies, API, version 8.2.0, Agence nationale des titres sécurisés", date: "2026-12-15", url: "https://api-coordination.rendezvouspasseport.ants.gouv.fr/openapi.json", archive: "https://web.archive.org/web/20261216042914/https://api-coordination.rendezvouspasseport.ants.gouv.fr/openapi.json"}
+    last_checked: "2026-12-15"
+  - id: APT-097
+    text: {en: "No offense of reselling a public appointment was found. The ministry answered that the prefectures use administrative measures, such as a test against bots, limits on requests and checks that block several bookings for one person, and report abuses to the prosecutors.", fr: "Aucune infraction de revente d’un rendez-vous public n’a été trouvée. Le ministère a répondu que les préfectures appliquent des mesures administratives, comme un test contre les robots, des limites de requêtes et des contrôles qui bloquent plusieurs rendez-vous pour une même personne, et signalent les abus à la justice."}
+    status: same
+    source: {title: "Assemblée nationale, question écrite n° 16673, réponse du ministère de l'Intérieur", date: "2026-10-20", url: "https://questions.assemblee-nationale.fr/q17/17-16673QE.htm", archive: "https://web.archive.org/web/20261216042805/https://questions.assemblee-nationale.fr/q17/17-16673QE.htm"}
+    last_checked: "2026-12-15"

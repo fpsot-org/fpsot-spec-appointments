@@ -30,7 +30,7 @@ Other specs own local times, zones and the time zone database (DAT), reference n
 
 ## Services and availability
 
-- A `ServicePoint` gives its address or join link, its accessibility, and one IANA zone of its own place, which must be a legal zone of its profiles when they list them; it has a public name, which must name no program when it offers a sensitive service type (APT-020).
+- A `ServicePoint` gives its address or join link, its accessibility, and one IANA zone of its own place, which must be a legal zone of its profiles when they list them, a link name counting as its zone; it has a public name, which must name no program when it offers a sensitive service type (APT-020).
 - A `Resource` is a staff role, room, device or interpreter with one schedule, a capacity and the adjustments it provides; labels never name staff (APT-021).
 - A `ServiceType` declares as data its duration, buffers, minimum notice, horizon, capacity, resources, hold policy, cut-offs, grace period, late-arrival rule, outcome window and no-show policy (APT-022).
 - It also declares who may book and through which channels, its duplicate rule, application link, personal data, retention class, non-transferable flag, and whether its name is sensitive (sensitive by default) (APT-023).
@@ -61,12 +61,12 @@ Other specs own local times, zones and the time zone database (DAT), reference n
 - A no-show is a `NoShowRecord` with instant, actor, grace end and reason; staff can reverse it with a reason, which withdraws its consequences (APT-042).
 - Any consequence rests on a `NoShowPolicy` of a profile with what the law sets: consequence, legal basis, cancellation window, misses and counting period, fee item; the service type gives in `noShowTerms` the excuse period and path, the notice template and the timing, matching the policy where the law sets them; default none (APT-043).
 - Apply a consequence only after the no-show, under the service type policy, decided by a person; a decision record that holds it is `human-confirmed` or `human-decided`, never alone; a notice gives the path and the deadline; fees are fee orders; never after a body cancellation or on a failed reminder alone (APT-044).
-- Excuse deadline = local date of the no-show + excuse period; `after-excuse-period` waits for it (required for `rebooking-block`, `lower-priority`, `application-abandonment`), `immediate-with-reversal` withdraws on a timely reason; no consequence after a body move whose notice did not reach the person; count misses within the counting period, reversed ones excluded (APT-045).
+- Excuse deadline = local date of the no-show + excuse period; `after-excuse-period` waits for it (required for `rebooking-block`, `lower-priority`, `application-abandonment`), `immediate-with-reversal` withdraws on a timely reason; no consequence after a body move whose notice is not `delivered` (`pending`, `sent` or `failed`); count misses within the counting period, reversed ones excluded (APT-045). A `sent` move notice counts only on a channel where the profile presumes receipt after a period that ends before the start (APT-046).
 
 ## Queues and tickets
 
 - A walk-in or check-in visit is a `Ticket` with the states and moves of the table; queues declare recalls before a no-show; a ticket no-show has no consequence beyond the visit (APT-050).
-- Ticket = queue code + three digits, unique per service point, queue and local day, reset at local midnight; no personal data; opens nothing online; not the booking reference; a display code, while its `id` stays an identifier (APT-051).
+- Ticket = queue code + three digits (four past 999 in one day, never back to 000), unique per service point, queue and local day, reset at local midnight; no personal data beyond the language; opens nothing online; not the booking reference; a display code, while its `id` stays an identifier (APT-051).
 - Queue codes are one or two capitals without I and O, from a published set; announce the queue name and the number by default; a queue that serves a sensitive service type says the counter and the number only (APT-052).
 - Show and announce each call with its counter together; never by color alone; no name aloud unless asked (APT-053).
 - Each queue declares priority classes from its profiles, its interleave rule and an anti-starvation rule (APT-054).

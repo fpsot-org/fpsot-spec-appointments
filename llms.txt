@@ -1,6 +1,6 @@
 # FPSOT appointments specification
 
-> What software must record and prove when a public body books people for a time and a place, in any channel, and when it serves walk-in visits and virtual waiting rooms: service points with the time zone of their own place; service types and availability as data; slots and bookings that keep the local time, the zone, the instant and the release of the time zone database; atomic, idempotent booking with optional holds and a re-check at confirm; reschedules that keep the reference and the calendar UID; no-shows that a person records after a grace period, with any consequence under a no-show policy of a profile; walk-in tickets of a queue code and three digits, without personal data; waiting rooms with a published fairness rule, a random draw at the opening and signed tokens; reminders that never name a sensitive program; and iCalendar exports with a stable UID and a growing SEQUENCE.
+> What software must record and prove when a public body books people for a time and a place, in any channel, and when it serves walk-in visits and virtual waiting rooms: service points with the time zone of their own place; service types and availability as data; slots and bookings that keep the local time, the zone, the instant and the release of the time zone database; atomic, idempotent booking with optional holds and a re-check at confirm; reschedules that keep the reference and the calendar UID; no-shows that a person records after a grace period, with any consequence under a no-show policy of a profile; walk-in tickets of a queue code and three digits, without personal data beyond the language; waiting rooms with a published fairness rule, a random draw at the opening and signed tokens; reminders that never name a sensitive program; and iCalendar exports with a stable UID and a growing SEQUENCE.
 
 ## Specification
 
@@ -8,7 +8,7 @@
 - [Jurisdiction profiles](spec/en/profiles.adoc): APT-010 to APT-014.
 - [Services and availability](spec/en/services-and-availability.adoc): APT-020 to APT-029.
 - [Slots and bookings](spec/en/slots-and-bookings.adoc): APT-030 to APT-039.
-- [Outcomes](spec/en/outcomes.adoc): APT-040 to APT-044.
+- [Outcomes](spec/en/outcomes.adoc): APT-040 to APT-046.
 - [Queues and tickets](spec/en/queues-and-tickets.adoc): APT-050 to APT-057.
 - [Waiting room](spec/en/waiting-room.adoc): APT-060 to APT-066.
 - [Notifications and export](spec/en/notifications-and-export.adoc): APT-070 to APT-077.

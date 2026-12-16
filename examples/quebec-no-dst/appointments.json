@@ -13,7 +13,7 @@
       },
       "kind": "place",
       "deployingBodyPartyId": "019c7a00-0001-7000-8000-000000000002",
-      "timeZone": "America/Blanc-Sablon",
+      "timeZone": "America/Puerto_Rico",
       "address": {
         "id": "019c7a00-0101-7000-8000-000000000002",
         "contactMechanismType": "postal-address",
@@ -154,7 +154,7 @@
       "id": "019c7a00-0300-7000-8000-000000000002",
       "resourceId": "019c7a00-0200-7000-8000-000000000002",
       "servicePointId": "019c7a00-0100-7000-8000-000000000002",
-      "timeZone": "America/Blanc-Sablon",
+      "timeZone": "America/Puerto_Rico",
       "serviceTypes": [
         "renouvellement-permis-exemple"
       ],
@@ -199,11 +199,11 @@
       ],
       "start": {
         "localDateTime": "2026-11-03T10:00:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "end": {
         "localDateTime": "2026-11-03T10:20:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "startAt": "2026-11-03T14:00:00Z",
       "endAt": "2026-11-03T14:20:00Z",
@@ -227,11 +227,11 @@
       ],
       "start": {
         "localDateTime": "2026-11-03T10:00:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "end": {
         "localDateTime": "2026-11-03T10:20:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "startAt": "2026-11-03T14:00:00Z",
       "endAt": "2026-11-03T14:20:00Z",
@@ -323,7 +323,7 @@
           "bookingId": "019c7a00-0500-7000-8000-000000000003",
           "start": {
             "localDateTime": "2026-11-03T10:00:00",
-            "timeZone": "America/Blanc-Sablon"
+            "timeZone": "America/Puerto_Rico"
           },
           "instantBefore": "2026-11-03T14:00:00Z",
           "instantAfter": "2026-11-03T14:00:00Z",
@@ -342,7 +342,7 @@
       "template": "confirmation-rendez-vous",
       "statesTime": {
         "localDateTime": "2026-11-03T10:00:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "namesServicePoint": true,
       "namesProgram": false,
@@ -364,7 +364,7 @@
       "text": "Rappel : vous avez un rendez-vous au Point de service Exemple le mardi 3 novembre 2026 à 10 h, heure de l’Atlantique. Si vous n’en avez plus besoin, annulez-le pour qu’une autre personne puisse le prendre.",
       "statesTime": {
         "localDateTime": "2026-11-03T10:00:00",
-        "timeZone": "America/Blanc-Sablon"
+        "timeZone": "America/Puerto_Rico"
       },
       "namesServicePoint": true,
       "namesProgram": false,
@@ -383,7 +383,7 @@
       "file": "calendar/booking-h2v9-0.ics",
       "digest": {
         "algorithm": "sha-256",
-        "value": "52b0faba619f0fa788c1d864682cbb3bf0816c689454477c7fb723ee0d249b40"
+        "value": "b771afd996e58de7a41cb744586fc522ce3ea063ce488473d7bfc2a66ed4dceb"
       },
       "uid": "a3d9f1c4-6e2b-4f7a-8c5d-1b0e9f2a6c37",
       "sequence": 0,

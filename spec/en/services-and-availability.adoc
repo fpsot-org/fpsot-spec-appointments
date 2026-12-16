@@ -18,7 +18,9 @@ A place MUST give its address, and a virtual channel MUST give where the person 
 Each service point MUST state how a person reaches and uses it, in each language of its profiles.
 Each service point MUST have one time zone from the time zone database, under DAT-030.
 It MUST take the zone of its own place, never one zone for a whole jurisdiction.
+
 When a profile of the service point lists its legal time zones, the zone MUST be one of them.
+A link name of the database MUST count as the zone that it links to, under DAT-032.
 
 Each service point MUST have a public name in each language, such as "Service center, 100 Maple Street".
 When it offers a sensitive service type under APT-023, that name MUST NOT name a program.
@@ -26,6 +28,8 @@ Reminders, calendar exports and public displays use that name, under APT-052, AP
 
 Québec has three behaviors of legal time.
 A service point in Blanc-Sablon keeps Atlantic standard time all year.
+The profile writes that zone `America/Puerto_Rico`, its canonical name under DAT-031.
+In the default build of the database, `America/Blanc-Sablon` is only a link to it.
 One in Montréal moves its clocks twice a year.
 
 A place named after its program, such as an addiction service, reveals that program in every reminder.
@@ -166,5 +170,6 @@ A slot computed on each read cannot show who took it.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Counts a link name of the time zone database as its zone, and writes the zone of Blanc-Sablon by its canonical name (APT-020).
 |0.1.0 |2026-12-05 |First version.
 |===

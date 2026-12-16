@@ -25,7 +25,7 @@ Les règles reposent donc sur quelques éléments qui fonctionnent sous toute lo
 * La plage horaire et le rendez-vous : une heure locale avec son fuseau et l’instant qu’elle donne, pris de façon atomique.
 * Le résultat : un enregistrement, une visite faite ou une non-présentation, que consigne une personne après un délai de grâce.
 * La politique de non-présentation : des données qui nomment une base légale, un délai, une voie d’excuse et un avis.
-* Le billet : un code de file et un numéro quotidien, sans renseignement personnel, appelé à l’écran et à voix haute.
+* Le billet : un code de file et un numéro quotidien, appelé à l’écran et à voix haute. Il ne contient aucun renseignement personnel sauf la langue.
 * La salle d’attente : une règle d’équité publiée, un ordre aléatoire à une ouverture planifiée, et des jetons signés.
 * L’exportation de calendrier : un fichier iCalendar par rendez-vous, avec un UID stable et une séquence qui croît.
 
@@ -95,7 +95,7 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Instants, heures locales, fuseaux horaires, durées, identifiants, texte multilingue |Types de données : DAT-004 à DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 à DAT-023, DAT-030 à DAT-034, DAT-060 à DAT-063
+|Instants, heures locales, fuseaux horaires, durées, identifiants, texte multilingue, et les définitions communes des modèles |Types de données : DAT-004 à DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 à DAT-023, DAT-030 à DAT-034, DAT-060 à DAT-063, DAT-090 à DAT-098
 |Numéros de référence, constats de réception, représentation, avis, canaux et calendriers d’un profil |Demandes : APP-012, APP-040 à APP-046, APP-055, APP-070 à APP-074, APP-084 à APP-088, APP-090 à APP-096
 |La personne et l’organisme comme parties, et l’adresse postale |Modèles de données : DMO-040, DMO-045
 |Comptes, représentation et vérification de chaque requête |Identité : IAM-050, IAM-060 à IAM-065
@@ -170,7 +170,7 @@ Il sert à une décision que déclenche un rendez-vous ou une non-présentation.
 
 Cette version cite ces versions des autres spécifications.
 
-* Demandes v0.1.1, types de données v0.1.2, décisions v0.2.0 et modèles de données v0.1.1.
+* Demandes v0.3.0, types de données v0.2.0, décisions v0.3.0 et modèles de données v0.1.2.
 Elle importe leurs modèles.
 * Rédaction v0.2.12, nommage v0.5.2 et documentation v0.3.1.
 Elle suit leurs règles.
@@ -238,5 +238,6 @@ Ce sont celles sur les demandes, les API, les données signées et les essais.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-05 |Première version.
 |===

@@ -562,7 +562,7 @@
       "asksForPaymentOrData": false,
       "calendarExportId": "019c7a00-0e00-7000-8000-00000000000b",
       "sentAt": "2026-11-13T17:30:10Z",
-      "deliveryStatus": "delivered"
+      "deliveryStatus": "sent"
     },
     {
       "id": "019c7a00-0d00-7000-8000-00000000000b",

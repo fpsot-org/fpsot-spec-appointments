@@ -421,7 +421,7 @@
       "namesProgram": false,
       "asksForPaymentOrData": false,
       "sentAt": "2026-11-17T16:00:00Z",
-      "deliveryStatus": "delivered"
+      "deliveryStatus": "sent"
     }
   ]
 }

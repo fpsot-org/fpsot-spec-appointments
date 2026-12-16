@@ -25,7 +25,7 @@ The rules therefore rest on a few parts that work under any law.
 * The slot and the booking: a local time with its zone and the instant that it gives, taken atomically.
 * The outcome: a check-in, a fulfilled visit or a no-show, which a person records after a grace period.
 * The no-show policy: data that names a legal basis, a window, an excuse path and a notice.
-* The ticket: a queue code and a daily number, with no personal data, called on a screen and aloud.
+* The ticket: a queue code and a daily number, called on a screen and aloud. It holds no personal data but the language.
 * The waiting room: a published fairness rule, a random order at a scheduled opening, and signed tokens.
 * The calendar export: one iCalendar file per booking, with a stable UID and a growing sequence.
 
@@ -90,7 +90,7 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Instants, local times, time zones, durations, identifiers, multilingual text |Data types: DAT-004 to DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 to DAT-023, DAT-030 to DAT-034, DAT-060 to DAT-063
+|Instants, local times, time zones, durations, identifiers, multilingual text, and the shared definitions of the models |Data types: DAT-004 to DAT-006, DAT-010, DAT-015, DAT-016, DAT-020 to DAT-023, DAT-030 to DAT-034, DAT-060 to DAT-063, DAT-090 to DAT-098
 |Reference numbers, receipts, representation, notifications, channels and calendars of a profile |Applications: APP-012, APP-040 to APP-046, APP-055, APP-070 to APP-074, APP-084 to APP-088, APP-090 to APP-096
 |The person and the body as parties, and the postal address |Data models: DMO-040, DMO-045
 |Accounts, representation and the check of each request |Identity: IAM-050, IAM-060 to IAM-065
@@ -159,7 +159,7 @@ It sets idempotency under API-060 to API-063, and events under API-100 to API-10
 
 This release cites these versions of the other specifications.
 
-* Applications v0.1.1, data types v0.1.2, decisions v0.2.0 and data models v0.1.1.
+* Applications v0.3.0, data types v0.2.0, decisions v0.3.0 and data models v0.1.2.
 It imports their models.
 * Writing v0.2.12, naming v0.5.2 and documentation v0.3.1.
 It follows their rules.
@@ -226,5 +226,6 @@ They cite these versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Takes the shared definitions of the models from the data types specification, and cites the new versions of the imported models.
 |0.1.0 |2026-12-05 |First version.
 |===
