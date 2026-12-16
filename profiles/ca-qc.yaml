@@ -13,6 +13,11 @@
 # Minganie; Atlantic standard time all year east of it, with no daylight time; and Atlantic time
 # with daylight time on the Îles-de-la-Madeleine and the Listuguj reserve. The IANA names below are
 # the zones whose rules match each behavior; the act names no IANA zone.
+# Atlantic standard time all year is written America/Puerto_Rico, the canonical name, as DAT-031
+# asks. In the default build of release 2026f of the time zone database, America/Blanc-Sablon is
+# only a link to that zone, whose rules have been the same since 1970, and zone1970.tab lists
+# America/Puerto_Rico for the Lower North Shore of Québec. A service point that still writes the
+# link name matches, since APT-020 compares zones after resolving links (DAT-032).
 # The no-show policy below holds only what the regulation on the fees of the Highway Safety Code
 # sets: the consequence, its basis, the window of 48 hours and the fee item. The amount, 26.75
 # dollars in 2026, indexed each 1 January, lives in the fee schedule of the fees specification,
@@ -23,7 +28,7 @@
 # with disabilities was not read; the summary of the Office des personnes handicapées was, so the
 # three-channel rule below cites a source to be verified.
 code: ca-qc
-version: 0.1.0
+version: 0.2.0
 title: {en: Québec profile, fr: Profil québécois}
 jurisdiction: CA-QC
 sources:
@@ -73,7 +78,7 @@ sources:
     archive: "https://web.archive.org/web/20251101184009/https://www.quebec.ca/gouvernement/ministeres-organismes/office-personnes-handicapees/publications/mise-en-oeuvre-politique-acces-documents-services"
     verification: to-be-verified
   - id: access-act
-    title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 62, 63.7, 65, 65.0.1, 70.1 et 73, à jour au 2026-10-15"
+    title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 62, 63.5, 63.7, 65, 65.0.1, 70.1 et 73, à jour au 2026-10-15"
     url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
     archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
     date: "2026-10-15"
@@ -117,7 +122,7 @@ calendars:
       - {date: "2026-12-25", name: {en: Christmas Day, fr: 25 décembre}, sourceId: interpretation-act-qc}
 legalTimeZones:
   - {timeZone: America/Toronto, area: {en: "West of the 63rd meridian, and the MRC de Minganie", fr: "À l’ouest du 63e méridien, et la MRC de Minganie"}, daylightTime: true, sourceId: legal-time-act}
-  - {timeZone: America/Blanc-Sablon, area: {en: "East of the 63rd meridian, except the Îles-de-la-Madeleine", fr: "À l’est du 63e méridien, sauf les Îles-de-la-Madeleine"}, daylightTime: false, sourceId: legal-time-act}
+  - {timeZone: America/Puerto_Rico, area: {en: "East of the 63rd meridian, except the Îles-de-la-Madeleine", fr: "À l’est du 63e méridien, sauf les Îles-de-la-Madeleine"}, daylightTime: false, sourceId: legal-time-act}
   - {timeZone: America/Halifax, area: {en: "The Îles-de-la-Madeleine and the Listuguj reserve", fr: "Les Îles-de-la-Madeleine et la réserve de Listuguj"}, daylightTime: true, sourceId: legal-time-act}
 languageRules:
   # French is the language of the Administration, in writing and orally (articles 1 and 13.2).
@@ -168,6 +173,9 @@ rules:
     sourceIds: [access-act]
   - code: notice-at-collection
     summary: {en: "At collection, the body says who collects, why, by what means, whether an answer is mandatory, the effect of a refusal and the rights of access and correction.", fr: "À la collecte, l’organisme indique qui recueille, à quelles fins, par quels moyens, si la réponse est obligatoire, l’effet d’un refus et les droits d’accès et de rectification."}
+    sourceIds: [access-act]
+  - code: privacy-impact-assessment
+    summary: {en: "For each project to acquire, develop or overhaul an information system or an online service that handles personal information, the body carries out a privacy impact assessment, consults its committee on access and privacy from the start, and makes sure that a person can get the computerized information collected from them in a structured, commonly used format.", fr: "Pour chaque projet d’acquisition, de développement ou de refonte d’un système d’information ou d’un service en ligne qui traite des renseignements personnels, l’organisme réalise une évaluation des facteurs relatifs à la vie privée, consulte son comité sur l’accès à l’information et la protection des renseignements personnels dès le début, et veille à ce que la personne puisse obtenir, dans un format structuré et courant, les renseignements informatisés recueillis auprès d’elle."}
     sourceIds: [access-act]
   - code: privacy-by-default
     summary: {en: "A product with privacy settings offers the highest level of confidentiality by default.", fr: "Un produit qui a des paramètres de confidentialité offre par défaut le niveau de confidentialité le plus élevé."}

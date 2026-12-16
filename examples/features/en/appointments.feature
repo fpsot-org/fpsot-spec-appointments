@@ -19,7 +19,7 @@ Feature: Book, serve and record appointments and walk-in visits
 
   @APT-020 @APT-027 @APT-028
   Scenario: A Québec service point east of the 63rd meridian keeps its time across a change of the clocks elsewhere
-    Given the service point "point-de-service-exemple-basse-cote-nord" in the time zone "America/Blanc-Sablon"
+    Given the service point "point-de-service-exemple-basse-cote-nord" in the time zone "America/Puerto_Rico"
     When the person books on "2026-10-20T13:00:00Z" for "2026-11-03T10:00:00" in French
     Then the booking has the instant "2026-11-03T14:00:00Z" under the release "2026f"
     When the service moves from the release "2026e" to the release "2026f" on "2026-10-28T12:00:00Z"

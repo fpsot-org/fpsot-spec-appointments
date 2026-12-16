@@ -21,9 +21,10 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   the synthetic test key of its example.
 - Structural checks of the rules: profiles cite their sources, date their holidays and give each
   no-show policy a legal basis among them; service points take a zone that the law on legal time
-  of their profile allows; service types name profiles, policies, retention classes and authorities
-  that exist; availability closes on every holiday of its calendar; slots and bookings store local
-  times with the zone of their service point and the instants that the zone gives, never in a gap
+  of their profile allows, after resolving the links of the time zone database; service types name
+  profiles, policies, retention classes and authorities that exist; availability closes on every
+  holiday of its calendar; slots and bookings store local times with the zone of their service
+  point and the instants that the zone gives, never in a gap
   or an overlap of daylight time, inside the opening hours and outside the exceptions; bookings
   move only along the table of APT-036, take every resource they need in one booking without
   passing any capacity, keep one open booking per key, link the application they serve, keep their
@@ -158,6 +159,40 @@ def zone(name):
         return ZoneInfo(name)
     except Exception:
         return None
+
+
+def zone_links():
+    """The links of the time zone database that zoneinfo reads, from the L lines of its tzdata.zi:
+    the pinned tzdata package when it is installed, otherwise the system folder of zones."""
+    text = None
+    try:
+        from importlib import resources
+        text = resources.files("tzdata").joinpath("zoneinfo", "tzdata.zi").read_text(encoding="utf-8")
+    except Exception:
+        for folder in zoneinfo.TZPATH:
+            path = os.path.join(folder, "tzdata.zi")
+            if os.path.isfile(path):
+                text = open(path, encoding="utf-8").read()
+                break
+    links = {}
+    for line in (text or "").splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[0] == "L":
+            links[parts[2]] = parts[1]
+    return links
+
+
+LINKS = zone_links()
+
+
+def canonical(name):
+    """The canonical name of a zone: a link name of the database counts as the zone it links to
+    (DAT-031, DAT-032), such as America/Blanc-Sablon for America/Puerto_Rico."""
+    seen = set()
+    while name in LINKS and name not in seen:
+        seen.add(name)
+        name = LINKS[name]
+    return name
 
 
 def to_instant(zl):
@@ -448,7 +483,7 @@ def check_service_points(c):
                     if title.lower() in pub.lower():
                         fail(w, f"its public name names the program {title!r} of a sensitive service", "APT-020")
         legal = c.profile_items(sp.get("profiles"), "legalTimeZones")
-        if legal and sp.get("timeZone") not in {z["timeZone"] for _, z in legal}:
+        if legal and canonical(sp.get("timeZone")) not in {canonical(z["timeZone"]) for _, z in legal}:
             fail(w, f"its zone {sp.get('timeZone')} is none of the legal time zones of its profiles", "APT-012, APT-020")
 
 
@@ -1211,7 +1246,7 @@ def check_tickets(c):
             fail(w, "names a service point and a queue that exist", "APT-051, APT-052")
             continue
         if t.get("code") != f"{t.get('queueCode')}{t.get('number', 0):03d}":
-            fail(w, "is not its queue code and its daily number on three digits", "APT-051")
+            fail(w, "is not its queue code and its daily number on three digits, or on four past 999", "APT-051")
         local_day = instant(t["issuedAt"]).astimezone(zone(sp["timeZone"])).date().isoformat()
         if t.get("serviceDay") != local_day:
             fail(w, f"its service day {t.get('serviceDay')} is not the local day {local_day} of its issue", "APT-051")

@@ -10,7 +10,12 @@
 # The calendar is the national calendar of the applications profile ca-federal 0.1.0, copied with
 # its sources. It holds the national days only, so it is marked incomplete. A booked time never
 # rolls on it; only a deadline derived from a booking does (APT-028, APP-012, APP-055).
-# Being incomplete, it closes no availability (APT-013, APT-025): federal offices also
+# Thanksgiving Day rests on a standing proclamation of 1957, not on one for each year: it appoints
+# the second Monday in October of each year, which is 2026-10-12. Its text in the Canada Gazette of
+# 1957 was not found online. The source below is the order of the Yukon Commissioner of 1957 that
+# recites it; its address is already an archived copy, in the web archive of Library and Archives
+# Canada. The source stays to be verified.
+# Being incomplete, the calendar closes no availability (APT-013, APT-025): federal offices also
 # close on days that the Interpretation Act does not list, such as the days of their collective
 # agreements, so each body lists its closure days as dated exceptions of its availability. Which
 # instrument sets those days for each office is to be verified.
@@ -26,7 +31,7 @@
 # Whether the 2012 directive on official languages is still the operative instrument after the
 # 2023 amendments of the Act is to be verified.
 code: ca-federal
-version: 0.1.0
+version: 0.1.1
 title: {en: Canada federal profile, fr: Profil fédéral canadien}
 jurisdiction: CA
 sources:
@@ -37,8 +42,9 @@ sources:
     date: "2026-11-12"
     verification: read
   - id: thanksgiving-proclamation-2026
-    title: "Proclamation appointing Thanksgiving Day for 2026"
-    url: "https://gazette.gc.ca/accueil-home-eng.html"
+    title: "Proclamation of 31 January 1957 appointing the second Monday in October of each year as a day of general thanksgiving, as recited in Yukon Commissioner's Order 1957/100"
+    url: "https://bac-lac.wayback.archive-it.org/web/20061107154449/http://www.gov.yk.ca/legislation/regs/co1957_100.pdf"
+    date: "1957-01-31"
     verification: to-be-verified
   - id: directive-service-digital
     title: "Directive on Service and Digital, Treasury Board of Canada Secretariat, sections 4.6.5 and 4.6.6, modified 2025-08-29"

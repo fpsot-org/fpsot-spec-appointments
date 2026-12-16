@@ -19,7 +19,7 @@ Fonctionnalité: Prendre, servir et consigner les rendez-vous et les visites san
 
   @APT-020 @APT-027 @APT-028
   Scénario: Un point de service québécois à l’est du 63e méridien garde son heure quand l’heure change ailleurs
-    Étant donné le point de service "point-de-service-exemple-basse-cote-nord" dans le fuseau horaire "America/Blanc-Sablon"
+    Étant donné le point de service "point-de-service-exemple-basse-cote-nord" dans le fuseau horaire "America/Puerto_Rico"
     Quand la personne réserve le "2026-10-20T13:00:00Z" pour le "2026-11-03T10:00:00" en français
     Alors le rendez-vous a l’instant "2026-11-03T14:00:00Z" sous la version "2026f"
     Quand le service passe de la version "2026e" à la version "2026f" le "2026-10-28T12:00:00Z"

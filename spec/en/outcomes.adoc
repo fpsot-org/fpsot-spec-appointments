@@ -109,8 +109,12 @@ A `rebooking-block`, a `lower-priority` and an `application-abandonment` MUST us
 
 The body may have moved the time or the place of a booking without its notice reaching the person.
 A no-show MUST NOT then lead to a consequence.
-That holds when the notice of the last such move is `failed` or `pending`, under APP-087.
+That holds when the notice of the last such move is not `delivered`.
+It is then `pending`, `sent` or `failed`, under APP-087.
 Such a move can follow new zone rules under APT-028, or a cancellation by the body under APT-095.
+
+An ordinary letter stays `sent`.
+So a move that only an ordinary letter announced never leads to a consequence.
 
 A consequence MUST NOT start before the person misses as many bookings as the policy counts.
 Only bookings of the same service type within the counting period of the policy count.
@@ -134,5 +138,6 @@ Section 13.2 of the federal citizenship law, for example, lets an application la
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Counts a notice of a move that is `sent` but not `delivered` as one that did not reach the person (APT-045).
 |0.1.0 |2026-12-05 |First version.
 |===

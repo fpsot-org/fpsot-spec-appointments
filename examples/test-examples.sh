@@ -4,6 +4,10 @@
 # for the reason that its case names. Each case copies the files that the check reads,
 # breaks one rule, and expects the check to report that rule. When linkml-validate is on
 # the PATH, the examples and the profiles are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -11,22 +15,32 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
 fi
 
+# LinkML validation against the model.
 if command -v linkml-validate >/dev/null 2>&1; then
-  for f in "$here"/examples/*/appointments.json; do
-    if ! out=$(linkml-validate -s "$here/model/appointments.yaml" -C AppointmentsContainer "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/appointments.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
     fi
-  done
-  for f in "$here"/profiles/*.yaml; do
-    if ! out=$(linkml-validate -s "$here/model/appointments.yaml" -C AppointmentProfile "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
-    fi
-  done
-  [ $fail -eq 0 ] && echo "ok: linkml-validate accepts the examples and the profiles"
+  }
+  for f in "$here"/examples/*/appointments.json; do lv AppointmentsContainer "$f"; done
+  for f in "$here"/profiles/*.yaml; do lv AppointmentProfile "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the examples and the profiles"; else fail=1; fi
 else
   echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
@@ -85,7 +99,7 @@ case_passes() {
 # Time: local time with the zone of the place, the instant, gaps, holidays, re-validation (APT-020 to APT-029).
 case_fails instant-alone 'start is required in Booking' \
   'd = rj(PB); del d["bookings"][1]["start"]; wj(PB, d)'
-case_fails zone-of-the-jurisdiction 'not the zone America/Blanc-Sablon of its service point \(APT-020, APT-027\)' \
+case_fails zone-of-the-jurisdiction 'not the zone America/Puerto_Rico of its service point \(APT-020, APT-027\)' \
   'd = rj(QN); b = d["bookings"][0]; b["start"]["timeZone"] = b["end"]["timeZone"] = "America/Toronto"; wj(QN, d)'
 case_fails instant-does-not-match 'is not the instant of its local start' \
   'd = rj(QN); d["bookings"][0]["startAt"] = "2026-11-03T15:00:00Z"; wj(QN, d)'
@@ -216,8 +230,10 @@ case_fails queue-code-look-alike 'does not match the pattern of QueueCode' \
   'd = rj(WT); t = d["tickets"][0]; t["queueCode"] = "O"; t["code"] = "O041"; wj(WT, d)'
 case_fails ticket-number-reused 'reuses a number of its place, queue and day \(APT-051\)' \
   'd = rj(WT); t = d["tickets"][3]; t["number"] = 41; t["code"] = "B041"; wj(WT, d)'
-case_fails ticket-code-not-its-number 'is not its queue code and its daily number on three digits \(APT-051\)' \
+case_fails ticket-code-not-its-number 'is not its queue code and its daily number on three digits, or on four past 999 \(APT-051\)' \
   'd = rj(WT); d["tickets"][0]["code"] = "B014"; wj(WT, d)'
+case_fails ticket-past-999-starts-again 'is not its queue code and its daily number on three digits, or on four past 999 \(APT-051\)' \
+  'd = rj(WT); t = d["tickets"][3]; t["number"] = 1000; t["code"] = "B000"; wj(WT, d)'
 case_fails ticket-day-not-local 'is not the local day 2026-11-20 of its issue \(APT-051\)' \
   'd = rj(WT); d["tickets"][0]["serviceDay"] = "2026-11-21"; wj(WT, d)'
 case_fails call-without-counter 'is called without a counter \(APT-053\)' \
@@ -287,7 +303,7 @@ case_fails ics-without-vtimezone 'has no VTIMEZONE for the TZID America/Toronto 
   'ics(PB, 1, lambda b: b[:b.index(b"BEGIN:VTIMEZONE")] + b[b.index(b"END:VTIMEZONE\r\n") + 15:])'
 case_fails ics-floating-time 'its DTSTART has no TZID \(APT-074\)' \
   'ics(PB, 1, lambda b: b.replace(b"DTSTART;TZID=America/Toronto:", b"DTSTART:"))'
-case_fails ics-wrong-vtimezone 'its VTIMEZONE America/Blanc-Sablon gives another offset than -0400' \
+case_fails ics-wrong-vtimezone 'its VTIMEZONE America/Puerto_Rico gives another offset than -0400' \
   'ics(QN, 0, lambda b: b.replace(b"TZOFFSETTO:-0400", b"TZOFFSETTO:-0500"))'
 case_fails ics-cancel-still-confirmed 'was cancelled without an export with STATUS:CANCELLED \(APT-075\)' \
   'd = ics(BC, 3, lambda b: b.replace(b"STATUS:CANCELLED", b"STATUS:CONFIRMED")); d["calendarExports"][3]["status"] = "confirmed"; wj(BC, d)'
@@ -392,6 +408,8 @@ case_fails consequence-before-the-excuse-deadline 'applies its consequence befor
   'd = rj(NS); d["serviceTypes"][0]["noShowTerms"]["timing"] = "after-excuse-period"; wj(NS, d)'
 case_fails consequence-after-a-failed-move 'after a move by the body whose notice did not reach the person \(APT-045\)' \
   'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="failed", failedAt="2026-11-10T14:00:20Z"); d["notifications"].append(n); wj(NS, d)'
+case_fails consequence-after-a-sent-move 'after a move by the body whose notice did not reach the person \(APT-045\)' \
+  'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="sent"); d["notifications"].append(n); wj(NS, d)'
 case_fails consequence-before-enough-misses 'fewer than the 2 of its policy \(APT-043, APT-045\)' \
   'p = ry(QC); pol = p["noShowPolicies"][0]; pol["missesBeforeConsequence"] = 2; pol["countingPeriod"] = "P12M"; wy(QC, p)'
 case_fails misses-without-counting-period 'counts several misses without a counting period \(APT-043\)' \
@@ -454,6 +472,16 @@ case_passes declared-hold \
   'd = rj(PB); st = d["serviceTypes"][0]; st["holdPolicy"] = "hold"; st["holdDuration"] = "PT10M"; st["holdEssential"] = False; wj(PB, d)'
 case_passes essential-hold-with-reason \
   'd = rj(PB); st = d["serviceTypes"][0]; st["holdPolicy"] = "hold"; st["holdDuration"] = "PT10M"; st["holdEssential"] = True; st["holdEssentialReason"] = {"en": "Slots are released in bulk and shared fairly.", "fr": "Les plages horaires sont ouvertes en bloc et partagées équitablement."}; wj(PB, d)'
+case_passes ticket-past-999 \
+  'd = rj(WT); t = d["tickets"][3]; t["number"] = 1000; t["code"] = "B1000"; wj(WT, d)'
+# The default build of the time zone database, which the tzdata package holds, makes
+# America/Blanc-Sablon a link; a system build with backzone keeps it as a zone of its own.
+if python3 -c 'import tzdata' >/dev/null 2>&1; then
+  case_passes legal-zone-by-its-link-name \
+    'p = ry(QC); p["legalTimeZones"][1]["timeZone"] = "America/Blanc-Sablon"; wy(QC, p)'
+else
+  echo "note: the tzdata package is not installed, so the link names of the database are not tested"
+fi
 
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

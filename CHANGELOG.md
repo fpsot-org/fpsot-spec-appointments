@@ -6,6 +6,24 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed
+
+- APT-045: a notice of a move by the body that is `sent`, the new delivery status of APP-087, did not reach the person either, as a `pending` or a `failed` one, so no consequence of a no-show follows it. An ordinary letter stays `sent`.
+- The notifications sent by post in `examples/body-cancellation/`, `examples/multi-resource/` and `examples/no-show/` are now `sent` instead of `delivered`, since a letter has no confirmation of delivery under APP-087 of applications v0.3.0.
+- APT-020: a link name of the time zone database counts as the zone that it links to, under DAT-032. The profile `ca-qc` and the example `examples/quebec-no-dst/` write the zone of Blanc-Sablon `America/Puerto_Rico`, its canonical name under DAT-031: in the default build of release 2026f, `America/Blanc-Sablon` is only a link to it. The calendar file of that example and its digest change with it.
+- APT-051: past 999 tickets in one local day, the number goes on with four digits, such as `B1000`, and never starts again at `000` before midnight. `TicketCode` accepts four digits and `Ticket.number` goes up to 9999. A ticket holds no personal data beyond the language of the person, which `Ticket.language` now says.
+- The profile `ca-federal` 0.1.1 cites, for Thanksgiving Day, the standing proclamation of 31 January 1957 as an order of the Yukon Commissioner of 1957 recites it, in the web archive of Library and Archives Canada, instead of the home page of the Canada Gazette. It stays to be verified.
+- The profile `ca-qc` 0.2.0 adds the rule `privacy-impact-assessment` from article 63.5 of the Québec access law, which its source now lists.
+- The model imports release v0.2.0 of the data types model, release v0.3.0 of the decisions model, release v0.1.2 of the party model and release v0.3.0 of the applications model; their copies replace the files in `model/imports/` unchanged. `JurisdictionCode` and `ProfileSource` now come from the shared definitions of the data types model (DAT-090 to DAT-097): the code is the same, `ProfileSource.url` is now optional and `ProfileSource.date` any non-empty text, so a profile source that was valid stays valid.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the examples and the profiles against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The pages cite applications v0.3.0, data types v0.2.0, decisions v0.3.0 and data models v0.1.2.
+- The model is version 0.2.0.
+
+### Added
+
+- The comparison rows APT-096 and APT-097, in the baseline and for France: one appointment per pre-application number at the town halls connected to the coordination service of the ANTS, and no offense of reselling a public appointment, with the administrative measures that the ministry lists.
+- Checks of a ticket past 999, of a notice that is `sent`, and of a legal time zone written by its link name, with 2 broken copies and 2 accepted copies in `examples/test-examples.sh`.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

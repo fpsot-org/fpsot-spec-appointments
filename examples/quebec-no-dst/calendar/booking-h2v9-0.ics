@@ -4,7 +4,7 @@ PRODID:-//Example Body//Example Booking Service 1.0//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VTIMEZONE
-TZID:America/Blanc-Sablon
+TZID:America/Puerto_Rico
 BEGIN:STANDARD
 TZOFFSETFROM:-0400
 TZOFFSETTO:-0400
@@ -16,8 +16,8 @@ BEGIN:VEVENT
 UID:a3d9f1c4-6e2b-4f7a-8c5d-1b0e9f2a6c37
 DTSTAMP:20261020T130010Z
 SEQUENCE:0
-DTSTART;TZID=America/Blanc-Sablon:20261103T100000
-DTEND;TZID=America/Blanc-Sablon:20261103T102000
+DTSTART;TZID=America/Puerto_Rico:20261103T100000
+DTEND;TZID=America/Puerto_Rico:20261103T102000
 SUMMARY:Rendez-vous au Point de service Exemple
 LOCATION:Point de service Exemple\, Basse-Côte-Nord\, 12 chemin Exemple\, 
  Blanc-Sablon QC X0X 0X0

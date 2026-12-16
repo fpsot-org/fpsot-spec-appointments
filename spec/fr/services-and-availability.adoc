@@ -19,7 +19,9 @@ Un lieu DOIT donner son adresse, et un canal virtuel DOIT indiquer où la person
 Chaque point de service DOIT indiquer comment une personne s’y rend et l’utilise, dans chaque langue de ses profils.
 Chaque point de service DOIT avoir un fuseau horaire de la base de données des fuseaux horaires, selon DAT-030.
 Il DOIT prendre le fuseau de son propre lieu, jamais un seul fuseau pour toute une administration.
+
 Quand un profil du point de service énumère ses fuseaux horaires légaux, le fuseau DOIT être l’un d’eux.
+Un nom de lien de la base de données DOIT compter comme le fuseau vers lequel il pointe, selon DAT-032.
 
 Chaque point de service DOIT avoir un nom public dans chaque langue, comme « Centre de services, 100, rue Maple ».
 Quand il offre un type de service sensible selon APT-023, ce nom NE DOIT PAS nommer de programme.
@@ -27,6 +29,8 @@ Les rappels, les exportations de calendrier et les affichages publics emploient 
 
 Le Québec a trois régimes d’heure légale.
 Un point de service de Blanc-Sablon garde l’heure normale de l’Atlantique toute l’année.
+Le profil écrit ce fuseau `America/Puerto_Rico`, son nom canonique selon DAT-031.
+Dans la compilation par défaut de la base de données, `America/Blanc-Sablon` n’en est qu’un lien.
 Un point de service de Montréal change d’heure deux fois par année.
 
 Un lieu nommé d’après son programme, comme un service en dépendances, révèle ce programme dans chaque rappel.
@@ -170,5 +174,6 @@ Une plage horaire calculée à chaque lecture ne peut pas montrer qui l’a pris
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Compte un nom de lien de la base de données des fuseaux horaires comme son fuseau, et écrit le fuseau de Blanc-Sablon sous son nom canonique (APT-020).
 |0.1.0 |2026-12-05 |Première version.
 |===
