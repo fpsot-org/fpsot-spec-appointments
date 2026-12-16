@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- APT-051: a ticket number below 100 is padded with zeros to three digits, and only a number past 999 takes four digits. `TicketCode` now refuses a padded four-digit number such as `B0041`, which the pattern of release 0.1.0 accepted.
+
 ### Changed
 
 - APT-045: a notice of a move by the body that is `sent`, the new delivery status of APP-087, did not reach the person either, as a `pending` or a `failed` one, so no consequence of a no-show follows it. An ordinary letter stays `sent`.
@@ -23,6 +27,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 - The comparison rows APT-096 and APT-097, in the baseline and for France: one appointment per pre-application number at the town halls connected to the coordination service of the ANTS, and no offense of reselling a public appointment, with the administrative measures that the ministry lists.
 - Checks of a ticket past 999, of a notice that is `sent`, and of a legal time zone written by its link name, with 2 broken copies and 2 accepted copies in `examples/test-examples.sh`.
+- APT-046 and the slot `AppointmentProfile.presumedReceipts` with the class `PresumedReceipt`: a profile may presume, where its law does, that a person received a notice on a channel after a period. A `sent` move notice on that channel then counts as received under APT-045 when the period ends before the start of the booking. No profile of this release sets one. The checks cite the source of each presumption and accept such a notice, with one accepted copy and three broken copies, one of them a padded four-digit ticket.
+- `examples/test-examples.sh` lists `tzdata` among the tools that `FPSOT_EXAMPLE_TOOLS=required` asks for, so the case of a legal time zone written by its link name no longer skips quietly in CI.
 
 ## [0.1.0] - 2026-12-05
 

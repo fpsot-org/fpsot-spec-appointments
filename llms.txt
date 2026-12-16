@@ -8,7 +8,7 @@
 - [Jurisdiction profiles](spec/en/profiles.adoc): APT-010 to APT-014.
 - [Services and availability](spec/en/services-and-availability.adoc): APT-020 to APT-029.
 - [Slots and bookings](spec/en/slots-and-bookings.adoc): APT-030 to APT-039.
-- [Outcomes](spec/en/outcomes.adoc): APT-040 to APT-044.
+- [Outcomes](spec/en/outcomes.adoc): APT-040 to APT-046.
 - [Queues and tickets](spec/en/queues-and-tickets.adoc): APT-050 to APT-057.
 - [Waiting room](spec/en/waiting-room.adoc): APT-060 to APT-066.
 - [Notifications and export](spec/en/notifications-and-export.adoc): APT-070 to APT-077.

@@ -6,7 +6,7 @@
 # the PATH, the examples and the profiles are also validated against the LinkML model.
 #
 # FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
-# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# sets in CI, makes a missing LinkML, rdflib, pyshacl or tzdata fail the run. Without it, as on a
 # workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -17,6 +17,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 missing=""
 command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import tzdata' >/dev/null 2>&1 || missing="$missing tzdata"
 python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
 python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
 if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
@@ -406,9 +407,9 @@ case_fails rebooking-block-before-the-excuse-period 'applies a rebooking-block b
 d = rj(NS); d["bookings"][0]["consequences"][0]["kind"] = "rebooking-block"; wj(NS, d)'
 case_fails consequence-before-the-excuse-deadline 'applies its consequence before its excuse deadline has passed \(APT-045\)' \
   'd = rj(NS); d["serviceTypes"][0]["noShowTerms"]["timing"] = "after-excuse-period"; wj(NS, d)'
-case_fails consequence-after-a-failed-move 'after a move by the body whose notice did not reach the person \(APT-045\)' \
+case_fails consequence-after-a-failed-move 'after a move by the body whose notice did not reach the person \(APT-045, APT-046\)' \
   'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="failed", failedAt="2026-11-10T14:00:20Z"); d["notifications"].append(n); wj(NS, d)'
-case_fails consequence-after-a-sent-move 'after a move by the body whose notice did not reach the person \(APT-045\)' \
+case_fails consequence-after-a-sent-move 'after a move by the body whose notice did not reach the person \(APT-045, APT-046\)' \
   'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="sent"); d["notifications"].append(n); wj(NS, d)'
 case_fails consequence-before-enough-misses 'fewer than the 2 of its policy \(APT-043, APT-045\)' \
   'p = ry(QC); pol = p["noShowPolicies"][0]; pol["missesBeforeConsequence"] = 2; pol["countingPeriod"] = "P12M"; wy(QC, p)'
@@ -472,6 +473,17 @@ case_passes declared-hold \
   'd = rj(PB); st = d["serviceTypes"][0]; st["holdPolicy"] = "hold"; st["holdDuration"] = "PT10M"; st["holdEssential"] = False; wj(PB, d)'
 case_passes essential-hold-with-reason \
   'd = rj(PB); st = d["serviceTypes"][0]; st["holdPolicy"] = "hold"; st["holdDuration"] = "PT10M"; st["holdEssential"] = True; st["holdEssentialReason"] = {"en": "Slots are released in bulk and shared fairly.", "fr": "Les plages horaires sont ouvertes en bloc et partagées équitablement."}; wj(PB, d)'
+# A presumed receipt of the profile lets a sent letter count once its period ends before the start (APT-046).
+case_passes consequence-after-a-presumed-letter \
+  'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", channel="post", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="sent"); d["notifications"].append(n); wj(NS, d)
+p = ry(QC); p["presumedReceipts"] = [{"channel": "post", "period": "P5D", "sourceId": "interpretation-act-qc"}]; wy(QC, p)'
+case_fails presumed-letter-period-not-ended 'after a move by the body whose notice did not reach the person \(APT-045, APT-046\)' \
+  'd = rj(NS); n = dict(d["notifications"][0], id="019c7a00-0d00-7000-8000-0000000000ab", kind="time-change", channel="post", template="changement-heure", sentAt="2026-11-10T14:00:00Z", deliveryStatus="sent"); d["notifications"].append(n); wj(NS, d)
+p = ry(QC); p["presumedReceipts"] = [{"channel": "post", "period": "P10D", "sourceId": "interpretation-act-qc"}]; wy(QC, p)'
+case_fails presumed-receipt-without-source 'presumed receipt on post cites no-such-source, which is not a source of the profile \(APT-011\)' \
+  'p = ry(QC); p["presumedReceipts"] = [{"channel": "post", "period": "P5D", "sourceId": "no-such-source"}]; wy(QC, p)'
+case_fails ticket-unpadded-number "'B0041', which does not match the pattern of TicketCode" \
+  'd = rj(WT); t = d["tickets"][3]; t["code"] = "B0041"; wj(WT, d)'
 case_passes ticket-past-999 \
   'd = rj(WT); t = d["tickets"][3]; t["number"] = 1000; t["code"] = "B1000"; wj(WT, d)'
 # The default build of the time zone database, which the tzdata package holds, makes

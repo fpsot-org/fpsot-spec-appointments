@@ -35,14 +35,15 @@ Chaque file DOIT déclarer combien de fois elle rappelle un billet avant une non
 La non-présentation d’un billet NE DOIT PAS mener à une conséquence au-delà de la fin de cette visite.
 
 [[APT-051]]
-*APT-051.* Un billet DOIT porter le code de sa file et trois chiffres, comme `B041`.
+*APT-051.* Un billet DOIT porter le code de sa file et au moins trois chiffres, comme `B041`.
 Son numéro DOIT être unique pour un point de service, une file et un jour local.
 Le compte DOIT recommencer à minuit, heure locale, dans le fuseau du point de service.
+Des zéros DOIVENT compléter un numéro inférieur à 100 jusqu’à trois chiffres.
 Au-delà de 999 billets dans un même jour local, le numéro DOIT continuer sur quatre chiffres, comme `B1000`.
-Il NE DOIT PAS recommencer à `000` avant ce minuit.
+Il NE DOIT PAS recommencer à `000` avant le minuit local suivant.
 
 Un billet NE DOIT PAS contenir de renseignement personnel autre que la langue de la personne.
-Il NE DOIT PAS ouvrir quoi que ce soit en ligne.
+Il NE DOIT PAS ouvrir le rendez-vous ni quoi que ce soit d’autre en ligne.
 Le billet NE DOIT PAS être le numéro de référence d’un rendez-vous, selon APT-039.
 Son code est un code d’affichage, et non un identifiant, et son `id` reste un identifiant selon DAT-061 à DAT-063.
 
@@ -132,6 +133,6 @@ Service Canada publie depuis janvier 2025 les attentes estimées en personne de 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Continue sur quatre chiffres au-delà de 999 billets dans une journée, et permet la langue de la personne sur un billet (APT-051).
+|0.2.0 |Non publiée |Continue sur quatre chiffres au-delà de 999 billets dans une journée, complète un numéro jusqu’à trois chiffres, et permet la langue de la personne sur un billet (APT-051).
 |0.1.0 |2026-12-05 |Première version.
 |===

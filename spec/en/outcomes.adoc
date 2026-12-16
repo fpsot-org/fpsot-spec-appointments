@@ -114,7 +114,7 @@ It is then `pending`, `sent` or `failed`, under APP-087.
 Such a move can follow new zone rules under APT-028, or a cancellation by the body under APT-095.
 
 An ordinary letter stays `sent`.
-So a move that only an ordinary letter announced never leads to a consequence.
+Without a presumed receipt of APT-046, a move that only a letter announced never leads to a consequence.
 
 A consequence MUST NOT start before the person misses as many bookings as the policy counts.
 Only bookings of the same service type within the counting period of the policy count.
@@ -123,6 +123,17 @@ A reversed no-show MUST NOT count.
 A fee that comes back with an excuse is a nuisance.
 A blocked rebooking or an abandoned application, decided before the person can speak, is a decision without a hearing.
 Section 13.2 of the federal citizenship law, for example, lets an application lapse only without a reasonable excuse.
+
+[[APT-046]]
+*APT-046.* Where its law does so, a profile MAY presume that a notice on a channel arrives after a period.
+Each such rule MUST name the channel, the period and a source of the profile.
+A `sent` move notice on that channel MUST then count as received under APT-045.
+It counts only when the period ends before the start of the booking.
+A registered letter whose receipt the carrier confirms is `delivered`, under APP-087, and needs no presumption.
+
+Some laws presume that a person received a letter some days after its mailing.
+Without such a rule, a body that announces moves only by letter could never apply a no-show consequence.
+No profile of this release sets a presumed receipt, since the research read no such provision for these notices.
 
 == References
 
@@ -138,6 +149,6 @@ Section 13.2 of the federal citizenship law, for example, lets an application la
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Counts a notice of a move that is `sent` but not `delivered` as one that did not reach the person (APT-045).
+|0.2.0 |Unreleased |Counts a notice of a move that is `sent` but not `delivered` as one that did not reach the person (APT-045), unless a profile presumes its receipt (APT-046).
 |0.1.0 |2026-12-05 |First version.
 |===

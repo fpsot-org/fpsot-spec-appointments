@@ -120,7 +120,7 @@ Il est alors `pending`, `sent` ou `failed`, selon APP-087.
 Un tel déplacement peut suivre de nouvelles règles de fuseau selon APT-028, ou une annulation par l’organisme selon APT-095.
 
 Une lettre ordinaire reste `sent`.
-Un déplacement annoncé seulement par courrier ordinaire n’entraîne donc jamais de conséquence.
+Sans réception présumée selon APT-046, un déplacement annoncé seulement par lettre n’entraîne jamais de conséquence.
 
 Une conséquence NE DOIT PAS commencer avant que la personne manque autant de rendez-vous que la politique en compte.
 Seuls comptent les rendez-vous du même type de service dans la période de calcul de la politique.
@@ -129,6 +129,17 @@ Une non-présentation levée NE DOIT PAS compter.
 Des frais qui reviennent avec une excuse sont un désagrément.
 Un nouveau rendez-vous bloqué ou une demande abandonnée, décidés avant que la personne puisse parler, sont une décision sans audition.
 Par exemple, l’article 13.2 de la loi fédérale sur la citoyenneté ne permet l’abandon que sans excuse raisonnable.
+
+[[APT-046]]
+*APT-046.* Là où sa loi le fait, un profil PEUT présumer qu’un avis sur un canal arrive après un délai.
+Chaque telle règle DOIT nommer le canal, le délai et une source du profil.
+Un avis de déplacement `sent` sur ce canal DOIT alors compter comme reçu selon APT-045.
+Il ne compte que si le délai prend fin avant le début du rendez-vous.
+Une lettre recommandée dont le transporteur confirme la réception est `delivered`, selon APP-087, et n’a besoin d’aucune présomption.
+
+Certaines lois présument qu’une personne a reçu une lettre un certain nombre de jours après sa mise à la poste.
+Sans une telle règle, un organisme qui annonce les déplacements par lettre ne pourrait jamais appliquer une telle conséquence.
+Aucun profil de cette version ne fixe de réception présumée, faute d’une telle disposition lue par la recherche.
 
 == Références
 
@@ -144,6 +155,6 @@ Par exemple, l’article 13.2 de la loi fédérale sur la citoyenneté ne permet
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Considère l’avis d’un déplacement qui est `sent` mais non `delivered` comme un avis qui n’a pas joint la personne (APT-045).
+|0.2.0 |Non publiée |Considère l’avis d’un déplacement qui est `sent` mais non `delivered` comme un avis qui n’a pas joint la personne (APT-045), sauf si un profil en présume la réception (APT-046).
 |0.1.0 |2026-12-05 |Première version.
 |===

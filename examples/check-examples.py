@@ -415,6 +415,8 @@ def check_profiles(model, root):
         for r in p.get("rules") or []:
             for sid in r.get("sourceIds") or []:
                 cites(sid, f"rule {r.get('code')}")
+        for r in p.get("presumedReceipts") or []:
+            cites(r.get("sourceId"), f"presumed receipt on {r.get('channel')}")
     core = profiles.get("core")
     if not core or not core.get("defaults"):
         fail("profiles/core.yaml", "the core profile sets the defaults", "APT-014")
@@ -929,8 +931,14 @@ def check_consequences(c, w, b, st):
         if old.get("state") == "cancelled-by-body":
             moves += [n for n in c.notes if n.get("bookingId") == b["id"] and n.get("kind") in ("confirmation", "change")]
         moves = [n for n in moves if n.get("sentAt", "") <= b.get("startAt", "")]
-        if moves and max(moves, key=lambda n: n.get("sentAt", "")).get("deliveryStatus") != "delivered":
-            fail(w, "has a consequence after a move by the body whose notice did not reach the person", "APT-045")
+        last = max(moves, key=lambda n: n.get("sentAt", "")) if moves else None
+        # A sent notice counts once a presumed receipt of the profile ends before the start (APT-046).
+        presumed = last is not None and last.get("deliveryStatus") == "sent" and any(
+            r.get("channel") == last.get("channel")
+            and instant(last["sentAt"]) + (duration(r.get("period")) or timedelta()) <= instant(b["startAt"])
+            for _, r in c.profile_items(st.get("profiles"), "presumedReceipts"))
+        if last is not None and last.get("deliveryStatus") != "delivered" and not presumed:
+            fail(w, "has a consequence after a move by the body whose notice did not reach the person", "APT-045, APT-046")
         # Misses within the counting period (APT-043, APT-045).
         need = pol.get("missesBeforeConsequence", 1)
         since = instant(ns["recordedAt"]) - (duration(pol.get("countingPeriod")) or timedelta())
