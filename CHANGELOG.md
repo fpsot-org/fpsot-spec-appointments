@@ -35,6 +35,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 ### Fixed
 
 - The slots and bookings page no longer cites the prison visits scheduler of England and Wales, whose repository is no longer published and has no archived copy.
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
 
 ## [0.1.0] - 2026-12-05
 
