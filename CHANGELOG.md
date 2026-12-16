@@ -32,6 +32,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - APT-046 and the slot `AppointmentProfile.presumedReceipts` with the class `PresumedReceipt`: a profile may presume, where its law does, that a person received a notice on a channel after a period. A `sent` move notice on that channel then counts as received under APT-045 when the period ends before the start of the booking. No profile of this release sets one. The checks cite the source of each presumption and accept such a notice, with one accepted copy and three broken copies, one of them a padded four-digit ticket.
 - `examples/test-examples.sh` lists `tzdata` among the tools that `FPSOT_EXAMPLE_TOOLS=required` asks for, so the case of a legal time zone written by its link name no longer skips quietly in CI.
 
+### Fixed
+
+- The slots and bookings page no longer cites the prison visits scheduler of England and Wales, whose repository is no longer published and has no archived copy.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

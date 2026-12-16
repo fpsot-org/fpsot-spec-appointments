@@ -1,7 +1,6 @@
 = Slots and bookings
 include::_fpsot-terms.adoc[]
 
-The visits service of the prisons of England and Wales reserves a slot for ten minutes while a person books.
 RDV Service Public holds nothing, and checks the slot again when the person confirms.
 Ontario counted more than 227,000 missed vaccination appointments in 2021 from people who booked in two systems.
 This page sets the states of a slot and of a booking, holds, atomic booking, reschedules and duplicates.
@@ -151,7 +150,6 @@ A prefix would mean a second format for no gain, since the context already says 
 
 === Informative
 
-* link:https://raw.githubusercontent.com/ministryofjustice/visit-scheduler/7a999b72570689efe5affd77443bad89da4ef487/src/main/resources/application.yml[Visit scheduler, application.yml], Ministry of Justice of the United Kingdom, commit 7a999b7, 2026-11-25.
 * link:https://raw.githubusercontent.com/betagouv/rdv-service-public/1a37a5f58e9629324779db49d71a200c042b5cf2/app/controllers/users/rdvs_controller.rb[RDV Service Public, rdvs_controller.rb], beta.gouv.fr, commit 1a37a5f, 2026-11-22.
 * link:https://www.auditor.on.ca/en/content/annualreports/arbyyear/ar2022.html[2022 Annual Report, COVID-19 Vaccination Program, value-for-money audit], Office of the Auditor General of Ontario, 2022-11, section 4.2. link:https://web.archive.org/web/20260919101417/https://www.auditor.on.ca/en/content/annualreports/arreports/en22/AR_COVIDVaccination_en22.pdf[Archived copy]
 * link:https://www.w3.org/TR/WCAG22/[Web Content Accessibility Guidelines (WCAG) 2.2], W3C Recommendation, 2024-12-12, criterion 2.2.1. link:https://web.archive.org/web/20261124112015/https://www.w3.org/TR/WCAG22/[Archived copy]
